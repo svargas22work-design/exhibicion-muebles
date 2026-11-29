@@ -549,22 +549,24 @@ th .sm{display:none}
 .col-chip{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--sans);min-height:36px;padding:6px 12px;border:1.5px dashed var(--linea);border-radius:99px;background:var(--blanco);color:var(--tinta);cursor:pointer}
 .col-chip:active{transform:scale(.96)}
 .col-chip.todas{border-style:solid;color:var(--marino)}
-/* Contador De Inventario: SKU, cantidad y ubicación; se suma solo en Top y la ubicación lleva -0 */
-.p-btn.cnt{display:inline-flex;align-items:center;gap:8px;background:var(--marino);border-color:var(--marino);color:#fff}
-.p-btn.cnt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.p-btn.cnt[aria-expanded="true"]{background:var(--blanco);color:var(--marino)}
-.inv-cnt{background:var(--blanco);border:1px solid var(--linea);border-top:3px solid var(--marino);border-radius:16px;box-shadow:var(--sombra);padding:14px;margin:0 0 14px;animation:aparece .2s ease-out}
-.inv-cnt[hidden]{display:none}
-.inv-cnt-t{margin:0 0 12px;font:700 16px var(--sans);color:var(--marino)}
-.inv-cnt-t small{display:block;font:400 12.5px var(--sans);color:var(--gris);margin-top:2px}
-.inv-cnt-f{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:10px;align-items:start;margin:0}
-.inv-cnt-f label{display:flex;flex-direction:column;gap:5px;font:600 12px var(--sans);color:var(--gris);min-width:0}
-.inv-cnt-f input{width:100%;box-sizing:border-box;font:600 18px var(--sans);padding:10px 12px;border:1.5px solid var(--linea);border-radius:12px;background:var(--fondo);color:var(--tinta);font-variant-numeric:tabular-nums}
+/* Contador De Inventario: siempre abierto y pegado arriba al bajar; se suma solo en Top y la ubicación lleva -0 */
+.ic-pega{position:sticky;top:env(safe-area-inset-top,0px);z-index:7;background:var(--pagina);margin:0 0 4px;padding:6px 0 8px}
+.inv-cnt{background:var(--blanco);border:1px solid var(--linea);border-top:3px solid var(--marino);border-radius:16px;box-shadow:var(--sombra);padding:10px 12px}
+.inv-cnt-t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font:700 15px var(--sans);color:var(--marino)}
+.inv-cnt-t .ic-chip{font:600 11.5px var(--sans);color:var(--gris);background:var(--fondo);border:1px solid var(--linea);border-radius:99px;padding:2px 9px}
+.inv-cnt-f{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:0}
+.inv-cnt-f label{display:flex;flex-direction:column;gap:3px;font:600 11.5px var(--sans);color:var(--gris);min-width:0}
+.inv-cnt-f input{width:100%;box-sizing:border-box;font:600 17px var(--sans);padding:9px 10px;border:1.5px solid var(--linea);border-radius:12px;background:var(--fondo);color:var(--tinta);font-variant-numeric:tabular-nums}
 .inv-cnt-f input:focus{outline:none;border-color:var(--rojo);background:var(--blanco);box-shadow:0 0 0 4px rgba(213,44,51,.12)}
-.inv-cnt-f .p-btn{min-height:48px;margin-top:20px}
-.inv-cnt-f .ic-prev{font:500 11.5px var(--sans);color:var(--marino);min-height:1.2em}
-.inv-cnt .ex-msg{margin:10px 0 0}
-@media(max-width:620px){.inv-cnt-f{grid-template-columns:1fr 1fr}.inv-cnt-f .ic-l-sku,.inv-cnt-f .p-btn{grid-column:1/-1}.inv-cnt-f .p-btn{margin-top:0}}
+.inv-cnt-f .p-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px}
+.inv-cnt-f .p-btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.inv-cnt .ic-prev{display:flex;gap:10px;min-height:17px;margin:5px 0 0;font:500 12px var(--sans);color:var(--marino)}
+.inv-cnt .ic-prev #ic-art{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-cnt .ic-prev #ic-ubp{flex:none}
+.inv-cnt .ex-msg{margin:6px 0 0}
+#inv .p-bus{top:calc(env(safe-area-inset-top,0px) + var(--ic-h,0px))}
+@media(max-width:620px){.inv-cnt-f .p-btn{width:44px;padding:0}.inv-cnt-f .ic-btn-t{display:none}.inv-cnt .ex-msg{font-size:13px;padding:8px 10px}}
+.ic-log:not(:empty){margin:0 0 14px}
 .ic-log{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ic-log:empty{display:none}
 .ic-log li{display:flex;align-items:center;gap:10px;font:500 13.5px var(--sans);padding:6px 6px 6px 10px;border-radius:12px;background:var(--fondo)}
@@ -958,21 +960,24 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
  <div class="inv-wrap">
   <div class="inv-top">
     <button type="button" class="p-btn" id="inv-volver">← Muebles</button>
-    <button type="button" class="p-btn cnt" id="inv-cnt-btn" aria-expanded="false" aria-controls="inv-cnt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg>Contador De Inventario</button>
     <button type="button" class="p-btn" id="inv-borrar">Borrar Conteo</button>
     <button type="button" class="p-btn" id="inv-resumen">Hacer Resumen</button>
   </div>
-  <div class="inv-cnt" id="inv-cnt" role="region" aria-labelledby="inv-cnt-tit" hidden>
-    <p class="inv-cnt-t" id="inv-cnt-tit">Contador De Inventario<small>Todo Lo Que Captures Aquí Se Suma En Top · La Ubicación Se Guarda Con -0 (0603 → 0603-0)</small></p>
+  <!-- Contador De Inventario: siempre abierto y pegado arriba mientras bajas por la tabla -->
+  <div class="ic-pega" id="ic-pega">
+   <div class="inv-cnt" id="inv-cnt" role="region" aria-labelledby="inv-cnt-tit">
+    <p class="inv-cnt-t"><span id="inv-cnt-tit">Contador De Inventario</span><span class="ic-chip">Todo Se Suma En Top · Ubicación Con -0</span></p>
     <form class="inv-cnt-f" id="inv-cnt-f" autocomplete="off" novalidate>
-      <label class="ic-l-sku">SKU<input id="ic-sku" type="text" inputmode="numeric" enterkeyhint="next" maxlength="9" placeholder="4322" aria-describedby="ic-art"><span class="ic-prev" id="ic-art"></span></label>
-      <label>Cantidad<input id="ic-can" type="text" inputmode="numeric" enterkeyhint="next" maxlength="5" placeholder="20"><span class="ic-prev"></span></label>
-      <label>Ubicación<input id="ic-ub" type="text" inputmode="numeric" enterkeyhint="done" maxlength="6" placeholder="0603" aria-describedby="ic-ubp"><span class="ic-prev" id="ic-ubp"></span></label>
-      <button type="submit" class="p-btn pri">Agregar</button>
+      <label>SKU<input id="ic-sku" type="text" inputmode="numeric" enterkeyhint="next" maxlength="9" placeholder="4322" aria-describedby="ic-art"></label>
+      <label>Cantidad<input id="ic-can" type="text" inputmode="numeric" enterkeyhint="next" maxlength="5" placeholder="20"></label>
+      <label>Ubicación<input id="ic-ub" type="text" inputmode="numeric" enterkeyhint="done" maxlength="6" placeholder="0603" aria-describedby="ic-ubp"></label>
+      <button type="submit" class="p-btn pri" aria-label="Agregar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="ic-btn-t">Agregar</span></button>
     </form>
+    <p class="ic-prev"><span id="ic-art"></span><span id="ic-ubp"></span></p>
     <p class="ex-msg" id="ic-msg" role="status" aria-live="polite" hidden></p>
-    <ul class="ic-log" id="ic-log" aria-label="Últimos Capturados"></ul>
+   </div>
   </div>
+  <ul class="ic-log" id="ic-log" aria-label="Últimos Capturados"></ul>
   <h2 class="p-tit" id="inv-tit">Inventario</h2>
   <p class="p-sub" id="inv-sub">Sube El Excel Con SKU, Stock Y Precio.</p>
   <p class="ex-msg" id="inv-msg" role="status" aria-live="polite" hidden></p>
@@ -992,7 +997,7 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
   </div>
  <div id="fin-inv" class="subir-fin "><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio · «Actualizar Existencias» Solo Cambia El Stock</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><button type="button" class="p-btn" id="inv-act">Actualizar Existencias</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><input type="file" id="inv-file2" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div></div>
 </div>
-<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 28/11 · 19:15</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
+<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 28/11 · 20:30</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
 <button type="button" class="info-btn" id="info-btn" aria-label="Cómo Usar La Página" title="Cómo Usar La Página">i</button>
 <div class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calc-tit" hidden>
  <div class="calc-wrap">
@@ -9412,7 +9417,7 @@ var P=[
  {v:aInicio,t:function(){return $(".ini-promo")},c:'var(--rojo)',i:'promo',tit:'Promociones Del Día',x:'<p>Sube el PDF de <b>Finalización De Promociones</b> y marca cada artículo al terminarlo.</p>'},
  {v:aInicio,t:function(){return $(".ini-prec")},c:'var(--marino)',i:'etiqueta',tit:'Cambio De Precios',x:'<p>Sube el PDF de <b>Cambio De Precios</b> y marca cada etiqueta cambiada. Los descuentos enteros salen <span class="tour-et" style="background:var(--naranja);color:#fff">Resaltados</span>.</p>'},
  {v:aInicio,t:function(){return $(".ini-calc")},c:'var(--azul)',i:'tabla',tit:'Calculadora De Extracobertura',x:'<p>Escribe el precio del producto y ve el precio de la <b>Extracobertura</b> de 1 y 2 años.</p>'},
- {v:aInicio,t:function(){return $(".ini-inv")},c:'var(--marino)',i:'tabla',tit:'Inventario',x:'<p>Sube el Excel del inventario y anota lo que encuentras en <b>Top</b>, <b>Mid</b> y <b>Piso</b>; la suma y las <b>pérdidas</b> se calculan solas. «Hacer Resumen» descarga un solo Excel.</p><p><b>Actualizar Existencias</b> solo cambia el stock (no toca el conteo); los SKU que cambiaron llevan un <b>punto rojo</b> para volver a contarlos; tócalo para quitar el aviso. El <b>ojito</b> de cada columna la oculta.</p><p><b>Contador De Inventario</b> (arriba): escribe SKU, cantidad y ubicación y se mete solo; todo se suma en <b>Top</b> y la ubicación se guarda con <b>-0</b> (0603 → 0603-0). Si un SKU está en varias ubicaciones, se juntan en su casilla.</p>'},
+ {v:aInicio,t:function(){return $(".ini-inv")},c:'var(--marino)',i:'tabla',tit:'Inventario',x:'<p>Sube el Excel del inventario y anota lo que encuentras en <b>Top</b>, <b>Mid</b> y <b>Piso</b>; la suma y las <b>pérdidas</b> se calculan solas. «Hacer Resumen» descarga un solo Excel.</p><p><b>Actualizar Existencias</b> solo cambia el stock (no toca el conteo); los SKU que cambiaron llevan un <b>punto rojo</b> para volver a contarlos; tócalo para quitar el aviso. El <b>ojito</b> de cada columna la oculta.</p><p><b>Contador De Inventario</b> (siempre arriba, aunque bajes por la tabla): escribe SKU, cantidad y ubicación y se mete solo; todo se suma en <b>Top</b> y la ubicación se guarda con <b>-0</b> (0603 → 0603-0). Si un SKU está en varias ubicaciones, se juntan en su casilla.</p>'},
  {v:aInicio,t:function(){return $(".ini-tienda")},c:'var(--azul)',i:'area',tit:'La Tienda',x:'<p>Artículos por área y <b>Planogramas</b>.</p>'},
  {v:function(){if(!PLANO){abrirPlano();return true}return false},t:function(){return $("#l-tabs")},c:'var(--naranja)',i:'area',tit:'Planogramas',x:'<p>Elige el pasillo y abre un planograma. Marca con ✓ lo acomodado; <b>mantén presionado</b> un producto para marcarlo como <b>No Disponible</b>.</p>'},
  {v:aMuebles,t:function(){return $("#subs")},c:'var(--azul)',i:'chips',tit:'Muévete Entre Secciones',x:'<p>Filtra por subcategoría.</p>'},
@@ -9910,7 +9915,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
     var ds=CAT.items[sk].d||DESC[sk]||"";
     icMsg("✓ "+sk+(ds?" · "+esc(ds):"")+" · +"+can+" En Top (Top: "+pt.t+") · "+ub,"ok");
     /* Se limpian SKU y cantidad; la ubicación se queda para seguir contando en el mismo lugar */
-    fs.value="";fc.value="";q("ic-art").textContent="";fu.value=ub.slice(0,4);
+    fs.value="";fc.value="";q("ic-art").textContent="";fu.value=ub.slice(0,4);q("ic-ubp").textContent="Se Guarda: "+ub;
     fs.focus();
   }
   function icDeshacer(i){
@@ -9930,16 +9935,18 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
     icFila(e.sk);icPintarLog();
     icMsg("Se Deshizo: "+e.sk+" · −"+e.can+" En Top · "+e.ub,"ok");
   }
-  function icAbrir(v,enfocar){
-    q("inv-cnt").hidden=!v;q("inv-cnt-btn").setAttribute("aria-expanded",v?"true":"false");
-    guardar("inv-cnt-abierto",!!v);
-    if(v&&enfocar)setTimeout(function(){q("ic-sku").focus()},60);
-  }
-  q("inv-cnt-btn").addEventListener("click",function(){icAbrir(q("inv-cnt").hidden,true)});
-  if(leer("inv-cnt-abierto"))icAbrir(true,false);
+  /* El contador está siempre abierto y pegado arriba; la búsqueda se pega justo debajo de él */
+  (function(){
+    var pe=q("ic-pega"),iv=q("inv");
+    function alto(){iv.style.setProperty("--ic-h",pe.offsetHeight+"px")}
+    if(window.ResizeObserver)new ResizeObserver(alto).observe(pe);else window.addEventListener("resize",alto);
+    alto();
+    try{localStorage.removeItem("inv-cnt-abierto")}catch(e){}
+  })();
   q("inv-cnt-f").addEventListener("submit",function(e){e.preventDefault();icAgregar()});
   q("ic-sku").addEventListener("input",function(){
     var sk=icSku(this.value),p=q("ic-art");
+    if(!q("ic-msg").hidden)icMsg("");
     if(!sk||!CAT){p.textContent="";return}
     var it=CAT.items[sk];p.textContent=it?(it.d||DESC[sk]||sk):"No Está En La Hoja";
     p.style.color=it?"":"var(--rojo-texto)";
