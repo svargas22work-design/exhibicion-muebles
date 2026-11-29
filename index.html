@@ -531,6 +531,24 @@ th .sm{display:none}
 .inv-sin{color:var(--gris-cl)}
 .inv .ex-msg{margin:0 0 12px}
 .inv-card.pos{border-top-color:var(--marino)}
+/* Actualizar Existencias: punto rojo en el SKU cuya existencia cambió (se quita al tocarlo) */
+.inv-tabla td.inv-st{white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-punto{display:inline-grid;place-items:center;vertical-align:middle;width:28px;height:28px;margin:-8px -10px -8px 0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.inv-punto::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 2px var(--blanco),0 0 0 3.5px rgba(213,44,51,.35)}
+.inv-punto:active::before{transform:scale(.8)}
+.inv-punto:focus-visible{outline:3px solid var(--azul);outline-offset:0}
+/* Ojito en cada columna: la oculta; las ocultas aparecen arriba de la tabla para volver a mostrarlas */
+.inv-tabla thead th{white-space:nowrap}
+.inv-tabla th .col-ojo{display:inline-grid;place-items:center;vertical-align:middle;width:26px;height:26px;margin:-6px 2px -6px -6px;padding:0;border:0;border-radius:8px;background:none;color:var(--gris-cl);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.inv-tabla th .col-ojo svg,.col-chip svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.inv-tabla th .col-ojo:hover{color:var(--tinta);background:var(--fondo)}
+.inv-tabla th .col-ojo:focus-visible{outline:3px solid var(--azul);outline-offset:0}
+.inv-cols{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.inv-cols[hidden]{display:none}
+.inv-cols .cols-t{font:500 12.5px var(--sans);color:var(--gris);margin-right:2px}
+.col-chip{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--sans);min-height:36px;padding:6px 12px;border:1.5px dashed var(--linea);border-radius:99px;background:var(--blanco);color:var(--tinta);cursor:pointer}
+.col-chip:active{transform:scale(.96)}
+.col-chip.todas{border-style:solid;color:var(--marino)}
 
 /* ===== Navegación Rápida (23/11): Barra Inferior + Hoja "Ir A…" + Inicio Compacto ===== */
 :root{--nav-h:64px}
@@ -928,15 +946,16 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
     <div class="inv-card"><div class="et">Balance Neto</div><div class="cif" id="inv-neto">$0.00</div></div>
   </div>
   <div class="p-bus"><input id="inv-q" type="search" enterkeyhint="search" placeholder="SKU O Palabras Clave" aria-label="Buscar SKU O Artículo" autocomplete="off"></div>
+  <div class="inv-cols" id="inv-cols" hidden></div>
   <div class="p-scroll">
    <table class="p-tabla inv-tabla">
     <thead><tr><th>Foto</th><th>SKU</th><th>Artículo</th><th class="n">Stock</th><th class="n">Precio</th><th class="n inv-c">Top</th><th class="n inv-c">Mid</th><th class="n inv-c">Piso</th><th class="n inv-c">Suma</th><th class="n inv-c">Diferencia</th><th class="n inv-c">Valor</th><th class="inv-c">Ubicación</th></tr></thead>
     <tbody id="inv-filas"></tbody>
    </table>
   </div>
- <div id="fin-inv" class="subir-fin "><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div></div>
+ <div id="fin-inv" class="subir-fin "><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio · «Actualizar Existencias» Solo Cambia El Stock</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><button type="button" class="p-btn" id="inv-act">Actualizar Existencias</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><input type="file" id="inv-file2" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div></div>
 </div>
-<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 26/11 · 11:00</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
+<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 28/11 · 19:00</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
 <button type="button" class="info-btn" id="info-btn" aria-label="Cómo Usar La Página" title="Cómo Usar La Página">i</button>
 <div class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calc-tit" hidden>
  <div class="calc-wrap">
@@ -9356,7 +9375,7 @@ var P=[
  {v:aInicio,t:function(){return $(".ini-promo")},c:'var(--rojo)',i:'promo',tit:'Promociones Del Día',x:'<p>Sube el PDF de <b>Finalización De Promociones</b> y marca cada artículo al terminarlo.</p>'},
  {v:aInicio,t:function(){return $(".ini-prec")},c:'var(--marino)',i:'etiqueta',tit:'Cambio De Precios',x:'<p>Sube el PDF de <b>Cambio De Precios</b> y marca cada etiqueta cambiada. Los descuentos enteros salen <span class="tour-et" style="background:var(--naranja);color:#fff">Resaltados</span>.</p>'},
  {v:aInicio,t:function(){return $(".ini-calc")},c:'var(--azul)',i:'tabla',tit:'Calculadora De Extracobertura',x:'<p>Escribe el precio del producto y ve el precio de la <b>Extracobertura</b> de 1 y 2 años.</p>'},
- {v:aInicio,t:function(){return $(".ini-inv")},c:'var(--marino)',i:'tabla',tit:'Inventario',x:'<p>Sube el Excel del inventario y anota lo que encuentras en <b>Top</b>, <b>Mid</b> y <b>Piso</b>; la suma y las <b>pérdidas</b> se calculan solas. «Hacer Resumen» descarga un solo Excel.</p>'},
+ {v:aInicio,t:function(){return $(".ini-inv")},c:'var(--marino)',i:'tabla',tit:'Inventario',x:'<p>Sube el Excel del inventario y anota lo que encuentras en <b>Top</b>, <b>Mid</b> y <b>Piso</b>; la suma y las <b>pérdidas</b> se calculan solas. «Hacer Resumen» descarga un solo Excel.</p><p><b>Actualizar Existencias</b> solo cambia el stock (no toca el conteo); los SKU que cambiaron llevan un <b>punto rojo</b> para volver a contarlos; tócalo para quitar el aviso. El <b>ojito</b> de cada columna la oculta.</p>'},
  {v:aInicio,t:function(){return $(".ini-tienda")},c:'var(--azul)',i:'area',tit:'La Tienda',x:'<p>Artículos por área y <b>Planogramas</b>.</p>'},
  {v:function(){if(!PLANO){abrirPlano();return true}return false},t:function(){return $("#l-tabs")},c:'var(--naranja)',i:'area',tit:'Planogramas',x:'<p>Elige el pasillo y abre un planograma. Marca con ✓ lo acomodado; <b>mantén presionado</b> un producto para marcarlo como <b>No Disponible</b>.</p>'},
  {v:aMuebles,t:function(){return $("#subs")},c:'var(--azul)',i:'chips',tit:'Muévete Entre Secciones',x:'<p>Filtra por subcategoría.</p>'},
@@ -9422,7 +9441,8 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
 /* ===== Inventario: sube un Excel (SKU, stock y precio) y anota lo que encuentras ===== */
 (function(){
   var K_CAT="inv-cat-local",K_CNT="inv-cnt-local",ID_CNT="inventario-conteo",ID_CAT="inventario";
-  var CAT=null,CNT={t:"",c:{},d:{},u:{}},LISTO=false,TMR=null;
+  var CAT=null,CNT={t:"",c:{},d:{},u:{}},LISTO=false,TMR=null,TMR2=null;
+  var K_COLS="inv-cols-ocultas",NOMS=[],COLS=[];
   var MON=new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"});
   var DESC={};D.forEach(function(r){DESC[r[0]]=r[1]});
   function q(i){return document.getElementById(i)}
@@ -9436,8 +9456,8 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
   }
   function fechaTxt(iso){try{return new Date(iso).toLocaleString("es-MX",{dateStyle:"short",timeStyle:"short"})}catch(e){return ""}}
 
-  /* Lee el Excel: busca la fila de encabezados con SKU, stock y precio */
-  function leerInventario(X,buf){
+  /* Lee el Excel: busca la fila de encabezados con SKU, stock y precio (para actualizar existencias basta SKU y stock) */
+  function leerInventario(X,buf,soloStock){
     var wb=X.read(buf,{type:"array",raw:true}),items={},n=0,i,j,s;
     for(s=0;s<wb.SheetNames.length;s++){
       var rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[s]],{header:1,raw:true,defval:""}),hi=-1,cs=-1,ck=-1,cp=-1,cd=-1;
@@ -9450,7 +9470,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
           else if(c<0&&(v.indexOf("precio")>-1||v.indexOf("price")>-1))c=j;
           else if(d<0&&(v.indexOf("descripcion")>-1||v.indexOf("nombre")>-1||v.indexOf("articulo")>-1))d=j;
         }
-        if(a>=0&&b>=0&&c>=0){hi=i;cs=a;ck=b;cp=c;cd=d}
+        if(a>=0&&b>=0&&(c>=0||soloStock)){hi=i;cs=a;ck=b;cp=c;cd=d}
       }
       if(hi<0)continue;
       for(i=hi+1;i<rows.length;i++){
@@ -9458,7 +9478,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
         if(!/^\d{1,9}$/.test(sk))continue;
         sk=("000000000"+sk).slice(-9);
         var st=num(r[ck]);
-        items[sk]={s:st==null?0:st,p:num(r[cp])||0,d:cd>=0?String(r[cd]==null?"":r[cd]).trim():""};
+        items[sk]={s:st==null?0:st,p:cp>=0?(num(r[cp])||0):0,d:cd>=0?String(r[cd]==null?"":r[cd]).trim():""};
         n++;
       }
     }
@@ -9480,10 +9500,16 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
     var pt=(CNT.d&&CNT.d[sk])||{},v=pt[k];
     return '<td class="n inv-c"><input class="inv-in" data-k="'+k+'" type="number" inputmode="numeric" min="0" step="1" aria-label="'+et+' De '+sk+'" value="'+(v==null?"":v)+'"></td>';
   }
+  /* Punto rojo: la existencia de este SKU cambió con «Actualizar Existencias»; hay que volver a contarlo */
+  function punto(sk){
+    var a=CAT.av&&CAT.av[sk];if(!a)return "";
+    var t="Existencia Cambió "+fechaTxt(a.f)+" (Antes "+a.a+"). Toca Para Quitar El Aviso";
+    return '<button type="button" class="inv-punto" data-av="'+sk+'" aria-label="'+t+'" title="'+t+'"></button>';
+  }
   function fila(sk){
     var it=CAT.items[sk],ce=celdas(sk),ds=it.d||DESC[sk]||"";
     return '<tr class="fila" data-sku="'+sk+'" data-s="'+sk+'"><td class="inv-foto">'+(FOTOS[sk]?'<img class="inv-th" data-g="1" alt="Foto '+sk+'" loading="lazy" decoding="async" src="img/'+sk+'.jpg">':'')+'</td><td><span class="sku">'+sk+'</span></td><td class="d inv-d"><span class="t">'+esc(ds)+'</span></td>'+
-      '<td class="n">'+it.s+'</td><td class="n">'+MON.format(it.p)+'</td>'+
+      '<td class="n inv-st">'+it.s+punto(sk)+'</td><td class="n">'+MON.format(it.p)+'</td>'+
       entrada(sk,"t","Top")+entrada(sk,"m","Mid")+entrada(sk,"p","Piso")+
       '<td class="n inv-c sum">'+sumaHtml(sk)+'</td>'+
       '<td class="n inv-c dif">'+ce[0]+'</td><td class="n inv-c per">'+ce[1]+'</td>'+
@@ -9661,7 +9687,10 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
       h+=fila(sk);
     });
     tb.innerHTML=h||'<tr class="vacia"><td colspan="12">Sin Coincidencias.</td></tr>';
-    q("inv-sub").textContent="Archivo: "+CAT.archivo+" · "+Object.keys(CAT.items).length+" Artículos · Subido "+fechaTxt(CAT.fecha)+
+    var pend=CAT.av?Object.keys(CAT.av).length:0;
+    q("inv-sub").textContent="Archivo: "+CAT.archivo+" · "+Object.keys(CAT.items).length+" Artículos · Subido "+fechaTxt(CAT.sub||CAT.fecha)+
+      (CAT.ae?" · Existencias Actualizadas "+fechaTxt(CAT.ae):"")+
+      (pend?" · "+pend+" Por Volver A Contar":"")+
       (fbAuth.currentUser?"":". Solo En Este Dispositivo: Entra Con Google Para Publicarlo.");
     resumen();
   }
@@ -9708,6 +9737,93 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
     }
   }
 
+  /* Actualizar Existencias: SOLO cambia el stock de los SKU que ya están en la hoja.
+     No toca el conteo (Top, Mid, Piso), la ubicación, el precio ni la lista de SKU.
+     Cada SKU cuya existencia cambió queda con un punto rojo hasta que lo toques. */
+  function publicarCat(){
+    guardar(K_CAT,CAT);
+    clearTimeout(TMR2);TMR2=setTimeout(function(){publicar(ID_CAT,CAT)},1200);
+  }
+  async function actualizarExistencias(file){
+    if(!CAT){aviso("Primero Sube El Excel De Inventario; Después Puedes Actualizar Sus Existencias.","err");return}
+    aviso("Leyendo Existencias…");
+    try{
+      var X=await cargarXLSX(),buf=await file.arrayBuffer(),r=leerInventario(X,buf,true);
+      if(!r.n){aviso("No Encontré Las Columnas «SKU» Y «Stock» (O «Existencia») En El Excel. Revisa Que Los Encabezados Estén En La Hoja.","err");return}
+      var iso=new Date().toISOString(),cam=0,igual=0,fuera=0,falt=0;
+      if(!CAT.av)CAT.av={};
+      Object.keys(r.items).forEach(function(sk){
+        var it=CAT.items[sk];
+        if(!it){fuera++;return}
+        var nv=r.items[sk].s;
+        if(nv!==it.s){CAT.av[sk]={a:it.s,f:iso};it.s=nv;cam++}else igual++;
+      });
+      Object.keys(CAT.items).forEach(function(sk){if(!r.items[sk])falt++});
+      if(!CAT.sub)CAT.sub=CAT.fecha;
+      CAT.fecha=iso;CAT.ae=iso;CAT.aa=file.name;
+      guardar(K_CAT,CAT);
+      pintar();
+      var txt=(cam?cam+(cam===1?" Existencia Cambió (Punto Rojo)":" Existencias Cambiaron (Punto Rojo)"):"Ninguna Existencia Cambió")+
+        " · "+igual+" Sin Cambio"+
+        (falt?" · "+falt+" No Venían En El Archivo (Se Quedan Igual)":"")+
+        (fuera?" · "+fuera+" SKU Del Archivo No Están En La Hoja (Se Ignoraron)":"")+". El Conteo No Se Tocó.";
+      if(fbAuth.currentUser){
+        aviso(txt+" Publicando Para Todos…","ok");
+        try{await fbSet(ID_CAT,CAT);aviso(txt+" Publicado Para Todos.","ok")}
+        catch(e){aviso(txt+" No Se Publicó Para Todos ("+(e&&e.message||"error")+").","err")}
+      }else aviso(txt+" Solo En Este Dispositivo.","ok");
+    }catch(err){
+      aviso(err&&err.message==="xl"?"No Se Pudo Cargar El Lector De Excel. Revisa Tu Conexión A Internet.":"No Se Pudo Leer El Archivo. Revisa Que Sea Un Excel O CSV.","err");
+    }
+  }
+  function quitarAviso(sk,btn){
+    if(!CAT||!CAT.av||!CAT.av[sk])return;
+    delete CAT.av[sk];
+    CAT.fecha=new Date().toISOString();
+    var td=btn&&btn.parentNode;if(btn)btn.remove();
+    publicarCat();
+    var pend=Object.keys(CAT.av).length;
+    q("inv-sub").textContent=q("inv-sub").textContent.replace(/ · \d+ Por Volver A Contar/,pend?" · "+pend+" Por Volver A Contar":"");
+    if(td&&td.focus){td.setAttribute("tabindex","-1");td.focus()}
+  }
+
+  /* Ojito en el nombre de cada columna: la oculta (se recuerda en este dispositivo) */
+  var OJO_SI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var OJO_NO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.5 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function colsAplicar(){
+    var st=q("inv-cols-css");
+    if(!st){st=document.createElement("style");st.id="inv-cols-css";document.head.appendChild(st)}
+    st.textContent=COLS.length?COLS.map(function(i){return "#inv .inv-tabla thead th:nth-child("+(i+1)+"),#inv .inv-tabla tr.fila>td:nth-child("+(i+1)+")"}).join(",")+"{display:none}":"";
+    var bar=q("inv-cols");
+    if(!COLS.length){bar.hidden=true;bar.innerHTML="";return}
+    bar.innerHTML='<span class="cols-t">Columnas Ocultas:</span>'+COLS.slice().sort(function(a,b){return a-b}).map(function(i){
+      return '<button type="button" class="col-chip" data-col="'+i+'" aria-label="Mostrar Columna '+esc(NOMS[i])+'" title="Mostrar Columna">'+OJO_NO+esc(NOMS[i])+'</button>'}).join("")+
+      (COLS.length>1?'<button type="button" class="col-chip todas" data-col="todas">Mostrar Todas</button>':"");
+    bar.hidden=false;
+  }
+  (function(){
+    var ths=document.querySelectorAll("#inv .inv-tabla thead th");
+    Array.prototype.forEach.call(ths,function(th,i){
+      NOMS[i]=th.textContent.trim();
+      var b=document.createElement("button");b.type="button";b.className="col-ojo";b.setAttribute("data-col",i);
+      b.setAttribute("aria-label","Ocultar Columna "+NOMS[i]);b.title="Ocultar Columna";b.innerHTML=OJO_SI;
+      th.insertBefore(b,th.firstChild);
+    });
+    var g=leer(K_COLS);COLS=Array.isArray(g)?g.filter(function(i){return i>=0&&i<NOMS.length}):[];
+    colsAplicar();
+    document.querySelector("#inv .inv-tabla thead").addEventListener("click",function(e){
+      var b=e.target.closest&&e.target.closest(".col-ojo");if(!b)return;
+      var i=Number(b.getAttribute("data-col"));if(COLS.indexOf(i)<0)COLS.push(i);
+      guardar(K_COLS,COLS);colsAplicar();
+    });
+    q("inv-cols").addEventListener("click",function(e){
+      var b=e.target.closest&&e.target.closest(".col-chip");if(!b)return;
+      var v=b.getAttribute("data-col");
+      COLS=v==="todas"?[]:COLS.filter(function(i){return i!==Number(v)});
+      guardar(K_COLS,COLS);colsAplicar();
+    });
+  })();
+
   /* Eventos */
   q("inv-abrir").addEventListener("click",function(){
     var o=q("inv");o.hidden=false;o.scrollTop=0;
@@ -9717,6 +9833,10 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
   q("inv-volver").addEventListener("click",function(){q("inv").hidden=true});
   q("inv-subir").addEventListener("click",function(){var f=q("inv-file");f.value="";f.click()});
   q("inv-file").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(f)subirExcel(f)});
+  q("inv-act").addEventListener("click",function(){
+    if(!CAT){aviso("Primero Sube El Excel De Inventario; Después Puedes Actualizar Sus Existencias.","err");return}
+    var f=q("inv-file2");f.value="";f.click()});
+  q("inv-file2").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(f)actualizarExistencias(f)});
   q("inv-borrar").addEventListener("click",function(){
     if(!confirm("¿Borrar Todo El Conteo?"))return;
     CNT={t:new Date().toISOString(),c:{},d:{},u:{}};guardarCnt();pintar();
@@ -9742,19 +9862,22 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
     tr.querySelector(".dif").innerHTML=ce[0];tr.querySelector(".per").innerHTML=ce[1];
     resumen();guardarCnt();
   });
-  q("inv-filas").addEventListener("click",function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-g"))foto(t)});
+  q("inv-filas").addEventListener("click",function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-g")){foto(t);return}
+    var p=t.closest&&t.closest(".inv-punto");if(p)quitarAviso(p.getAttribute("data-av"),p)});
   q("inv-filas").addEventListener("keydown",function(e){
     if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("inv-ub")){
       e.preventDefault();
-      var us=q("inv-filas").querySelectorAll(".inv-ub"),iu=Array.prototype.indexOf.call(us,e.target);
+      var us=visibles(".inv-ub"),iu=us.indexOf(e.target);
       if(us[iu+1])us[iu+1].focus();else e.target.blur();
       return;
     }
     if(e.key!=="Enter"||!e.target.classList||!e.target.classList.contains("inv-in"))return;
     e.preventDefault();
-    var todos=q("inv-filas").querySelectorAll(".inv-in"),ix=Array.prototype.indexOf.call(todos,e.target);
-    if(todos[ix+1])todos[ix+1].focus();
+    var todos=visibles(".inv-in"),ix=todos.indexOf(e.target);
+    if(todos[ix+1])todos[ix+1].focus();else e.target.blur();
   });
+  /* Las casillas de columnas ocultas no reciben el foco al pasar con Enter */
+  function visibles(sel){return Array.prototype.filter.call(q("inv-filas").querySelectorAll(sel),function(x){return x.offsetParent!==null})}
 })();
 /* ===== Calculadora De Extracobertura: Lista Autorizada Integrada (Se Puede Actualizar Con El PDF Nuevo) ===== */
 var EC_BASE={f:"Lista Autorizada",r:[[250,499.99,"100183730",109,"100184003",149],[500,749.99,"100183748",159,"100184011",229],[750,999.99,"100183756",229,"100184020",309],[1000,1249.99,"100183764",259,"100184038",389],[1250,1499.99,"100183772",319,"100184046",459],[1500,1749.99,"100183781",369,"100184054",529],[1750,1999.99,"100183799",429,"100184062",609],[2000,2249.99,"100183801",559,"100184071",679],[2250,2499.99,"100183810",629,"100184089",919],[2500,2999.99,"100183828",709,"100184097",1059],[3000,3499.99,"100183836",809,"100184100",1249],[3500,3999.99,"100183844",999,"100184118",1469],[4000,4499.99,"100183852",1249,"100184126",1539],[4500,4999.99,"100183861",1549,"100184134",1679],[5000,5999.99,"100183879",1349,"100184142",1769],[6000,6999.99,"100183887",1519,"100184151",1909],[7000,7999.99,"100183895",1609,"100184169",1929],[8000,9999.99,"100183908",1679,"100184177",2159],[10000,11999.99,"100183916",1839,"100184185",2199],[12000,14999.99,"100183924",2079,"100184193",2469],[15000,16999.99,"100183932",2169,"100184206",2839],[17000,22999.99,"100183941",3289,"100184214",3879],[23000,34499.99,"100183959",3469,"100184222",4199],[34500,45999.99,"100183967",3609,"100184231",4899],[46000,57499.99,"100183975",4089,"100184249",5379],[57500,74999.99,"100183983",4489,"100184257",6619],[75000,99999.99,"100183991",5129,"100184265",7769]].map(function(x){return {min:x[0],max:x[1],t:x[0]<5000?"Reemplazo":"Reparación",a1:{s:x[2],p:x[3]},a2:{s:x[4],p:x[5]}}})};
