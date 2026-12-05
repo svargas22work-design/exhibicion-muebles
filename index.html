@@ -1057,7 +1057,7 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
   </div>
  <div id="fin-inv" class="subir-fin "><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio · «Actualizar Existencias» Solo Cambia El Stock</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><button type="button" class="p-btn" id="inv-act">Actualizar Existencias</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><input type="file" id="inv-file2" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div></div>
 </div>
-<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 05/12 · 14:30</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
+<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 05/12 · 14:45</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
 <button type="button" class="info-btn" id="info-btn" aria-label="Cómo Usar La Página" title="Cómo Usar La Página">i</button>
 <div class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calc-tit" hidden>
  <div class="calc-wrap">
@@ -9454,24 +9454,40 @@ $id("l-cont").addEventListener("click",function(e){if(e.target.getAttribute&&e.t
    (relleno desde la orilla, así no se borra lo blanco dentro del producto) y la orilla se suaviza para no dejar halo. */
 function plOscuro(){var t=document.documentElement.getAttribute("data-theme");if(t==="dark")return true;if(t==="light")return false;
   try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}}
-var PLFX={};
+var PLFX={},PLFXQ=Promise.resolve();
+/* Recorte Con La Foto Grande (img/g/, 1000 px): se trabaja a 600 px, el fondo se agranda 1 px para no dejar halo
+   y la orilla se suaviza (desenfoque del canal alfa) para que no quede picuda. Se procesan de una en una. */
+function plCargaImg(u){return new Promise(function(ok,no){var im=new Image();im.decoding="async";im.onload=function(){ok(im)};im.onerror=no;im.src=u})}
 function plRecorta(src){if(PLFX[src])return PLFX[src];
-  return PLFX[src]=new Promise(function(ok,no){var im=new Image();
-    im.onload=function(){try{
-      var w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw 0;
-      var cv=document.createElement("canvas");cv.width=w;cv.height=h;var cx=cv.getContext("2d",{willReadFrequently:true});cx.drawImage(im,0,0);
-      var d=cx.getImageData(0,0,w,h),p=d.data,n=w*h,m=new Uint8Array(n),q=new Int32Array(n),qt=0,qh=0,i,X;
-      function mn(i){var j=i*4;return Math.min(p[j],p[j+1],p[j+2])}
-      function claro(i){var j=i*4,a=Math.min(p[j],p[j+1],p[j+2]),z=Math.max(p[j],p[j+1],p[j+2]);return a>=250&&z-a<=10}
-      function sem(i){if(!m[i]&&claro(i)){m[i]=1;q[qt++]=i}}
-      for(X=0;X<w;X++){sem(X);sem(n-w+X)}for(X=0;X<h;X++){sem(X*w);sem(X*w+w-1)}
-      while(qh<qt){i=q[qh++];X=i%w;if(X>0)sem(i-1);if(X<w-1)sem(i+1);if(i>=w)sem(i-w);if(i<n-w)sem(i+w)}
-      if(qt<n*0.01){no(0);return}
-      for(i=0;i<n;i++){if(m[i])continue;X=i%w;if((X>0&&m[i-1]===1)||(X<w-1&&m[i+1]===1)||(i>=w&&m[i-w]===1)||(i<n-w&&m[i+w]===1))m[i]=2}
-      for(i=0;i<n;i++){if(!m[i])continue;var j=i*4,v=mn(i),a=m[i]===1?(255-v)/5:(255-v)/40;if(a>=1)continue;if(a<=0){p[j+3]=0;continue}
-        for(var k=0;k<3;k++){var c=(p[j+k]-255*(1-a))/a;p[j+k]=c<0?0:c>255?255:c}p[j+3]=Math.round(a*255)}
-      cx.putImageData(d,0,0);cv.toBlob(function(b){b?ok(URL.createObjectURL(b)):no(0)},"image/png")}catch(e){no(e)}};
-    im.onerror=function(){no(0)};im.src=src})}
+  var g=/(^|\/)img\/(\d+\.jpg)$/.test(src)?src.replace(/img\/(\d+\.jpg)$/,"img/g/$1"):null;
+  var pr=PLFXQ.then(function(){return (g?plCargaImg(g).catch(function(){return plCargaImg(src)}):plCargaImg(src))}).then(function(im){
+    var W=im.naturalWidth,H=im.naturalHeight;if(!W||!H)throw 0;
+    var s=Math.min(1,600/Math.max(W,H)),w=Math.max(1,Math.round(W*s)),h=Math.max(1,Math.round(H*s));
+    var cv=document.createElement("canvas");cv.width=w;cv.height=h;var cx=cv.getContext("2d",{willReadFrequently:true});
+    cx.imageSmoothingQuality="high";cx.drawImage(im,0,0,w,h);
+    var d=cx.getImageData(0,0,w,h),p=d.data,n=w*h,m=new Uint8Array(n),q=new Int32Array(n),qt=0,qh=0,i,X,j,k;
+    function mn(i){var j=i*4;return Math.min(p[j],p[j+1],p[j+2])}
+    function claro(i){var j=i*4,a=Math.min(p[j],p[j+1],p[j+2]),z=Math.max(p[j],p[j+1],p[j+2]);return a>=248&&z-a<=10}
+    function sem(i){if(!m[i]&&claro(i)){m[i]=1;q[qt++]=i}}
+    for(X=0;X<w;X++){sem(X);sem(n-w+X)}for(X=0;X<h;X++){sem(X*w);sem(X*w+w-1)}
+    while(qh<qt){i=q[qh++];X=i%w;if(X>0)sem(i-1);if(X<w-1)sem(i+1);if(i>=w)sem(i-w);if(i<n-w)sem(i+w)}
+    if(qt<n*0.01)throw 0;
+    /* El fondo se agranda 1 px (quita el halo blanco de la orilla) */
+    for(i=0;i<n;i++){if(m[i])continue;X=i%w;if((X>0&&m[i-1]===1)||(X<w-1&&m[i+1]===1)||(i>=w&&m[i-w]===1)||(i<n-w&&m[i+w]===1))m[i]=3}
+    /* Alfa: fondo transparente; la franja siguiente, semitransparente según qué tan blanca es */
+    var al=new Float32Array(n);
+    for(i=0;i<n;i++){if(m[i]===1||m[i]===3){al[i]=m[i]===1?Math.min(1,Math.max(0,(255-mn(i))/7)):Math.min(1,Math.max(0,(255-mn(i))/60));continue}al[i]=1}
+    for(i=0;i<n;i++){if(m[i])continue;X=i%w;if((X>0&&m[i-1]===3)||(X<w-1&&m[i+1]===3)||(i>=w&&m[i-w]===3)||(i<n-w&&m[i+w]===3))al[i]=Math.min(1,Math.max(0,(255-mn(i))/30))}
+    /* Orilla suave: desenfoque [1,4,6,4,1] y se queda el menor (nunca agrega blanco) */
+    var t=new Float32Array(n),b=new Float32Array(n),K=[1,4,6,4,1];
+    for(i=0;i<n;i++){X=i%w;var v=0,sw=0;for(k=-2;k<=2;k++){var xx=X+k;if(xx<0||xx>=w)continue;v+=al[i+k]*K[k+2];sw+=K[k+2]}t[i]=v/sw}
+    for(i=0;i<n;i++){var Y=(i/w)|0,v2=0,sw2=0;for(k=-2;k<=2;k++){var yy=Y+k;if(yy<0||yy>=h)continue;v2+=t[i+k*w]*K[k+2];sw2+=K[k+2]}b[i]=Math.min(al[i],v2/sw2)}
+    for(i=0;i<n;i++){var a=b[i];j=i*4;if(a>=0.999)continue;if(a<=0.004){p[j+3]=0;continue}
+      for(k=0;k<3;k++){var c=(p[j+k]-255*(1-a))/a;p[j+k]=c<0?0:c>255?255:c}p[j+3]=Math.round(a*255)}
+    cx.putImageData(d,0,0);
+    return new Promise(function(ok,no){cv.toBlob(function(bl){bl?ok(URL.createObjectURL(bl)):no(0)},"image/png")})});
+  PLFXQ=pr.then(function(){return new Promise(function(r){setTimeout(r,0)})},function(){return new Promise(function(r){setTimeout(r,0)})});
+  return PLFX[src]=pr}
 function plFondo(img){if(!img||!(img.hasAttribute("data-g")||img.classList.contains("fx")))return;
   if(img.closest(".del")){img.setAttribute("data-fx","x");return}
   var o=img.getAttribute("data-o");
