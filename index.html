@@ -339,13 +339,13 @@ body.en-plano .modo,body.en-plano .datos,body.en-plano .progreso,body.en-plano .
 .pl-orig{display:block;max-width:100%;margin:0 0 18px;border-radius:12px;border:1.5px solid var(--linea)}
 .pl-orig[hidden]{display:none}
 /* Planograma Con La Forma De La Hoja */
-.pg-hoja{border:2px solid #9a9a9a;border-radius:6px;background:#fff;color:#1E1E1E;margin:0 0 18px;overflow:hidden}
-.pg-cab{display:grid;grid-template-columns:1fr auto;align-items:stretch;border-bottom:2px solid #9a9a9a}
-.pg-tt{font:800 clamp(17px,4.4vw,26px) var(--sans);color:#4a4a52;text-align:center;padding:12px 10px;letter-spacing:.01em}
-.pg-fe{display:flex;align-items:center;font:700 13px var(--sans);color:#4a4a52;padding:0 12px;border-left:2px solid #9a9a9a}
+.pg-hoja{border:2px solid var(--pg-borde,#9a9a9a);border-radius:6px;background:var(--pg-papel,#fff);color:var(--pg-tinta,#1E1E1E);margin:0 0 18px;overflow:hidden}
+.pg-cab{display:grid;grid-template-columns:1fr auto;align-items:stretch;border-bottom:2px solid var(--pg-borde,#9a9a9a)}
+.pg-tt{font:800 clamp(17px,4.4vw,26px) var(--sans);color:var(--pg-tt,#4a4a52);text-align:center;padding:12px 10px;letter-spacing:.01em}
+.pg-fe{display:flex;align-items:center;font:700 13px var(--sans);color:var(--pg-tt,#4a4a52);padding:0 12px;border-left:2px solid var(--pg-borde,#9a9a9a)}
 .pg-sl{display:block;width:calc(100% - 24px);margin:12px;accent-color:var(--rojo);height:28px;cursor:pointer}
-.pg-sl-b{position:sticky;bottom:0;z-index:4;width:100%;margin:0;padding:10px 70px 10px 12px;box-sizing:border-box;background:rgba(255,255,255,.94);border-top:1px solid #ddd}
-.pg-vista{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:14px 0 6px;background:#fbfbfb}
+.pg-sl-b{position:sticky;bottom:0;z-index:4;width:100%;margin:0;padding:10px 70px 10px 12px;box-sizing:border-box;background:var(--pg-sl,rgba(255,255,255,.94));border-top:1px solid var(--pg-sl-borde,#ddd)}
+.pg-vista{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:14px 0 6px;background:var(--pg-vista,#fbfbfb)}
 .pg-gond{position:relative;padding:0 12px 0 34px}
 .pg-fila{position:relative;display:flex;align-items:flex-end;height:150px;margin-top:22px}
 .pg-fila:first-child{margin-top:0}
@@ -356,10 +356,10 @@ body.en-plano .modo,body.en-plano .datos,body.en-plano .progreso,body.en-plano .
 .pg-st{position:relative;width:100%;height:100%}
 .pg-it.an .pg-st{position:sticky;left:46px;width:230px}
 .pg-fr{display:flex;height:100%}
-.pg-fr img,.pg-fr i{flex:1 1 0;min-width:0;height:100%;padding:10px 4px 34px;box-sizing:border-box;object-fit:contain;object-position:center bottom;background:#fff;cursor:zoom-in}
+.pg-fr img,.pg-fr i{flex:1 1 0;min-width:0;height:100%;padding:10px 4px 34px;box-sizing:border-box;object-fit:contain;object-position:center bottom;background:var(--pg-foto,#fff);cursor:zoom-in}
 .pg-fr.del img{object-fit:cover;object-position:center;padding:0}
-.pg-fr i{background:repeating-linear-gradient(90deg,#f1f1f1 0 6px,#fff 6px 12px)}
-.pg-et{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;background:#fff;border:1px solid #333;padding:2px 4px;font:500 13px/1.1 var(--mono);color:#111;white-space:nowrap;pointer-events:none}
+.pg-fr i{background:repeating-linear-gradient(90deg,var(--pg-ph1,#f1f1f1) 0 6px,var(--pg-ph2,#fff) 6px 12px)}
+.pg-et{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;background:var(--pg-et-bg,#fff);border:1px solid var(--pg-et-borde,#333);padding:2px 4px;font:500 13px/1.1 var(--mono);color:var(--pg-et-c,#111);white-space:nowrap;pointer-events:none}
 .pg-et.ch{font-size:11.5px;padding:2px 3px}
 .pg-q{position:absolute;top:4px;right:4px;z-index:2;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:99px;background:var(--rojo);color:#fff;font:700 11.5px/20px var(--sans);text-align:center;pointer-events:none}
 .pg-q.ct{top:auto;right:auto;bottom:6px;left:calc(50% + 52px)}
@@ -470,6 +470,8 @@ th .sm{display:none}
   --velo:rgba(0,0,0,.7);
   --sombra:0 1px 0 rgba(255,255,255,.03) inset,0 6px 18px -10px rgba(0,0,0,.7);
   --sombra-alta:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -12px rgba(0,0,0,.8);
+  --pg-papel:#1C1C1F; --pg-tinta:#F2F2F4; --pg-borde:#3A3A40; --pg-tt:#C7C7CC; --pg-vista:#141416; --pg-sl:rgba(28,28,31,.94); --pg-sl-borde:#2F2F34;
+  --pg-foto:transparent; --pg-ph1:#232327; --pg-ph2:#1A1A1D; --pg-et-bg:#26262A; --pg-et-borde:#6E6E76; --pg-et-c:#F2F2F4; --pg-mezcla:normal; --pg-espera:0;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
@@ -481,6 +483,8 @@ th .sm{display:none}
   --velo:rgba(0,0,0,.7);
   --sombra:0 1px 0 rgba(255,255,255,.03) inset,0 6px 18px -10px rgba(0,0,0,.7);
   --sombra-alta:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -12px rgba(0,0,0,.8);
+  --pg-papel:#1C1C1F; --pg-tinta:#F2F2F4; --pg-borde:#3A3A40; --pg-tt:#C7C7CC; --pg-vista:#141416; --pg-sl:rgba(28,28,31,.94); --pg-sl-borde:#2F2F34;
+  --pg-foto:transparent; --pg-ph1:#232327; --pg-ph2:#1A1A1D; --pg-et-bg:#26262A; --pg-et-borde:#6E6E76; --pg-et-c:#F2F2F4; --pg-mezcla:normal; --pg-espera:0;
 }}
 /* Detalles que en oscuro necesitan ajuste propio */
 :root[data-theme="dark"] .th,:root[data-theme="dark"] tr.pex .th{border-color:transparent}
@@ -842,9 +846,9 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
 .pll-cab{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--fondo);font:700 13.5px var(--sans);color:var(--tinta)}
 .pll-cab .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--marino);color:#fff;font-size:12px}
 .pll-cab small{margin-left:auto;font-weight:500;color:var(--gris)}
-.pll-it{display:grid;grid-template-columns:52px 1fr auto auto;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--linea);cursor:pointer}
-.pll-it img,.pll-it .ph{width:52px;height:52px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--linea)}
-.pll-it .ph{background:repeating-linear-gradient(90deg,#f1f1f1 0 6px,#fff 6px 12px)}
+.pll-it{display:grid;grid-template-columns:52px 1fr auto auto auto;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--linea);cursor:pointer}
+.pll-it img,.pll-it .ph{width:52px;height:52px;object-fit:contain;border-radius:10px;background:var(--pg-foto,#fff);border:1px solid var(--linea)}
+.pll-it .ph{background:repeating-linear-gradient(90deg,var(--pg-ph1,#f1f1f1) 0 6px,var(--pg-ph2,#fff) 6px 12px)}
 .pll-it .tx{min-width:0}
 .pll-it .tx b{display:inline-block;font:600 12.5px var(--mono);background:var(--sku-bg);border:1px solid var(--linea);padding:2px 7px;border-radius:7px;color:var(--tinta)}
 .pll-it .tx span{display:block;font-size:13.5px;line-height:1.3;color:var(--tinta);margin-top:4px}
@@ -853,6 +857,62 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
 .pll-it.hecho .tx,.pll-it.hecho img,.pll-it.hecho .qq{opacity:.4}
 .pll-it.hecho .tx span{text-decoration:line-through}
 .pll-it.pg-no{display:none}
+/* Planogramas En Modo Oscuro: La Foto Se Muestra Ya Sin Su Fondo Blanco (Mientras Se Recorta, No Se Ve El Blanco) */
+#l-cont img[data-g]:not([data-fx="1"]):not([data-fx="x"]),.pli img.fx:not([data-fx="1"]):not([data-fx="x"]){opacity:var(--pg-espera,1);transition:opacity .15s}
+/* Implementaciones (Flex O Producto Nuevo) — Se Pueden Quitar */
+.imp-f{--imp:var(--naranja);--imp-t:rgba(254,111,1,.11);--imp-txt:var(--naranja-texto)}
+.imp-n{--imp:var(--azul);--imp-t:rgba(24,104,200,.11);--imp-txt:var(--azul)}
+.pg-mas{position:absolute;right:3px;bottom:5px;z-index:3;display:grid;place-items:center;width:26px;height:26px;padding:0;border:1.5px solid var(--marino);border-radius:50%;background:var(--pg-papel,#fff);color:var(--marino);font:700 19px/1 var(--sans);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pg-mas::after{content:"";position:absolute;inset:-7px}
+.pg-mas:active{transform:scale(.9)}
+.pg-mas.ed{border-color:var(--imp);color:var(--imp-txt)}
+.pg-mas svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.pg-it.imp .pg-st{background:repeating-linear-gradient(135deg,var(--imp-t) 0 7px,transparent 7px 14px);outline:2px dashed var(--imp);outline-offset:-3px}
+.pg-it.imp .pg-fr img{padding:26px 8px 50px;background:transparent;mix-blend-mode:var(--pg-mezcla,multiply)}
+.pg-it.imp .pg-fr i{margin:26px 8px 50px;height:auto}
+.pg-imp-tag{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:3;display:inline-block;background:var(--imp);color:#fff;font:800 10px/1.2 var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pg-imp-de{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:2;width:max-content;max-width:calc(100% - 8px);box-sizing:border-box;padding:1px 6px;border:1px solid var(--imp);border-radius:99px;background:var(--pg-papel,#fff);color:var(--imp-txt);font:700 9.5px/1.3 var(--sans);white-space:nowrap;pointer-events:none}
+.pg-it.imp .pg-et{border:1.5px dashed var(--imp)}
+.pll-it .pg-mas{position:static;width:32px;height:32px;font-size:21px}
+.pll-it .pg-mas svg{width:15px;height:15px}
+.pll-it.imp{background:var(--imp-t);box-shadow:inset 4px 0 0 var(--imp);cursor:default}
+.pll-it .pg-imp-tag{position:static;transform:none;margin-left:6px;vertical-align:middle;box-shadow:none}
+.pll-it .tx .pll-de{display:block;margin-top:5px;font:500 12px/1.35 var(--sans);color:var(--imp-txt)}
+.pll-de strong{font-family:var(--mono);font-weight:700}
+.pl-imt{color:var(--naranja-texto);font-weight:600}
+/* Hoja «Implementar En Este Lugar» */
+.pli-top{display:flex;align-items:center;gap:10px;flex:none;margin:0 2px 6px}
+.pli-top b{flex:1;font:700 17px var(--sans);color:var(--tinta)}
+.pli-top .p-btn{min-height:40px;padding:8px 16px}
+.pli-c{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 2px 6px}
+.pli-lugar,.pli-act,.pli-op{position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--linea);border-radius:14px;background:var(--blanco);color:var(--tinta);text-align:left;font-family:var(--sans)}
+.pli img,.pli .ph{width:52px;height:52px;object-fit:contain;border-radius:10px;background:var(--pg-foto,#fff);border:1px solid var(--linea);box-sizing:border-box}
+.pli .ph{background:repeating-linear-gradient(90deg,var(--pg-ph1,#f1f1f1) 0 6px,var(--pg-ph2,#fff) 6px 12px)}
+.pli-lugar small,.pli-act small,.pli-op small{display:block;font:600 11.5px var(--sans);color:var(--gris)}
+.pli-lugar b,.pli-act b,.pli-op b{display:block;font:700 14px var(--mono);margin:2px 0}
+.pli-lugar span>span,.pli-act span>span,.pli-op span>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.3;color:var(--txt-2)}
+.pli-lugar{background:var(--fondo)}
+.pli-act{margin-top:16px;padding-top:20px;border:2px dashed var(--imp);background:var(--imp-t)}
+.pli-act .pg-imp-tag{top:-11px;left:14px;transform:none}
+.pli-exp{font-size:13.5px;line-height:1.45;color:var(--txt-2);margin:12px 2px 2px}
+.pli-g{font:600 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--gris);margin:16px 2px 8px}
+.pli-seg{display:flex;margin:14px 0 0}
+.pli-seg button{flex:1}
+.pli-ops{display:flex;flex-direction:column;gap:8px}
+.pli-op{cursor:pointer}
+.pli-op small{color:var(--naranja-texto)}
+.pli-op[aria-pressed="true"]{border-color:var(--naranja);box-shadow:0 0 0 3px rgba(254,111,1,.22)}
+.pli-op[aria-pressed="true"]::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--naranja);color:#fff;font:700 13px/22px var(--sans);text-align:center}
+.pli-op[disabled]{opacity:.5;cursor:not-allowed}
+.pli-op .pg-nd{display:inline-block;margin-top:4px}
+.pli-op .chip{display:inline-block;margin-top:5px;font:600 11px var(--sans);color:var(--naranja-texto)}
+.pli-sel{width:100%;font:400 15px var(--sans);padding:11px 12px;min-height:46px;border:1.5px solid var(--linea);border-radius:12px;background:var(--fondo);color:var(--tinta);box-sizing:border-box}
+.pli .pl-bus{display:block;width:100%}
+.pli-vacio{color:var(--gris);font-size:13.5px;margin:2px}
+.pli-ok{display:block;width:100%;margin-top:16px;min-height:50px;font-size:15px}
+.pli-ok[disabled]{opacity:.45;cursor:not-allowed}
+.pli-quitar{display:block;width:100%;margin-top:10px;min-height:46px;border:1.5px solid var(--rojo);border-radius:14px;background:transparent;color:var(--rojo-texto);font:700 14.5px var(--sans);cursor:pointer}
+.pli-quitar.peli{background:var(--rojo);color:#fff}
 </style>
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
@@ -997,7 +1057,7 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
   </div>
  <div id="fin-inv" class="subir-fin "><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio · «Actualizar Existencias» Solo Cambia El Stock</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><button type="button" class="p-btn" id="inv-act">Actualizar Existencias</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><input type="file" id="inv-file2" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div></div>
 </div>
-<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 29/11 · 21:15</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
+<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 05/12 · 14:30</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
 <button type="button" class="info-btn" id="info-btn" aria-label="Cómo Usar La Página" title="Cómo Usar La Página">i</button>
 <div class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calc-tit" hidden>
  <div class="calc-wrap">
@@ -1022,6 +1082,14 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
   <button type="button" data-n="ir" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>Ir A…</button>
 </nav>
 <button type="button" class="arriba106" id="arriba106" aria-label="Volver Arriba" title="Volver Arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="hoja pli" id="pl-imp" role="dialog" aria-modal="true" aria-labelledby="pli-t" hidden>
+  <div class="hoja-velo" data-x="1"></div>
+  <div class="hoja-cont">
+    <div class="hoja-asa" aria-hidden="true"></div>
+    <div class="pli-top"><b id="pli-t">Implementar En Este Lugar</b><button type="button" class="p-btn" id="pl-imp-x">Cerrar</button></div>
+    <div class="pli-c" id="pli-c"></div>
+  </div>
+</div>
 <div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Ir A Una Sección" hidden>
   <div class="hoja-velo" id="hoja-velo"></div>
   <div class="hoja-cont">
@@ -8426,11 +8494,11 @@ function buscar(){var n=document.getElementById("q").value.trim();document.getEl
   try{var m=q&&B106.modo();if(m)aviso(m==="aprox"?"No Hubo Coincidencia Exacta: Te Muestro Lo Más Parecido A «<b>"+esc(q)+"</b>».":"Ningún Artículo Tiene Todas Las Palabras: Te Muestro Los Que Tienen Más.","ok");else if(q)aviso("")}catch(e){}}
 function alEscribir(){var n=document.getElementById("q").value.trim();document.getElementById("b-limpiar").hidden=!n;if(!n&&q)buscar();}
 function foto(img){if(document.querySelector(".zoom"))return;
-  var tr=img.closest("tr")||img.closest(".pg-it"),des=tr&&tr.querySelector("td.d .t"),sku=tr&&tr.getAttribute("data-s");
+  var tr=img.closest("tr")||img.closest(".pg-it"),des=tr&&tr.querySelector("td.d .t"),sku=img.getAttribute("data-si")||(tr&&tr.getAttribute("data-s")),src0=img.getAttribute("data-o")||img.currentSrc||img.src;
   var z=document.createElement("div");z.className="zoom";z.setAttribute("role","dialog");z.setAttribute("aria-label",img.alt);
   z.innerHTML='<div class="zoom-fondo"></div>';
-  var g=new Image();g.className="zoom-img";g.alt=img.alt;g.src=img.currentSrc||img.src;z.appendChild(g);
-  var gu=(img.currentSrc||img.src).replace(/img\/([^\/?#]+\.jpg)/,"img/g/$1");
+  var g=new Image();g.className="zoom-img";g.alt=img.alt;g.src=src0;z.appendChild(g);
+  var gu=src0.replace(/img\/([^\/?#]+\.jpg)/,"img/g/$1");
   if(gu!==g.src){var gr=new Image();gr.onload=function(){g.src=gu};gr.src=gu}
   if(sku){var c=document.createElement("div");c.className="zoom-pie";c.innerHTML='<span class="sku">'+sku+'</span>'+(des?des.textContent:"");z.appendChild(c)}
   var listo=g.decode?g.decode().catch(function(){}):Promise.resolve();
@@ -9259,7 +9327,9 @@ function plIcono(t){var n=String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").
 /* «No Disponible» En Planogramas (Mantener Presionado) */
 var PLND=(function(){try{return JSON.parse(localStorage.getItem("plano-nodisp")||"{}")||{}}catch(e){return {}}})();
 function plNDGuarda(){try{localStorage.setItem("plano-nodisp",JSON.stringify(PLND))}catch(e){}}
-function plCta(pl){var u={},m=0,nd=0,ok=0;pl.ch.forEach(function(c){c.forEach(function(a){if(u[a[0]])return;u[a[0]]=1;var k=plKey(pl,a[0]);if(PLND[k])nd++;else if(PLH[k])ok++})});var t=Object.keys(u).length;return {k:t,ok:ok,nd:nd,m:ok+nd,pct:t?Math.round((ok+nd)/t*100):0}}
+var PLIM=(function(){try{return JSON.parse(localStorage.getItem("plano-impl")||"{}")||{}}catch(e){return {}}})();
+function plIMGuarda(){try{localStorage.setItem("plano-impl",JSON.stringify(PLIM))}catch(e){}}
+function plCta(pl){var u={},m=0,nd=0,ok=0,im=0;pl.ch.forEach(function(c){c.forEach(function(a){if(u[a[0]])return;u[a[0]]=1;var k=plKey(pl,a[0]);if(PLIM[k])im++;else if(PLND[k])nd++;else if(PLH[k])ok++})});var t=Object.keys(u).length;return {k:t,ok:ok,nd:nd,im:im,m:ok+nd+im,pct:t?Math.round((ok+nd+im)/t*100):0}}
 var PLVISTA=(function(){try{return localStorage.getItem("plano-vista")||"plano"}catch(e){return "plano"}})(),PLBUS="";
 function pintarPlano(){
   var cont=$id("l-cont"),h="",pl=PLSEL>=0?PLANOS[PLSEL]:null,IP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/></svg>';
@@ -9268,7 +9338,7 @@ function pintarPlano(){
   $id("l-orig").textContent=oi.hidden?"Ver Planograma Original":"Ocultar Original";
   [].forEach.call($id("l-tabs").querySelectorAll("button"),function(b){var p=+b.getAttribute("data-pas"),n=PLANOS.filter(function(x){return x.p===p}).length;
     b.setAttribute("aria-pressed",p===PLPAS);b.innerHTML="Pasillo "+p+"<small>"+n+"</small>"});
-  function av(p){var c=plCuenta(p),x=plCta(p);return {k:c.k,s:c.s,m:x.m,nd:x.nd,pct:x.pct}}
+  function av(p){var c=plCuenta(p),x=plCta(p);return {k:c.k,s:c.s,m:x.m,nd:x.nd,im:x.im,pct:x.pct}}
   if(!pl){
     $id("l-tit").textContent="Planogramas";
     var lst=PLANOS.map(function(p,i){return [p,i]}).filter(function(x){return x[0].p===PLPAS});
@@ -9277,16 +9347,16 @@ function pintarPlano(){
     else{h='<div class="pl-lista">';lst.forEach(function(x){var a=av(x[0]),okk=a.k&&a.m>=a.k;
       var ico=plIcono(x[0].t);
       h+='<button type="button" class="pl-card" data-pl="'+x[1]+'" style="--c:'+ico.c+'"><span class="pl-c1"><span class="pl-ic" style="background:'+ico.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ico.svg+'</svg></span><span><b>'+esc(x[0].t)+'</b><small>'+x[0].ch.length+' Charolas · '+a.k+' SKU'+(x[0].dn?' · Doble Nivel':'')+'</small></span><span class="pl-go" aria-hidden="true">›</span></span>'
-        +'<span class="pl-bar'+(okk?' ok':'')+'"><i style="width:'+a.pct+'%"></i></span><span class="pl-av"><span'+(okk?' class="ok"':'')+'>'+(okk?'✓ Completo':a.m+' De '+a.k+' Revisados')+(a.nd?' · <span class="pl-ndt">'+a.nd+' No Disp.</span>':'')+'</span><span>'+a.pct+' %</span></span></button>'});
+        +'<span class="pl-bar'+(okk?' ok':'')+'"><i style="width:'+a.pct+'%"></i></span><span class="pl-av"><span'+(okk?' class="ok"':'')+'>'+(okk?'✓ Completo':a.m+' De '+a.k+' Revisados')+(a.nd?' · <span class="pl-ndt">'+a.nd+' No Disp.</span>':'')+(a.im?' · <span class="pl-imt">'+a.im+' Impl.</span>':'')+'</span><span>'+a.pct+' %</span></span></button>'});
       h+='</div>'}
     cont.innerHTML=h;return}
   var a=av(pl),okk=a.k&&a.m>=a.k,mismos=PLANOS.map(function(p,i){return i}).filter(function(i){return PLANOS[i].p===pl.p}),pos=mismos.indexOf(PLSEL);
   $id("l-tit").textContent=pl.t;
   $id("l-sub").textContent="Pasillo "+pl.p+(pl.f?" · Del "+pl.f:"")+" · "+pl.ch.length+" Charolas"+(a.s?" · "+a.s+" Piezas":"");
   var icp=plIcono(pl.t);
-  h='<div class="pl-head"><div class="pl-tt2"><span class="pl-ic" style="background:'+icp.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icp.svg+'</svg></span><b>'+esc(pl.t)+'</b></div><div class="pl-av"><span><b id="pl-m">'+a.m+'</b> De '+a.k+' SKU Revisados<span class="pl-ndt" id="pl-nd">'+(a.nd?' · '+a.nd+(a.nd===1?' No Disponible':' No Disponibles'):'')+'</span></span><span id="pl-p">'+(okk?'✓ Completo':a.pct+' %')+'</span></div><div class="pl-bar'+(okk?' ok':'')+'" id="pl-bar"><i style="width:'+a.pct+'%"></i></div>'
+  h='<div class="pl-head"><div class="pl-tt2"><span class="pl-ic" style="background:'+icp.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icp.svg+'</svg></span><b>'+esc(pl.t)+'</b></div><div class="pl-av"><span><b id="pl-m">'+a.m+'</b> De '+a.k+' SKU Revisados<span class="pl-ndt" id="pl-nd">'+(a.nd?' · '+a.nd+(a.nd===1?' No Disponible':' No Disponibles'):'')+'</span><span class="pl-imt" id="pl-im">'+(a.im?' · '+a.im+(a.im===1?' Implementado':' Implementados'):'')+'</span></span><span id="pl-p">'+(okk?'✓ Completo':a.pct+' %')+'</span></div><div class="pl-bar'+(okk?' ok':'')+'" id="pl-bar"><i style="width:'+a.pct+'%"></i></div>'
    +'<div class="pl-ctrl"><div class="pl-seg" role="group" aria-label="Vista"><button type="button" data-v="plano" aria-pressed="'+(PLVISTA==="plano")+'">Planograma</button><button type="button" data-v="lista" aria-pressed="'+(PLVISTA==="lista")+'">Lista</button></div>'
-   +'<input class="pl-bus" id="pl-bus" type="search" placeholder="Buscar SKU O Artículo Aquí" autocomplete="off" value="'+esc(PLBUS)+'"></div><p class="pl-tip">✓ Marca Lo Que Ya Está En Su Lugar · <b>Mantén Presionado</b> Un Producto Para Marcarlo Como <b>No Disponible</b></p></div>';
+   +'<input class="pl-bus" id="pl-bus" type="search" placeholder="Buscar SKU O Artículo Aquí" autocomplete="off" value="'+esc(PLBUS)+'"></div><p class="pl-tip">✓ Marca Lo Que Ya Está En Su Lugar · <b>Mantén Presionado</b> Un Producto Para Marcarlo Como <b>No Disponible</b> · Toca <b>+</b> Para Poner Un <b>Flex</b> O Un <b>Producto Nuevo</b> En Su Lugar</p></div>';
   var filas=[];
   pl.ch.forEach(function(ch,ci){var n=(pl.c0||1)+ci;
     if(pl.dn&&!(pl.u&&pl.u[n])){var m=Math.ceil(ch.length/2);filas.push({n:n,l:"",ch:ch.slice(0,m)});filas.push({n:n,l:"b",ch:ch.slice(m)})}
@@ -9297,10 +9367,10 @@ function pintarPlano(){
       if(fi.n!==ult){if(ult!==null)h+='</div>';ult=fi.n;var tot=pl.ch[fi.n-(pl.c0||1)];
         h+=(pl.prov&&pl.prov[fi.n]?'<div class="pg-prov" style="position:static;margin:4px 0 10px">'+esc(pl.prov[fi.n])+'</div>':'')+'<div class="pll-ch"><div class="pll-cab"><span class="n">'+fi.n+'</span>Charola '+fi.n+'<small>'+(tot?tot.length:0)+' SKU</small></div>'}
       ch.forEach(function(x){var sku=x[0],hk=!!PLH[plKey(pl,sku)],r=IDX[sku],src=foto(sku);
-        var nd=!!PLND[plKey(pl,sku)];
+        var nd=!!PLND[plKey(pl,sku)],imx=PLIM[plKey(pl,sku)];if(imx){h+=plImpFila(pl,sku,imx);return}
         h+='<label class="pll-it pg-it'+(hk?' hecho':'')+(nd?' nd':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'">'+(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
           +'<span class="tx"><b>'+sku+'</b><em class="pg-nd">No Disponible</em>'+(fi.l?' <small style="color:var(--gris)">Nivel 2</small>':'')+'<span>'+(r?r[1]:"Sin Descripción En El Catálogo")+'</span></span>'
-          +(x[1]?'<span class="qq">×'+x[1]+'</span>':'<span></span>')+'<input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'></label>'})});
+          +(x[1]?'<span class="qq">×'+x[1]+'</span>':'<span></span>')+'<input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'>'+plMas(pl,sku)+'</label>'})});
     if(ult!==null)h+='</div>'}
   else{
     var CW=128,NV=4,ANCHO=(pl.dn?NV:Math.max.apply(null,pl.ch.map(function(ch){return ch.length})))*CW+46;
@@ -9310,23 +9380,23 @@ function pintarPlano(){
       if(pl.prov&&pl.prov[fi.n]&&!fi.l)h+='<div class="pg-prov">'+esc(pl.prov[fi.n])+'</div>';
       h+='<div class="pg-fila"><span class="pg-num'+(fi.l?' pg-num2':'')+'" aria-label="Charola '+fi.n+(pl.dn?(fi.l?' Nivel 2':' Nivel 1'):'')+'">'+(fi.l?'↳':fi.n)+'</span>';
       ch.forEach(function(x){var sku=x[0],hk=!!PLH[plKey(pl,sku)];if(OJO.l&&hk)return;var src=foto(sku),r=IDX[sku];
-        var nd=!!PLND[plKey(pl,sku)];
+        var nd=!!PLND[plKey(pl,sku)],imx=PLIM[plKey(pl,sku)];if(imx){h+=plImpCelda(pl,sku,imx,CW);return}
         h+='<div class="pg-it'+(hk?' hecho':'')+(nd?' nd':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'" style="width:'+CW+'px" title="'+esc(r?r[1]:sku)+'"><div class="pg-st"><em class="pg-nd">No Disponible</em><input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'><div class="pg-fr">'
-          +(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-et ch">'+sku+'</span>'+(x[1]?'<span class="pg-q" title="Piezas">'+x[1]+'</span>':'')+'</div></div>'});
+          +(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-et ch">'+sku+'</span>'+(x[1]?'<span class="pg-q" title="Piezas">'+x[1]+'</span>':'')+plMas(pl,sku)+'</div></div>'});
       h+='</div><div class="pg-rep" style="width:'+(ch.length*CW+10)+'px"></div>'});
     h+='</div></div><input type="range" class="pg-sl pg-sl-b" min="0" max="1000" value="0" aria-label="Deslizar El Planograma De Lado A Lado"></div>'}
   var pv=pos>0?PLANOS[mismos[pos-1]]:null,sg=pos<mismos.length-1?PLANOS[mismos[pos+1]]:null;
   h+='<div class="pl-nav"><button type="button" class="ant" data-ir="'+(pv?mismos[pos-1]:"")+'"'+(pv?'':' disabled')+'><small>← Anterior</small>'+(pv?esc(pv.t):'')+'</button><button type="button" class="sig" data-ir="'+(sg?mismos[pos+1]:"")+'"'+(sg?'':' disabled')+'><small>Siguiente →</small>'+(sg?esc(sg.t):'')+'</button></div>';
-  cont.innerHTML=h;plFiltra(false);
+  cont.innerHTML=h;plFiltra(false);plFondos(cont);
   var v=$id("l-vista"),sl=cont.querySelector(".pg-sl-b");
   if(v&&sl){var mov=false;function mx(){return Math.max(1,v.scrollWidth-v.clientWidth)}
     sl.addEventListener("input",function(){mov=true;v.scrollLeft=this.value/1000*mx();mov=false});
     v.addEventListener("scroll",function(){if(mov)return;sl.value=Math.round(v.scrollLeft/mx()*1000)},{passive:true})}}
 function plFiltra(ir){var cont=$id("l-cont"),t=PLBUS.trim(),pri=null;
-  [].forEach.call(cont.querySelectorAll(".pg-it"),function(it){var sku=it.getAttribute("data-s"),r=IDX[sku],si=!t||B106.texto(t,(r?r[1]:""),sku);
+  [].forEach.call(cont.querySelectorAll(".pg-it"),function(it){var sku=it.getAttribute("data-s"),r=IDX[sku],s2=it.getAttribute("data-si"),r2=s2&&IDX[s2],si=!t||B106.texto(t,(r?r[1]:""),sku)||(!!s2&&B106.texto(t,(r2?r2[1]:""),s2));
     it.classList.toggle("pg-no",!!t&&!si);it.classList.toggle("pg-hit",!!t&&si);if(t&&si&&!pri)pri=it});
   if(ir&&pri){pri.scrollIntoView({block:"center",inline:"center",behavior:quieto?"auto":"smooth"})}}
-function plProg(){var pl=PLANOS[PLSEL];if(!pl)return;var c=plCuenta(pl),x=plCta(pl),m=x.m,p=x.pct,okk=c.k&&m>=c.k;var ndn=$id("pl-nd");if(ndn)ndn.textContent=x.nd?" · "+x.nd+(x.nd===1?" No Disponible":" No Disponibles"):"";
+function plProg(){var pl=PLANOS[PLSEL];if(!pl)return;var c=plCuenta(pl),x=plCta(pl),m=x.m,p=x.pct,okk=c.k&&m>=c.k;var ndn=$id("pl-nd");if(ndn)ndn.textContent=x.nd?" · "+x.nd+(x.nd===1?" No Disponible":" No Disponibles"):"";var imn=$id("pl-im");if(imn)imn.textContent=x.im?" · "+x.im+(x.im===1?" Implementado":" Implementados"):"";
   var a=$id("pl-m"),b=$id("pl-p"),br=$id("pl-bar");if(a)a.textContent=m;if(b)b.textContent=okk?"✓ Completo":p+" %";if(br){br.classList.toggle("ok",!!okk);br.firstChild.style.width=p+"%"}
   $id("l-sub").textContent="Pasillo "+pl.p+(pl.f?" · Del "+pl.f:"")+" · "+pl.ch.length+" Charolas"+(c.s?" · "+c.s+" Piezas":"")}
 function abrirPlano(){PLANO=true;PLSEL=-1;PROMO=false;PREC=false;INICIO=false;pintar(true);window.scrollTo(0,0)}
@@ -9350,7 +9420,7 @@ $id("l-cont").addEventListener("change",function(e){var t=e.target;if(!t.classLi
     toast(on?el.getAttribute("data-s")+" · No Disponible":el.getAttribute("data-s")+" · Disponible De Nuevo");plProg();
     if(OJO.l&&!on)return}
   function fin(){clearTimeout(tm);tm=null;if(it)it.classList.remove("presiona");it=null}
-  c.addEventListener("pointerdown",function(e){hecho=false;var el=e.target.closest(".pg-it[data-k]");if(!el||e.button>0)return;if(e.target.classList.contains("pg-ck"))return;
+  c.addEventListener("pointerdown",function(e){hecho=false;var el=e.target.closest(".pg-it[data-k]");if(!el||e.button>0)return;if(e.target.classList.contains("pg-ck")||e.target.closest(".pg-mas")||el.classList.contains("imp"))return;
     fin();it=el;x0=e.clientX;y0=e.clientY;el.classList.add("presiona");tm=setTimeout(function(){hecho=true;setTimeout(function(){hecho=false},700);alternar(el);fin()},550)});
   c.addEventListener("pointermove",function(e){if(tm&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10))fin()});
   ["pointerup","pointercancel","pointerleave"].forEach(function(t){c.addEventListener(t,function(){if(tm)fin()})});
@@ -9372,12 +9442,140 @@ $id("l-orig").onclick=function(){var pl=PLANOS[PLSEL],oi=$id("l-img");if(!pl)ret
   if(oi.hidden){oi.src=pl.img;oi.hidden=false;this.textContent="Ocultar Planograma Original"}else{oi.hidden=true;this.textContent="Ver Planograma Original"}};
 $id("l-tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-pas]");if(!b)return;PLPAS=+b.getAttribute("data-pas");pintar(false)});
 $id("l-cont").addEventListener("click",function(e){var t=e.target;
+  var mb=t.closest&&t.closest(".pg-mas");if(mb){e.preventDefault();plImpAbrir(mb.getAttribute("data-imp"));return}
   if(t.getAttribute&&t.getAttribute("data-g")){foto(t);return}
   var b=t.closest(".pl-card");if(b){PLSEL=+b.getAttribute("data-pl");pintar(true);window.scrollTo(0,0);return}
   var sg=t.closest(".pl-seg button[data-v]");if(sg){PLVISTA=sg.getAttribute("data-v");try{localStorage.setItem("plano-vista",PLVISTA)}catch(x){}pintarPlano();return}
   var n=t.closest(".pl-nav button[data-ir]");if(n&&n.getAttribute("data-ir")!==""){PLSEL=+n.getAttribute("data-ir");PLBUS="";pintar(true);window.scrollTo(0,0)}});
 $id("l-cont").addEventListener("click",function(e){if(e.target.getAttribute&&e.target.getAttribute("data-g")&&e.target.closest(".pll-it"))e.preventDefault()},true);
 ["p","c","m"].forEach(ojoPoner);
+/* ===== Planogramas En Modo Oscuro: Las Fotos Pierden Su Fondo Blanco =====
+   Las fotos del catálogo traen fondo blanco. En oscuro se quita el blanco que toca los bordes de la foto
+   (relleno desde la orilla, así no se borra lo blanco dentro del producto) y la orilla se suaviza para no dejar halo. */
+function plOscuro(){var t=document.documentElement.getAttribute("data-theme");if(t==="dark")return true;if(t==="light")return false;
+  try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}}
+var PLFX={};
+function plRecorta(src){if(PLFX[src])return PLFX[src];
+  return PLFX[src]=new Promise(function(ok,no){var im=new Image();
+    im.onload=function(){try{
+      var w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw 0;
+      var cv=document.createElement("canvas");cv.width=w;cv.height=h;var cx=cv.getContext("2d",{willReadFrequently:true});cx.drawImage(im,0,0);
+      var d=cx.getImageData(0,0,w,h),p=d.data,n=w*h,m=new Uint8Array(n),q=new Int32Array(n),qt=0,qh=0,i,X;
+      function mn(i){var j=i*4;return Math.min(p[j],p[j+1],p[j+2])}
+      function claro(i){var j=i*4,a=Math.min(p[j],p[j+1],p[j+2]),z=Math.max(p[j],p[j+1],p[j+2]);return a>=250&&z-a<=10}
+      function sem(i){if(!m[i]&&claro(i)){m[i]=1;q[qt++]=i}}
+      for(X=0;X<w;X++){sem(X);sem(n-w+X)}for(X=0;X<h;X++){sem(X*w);sem(X*w+w-1)}
+      while(qh<qt){i=q[qh++];X=i%w;if(X>0)sem(i-1);if(X<w-1)sem(i+1);if(i>=w)sem(i-w);if(i<n-w)sem(i+w)}
+      if(qt<n*0.01){no(0);return}
+      for(i=0;i<n;i++){if(m[i])continue;X=i%w;if((X>0&&m[i-1]===1)||(X<w-1&&m[i+1]===1)||(i>=w&&m[i-w]===1)||(i<n-w&&m[i+w]===1))m[i]=2}
+      for(i=0;i<n;i++){if(!m[i])continue;var j=i*4,v=mn(i),a=m[i]===1?(255-v)/5:(255-v)/40;if(a>=1)continue;if(a<=0){p[j+3]=0;continue}
+        for(var k=0;k<3;k++){var c=(p[j+k]-255*(1-a))/a;p[j+k]=c<0?0:c>255?255:c}p[j+3]=Math.round(a*255)}
+      cx.putImageData(d,0,0);cv.toBlob(function(b){b?ok(URL.createObjectURL(b)):no(0)},"image/png")}catch(e){no(e)}};
+    im.onerror=function(){no(0)};im.src=src})}
+function plFondo(img){if(!img||!(img.hasAttribute("data-g")||img.classList.contains("fx")))return;
+  if(img.closest(".del")){img.setAttribute("data-fx","x");return}
+  var o=img.getAttribute("data-o");
+  if(!plOscuro()){img.removeAttribute("data-fx");if(o){img.removeAttribute("data-o");img.src=o}return}
+  if(img.getAttribute("data-fx"))return;
+  if(!img.complete||!img.naturalWidth)return; /* Se procesa al cargar (evento load) */
+  o=img.getAttribute("src");if(!o){img.setAttribute("data-fx","x");return}
+  img.setAttribute("data-o",o);img.setAttribute("data-fx","p");
+  plRecorta(o).then(function(u){if(img.getAttribute("data-o")!==o)return;if(!plOscuro()){plFondo(img);return}img.setAttribute("data-fx","1");img.src=u},
+    function(){if(img.getAttribute("data-o")===o)img.setAttribute("data-fx","x")})}
+function plFondos(c){if(c)[].forEach.call(c.querySelectorAll("img[data-g],img.fx"),plFondo)}
+(function(){var cs=[$id("l-cont"),$id("pl-imp")];
+  cs.forEach(function(c){if(!c)return;
+    c.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")plFondo(t)},true);
+    c.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&!t.getAttribute("data-o"))t.setAttribute("data-fx","x")},true)});
+  function todo(){cs.forEach(plFondos)}
+  new MutationObserver(todo).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  try{var mq=matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",todo);else mq.addListener(todo)}catch(e){}})();
+
+/* ===== Implementaciones En Planogramas: Flex O Producto Nuevo (Revocables) =====
+   Cuando falta el producto del planograma se cubre su lugar: «Flex» = se recorre un producto que sí está en el planograma;
+   «Producto Nuevo» = un SKU que no viene en la hoja. Queda marcado (rayado, etiqueta y «Lugar De …») y se quita con el lápiz. */
+var PLI={k:null,s:null,sel:null,tipo:"f",q:"",nota:null};
+var IC_LAPIZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+function plSrc(s){return FOTOS[s]?"img/"+s+".jpg":(PLFOTO[s]||"")}
+function plDesc(s){var r=IDX[s];return r?r[1]:"Sin Descripción En El Catálogo"}
+function plPos(pl,s){for(var i=0;i<pl.ch.length;i++)for(var j=0;j<pl.ch[i].length;j++)if(pl.ch[i][j][0]===s)return {c:i,j:j};return null}
+function plCharola(pl,i){return (pl.c0||1)+i}
+function plMini(s){var src=plSrc(s);return src?'<img class="fx" alt="" src="'+src+'">':'<span class="ph"></span>'}
+function plMas(pl,sku){return '<button type="button" class="pg-mas" data-imp="'+esc(plKey(pl,sku))+'" aria-label="Implementar Otro Producto En El Lugar De '+sku+'" title="Implementar: Flex O Producto Nuevo">+</button>'}
+function plImpTxt(im){return im.t==="n"?"Producto Nuevo":"Flex"}
+function plImpCelda(pl,sku,im,CW){var k=plKey(pl,sku),s=im.s,src=plSrc(s),ti=plImpTxt(im)+" "+s+" · "+plDesc(s)+" · En Lugar De "+sku+(im.n?" · "+im.n:"");
+  return '<div class="pg-it imp imp-'+im.t+'" data-s="'+sku+'" data-si="'+s+'" data-k="'+esc(k)+'" style="width:'+CW+'px" title="'+esc(ti)+'"><div class="pg-st"><em class="pg-imp-tag">'+(im.t==="n"?"★ Nuevo":"↔ Flex")+'</em><div class="pg-fr">'
+    +(src?'<img data-g="1" data-si="'+s+'" alt="Foto '+s+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-imp-de">Lugar De '+sku+'</span><span class="pg-et ch">'+s+'</span>'
+    +'<button type="button" class="pg-mas ed" data-imp="'+esc(k)+'" aria-label="Editar O Quitar La Implementación En El Lugar De '+sku+'" title="Editar O Quitar">'+IC_LAPIZ+'</button></div></div>'}
+function plImpFila(pl,sku,im){var k=plKey(pl,sku),s=im.s,src=plSrc(s);
+  return '<div class="pll-it pg-it imp imp-'+im.t+'" data-s="'+sku+'" data-si="'+s+'" data-k="'+esc(k)+'">'+(src?'<img data-g="1" data-si="'+s+'" alt="Foto '+s+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
+    +'<span class="tx"><b>'+s+'</b><em class="pg-imp-tag">'+(im.t==="n"?"★ Nuevo":"↔ Flex")+'</em><span>'+esc(plDesc(s))+'</span><small class="pll-de">En Lugar De <strong>'+sku+'</strong> · '+esc(plDesc(sku))+(im.n?' · '+esc(im.n):'')+(im.f?' · Desde '+esc(im.f):'')+'</small></span><span></span><span></span>'
+    +'<button type="button" class="pg-mas ed" data-imp="'+esc(k)+'" aria-label="Editar O Quitar La Implementación En El Lugar De '+sku+'" title="Editar O Quitar">'+IC_LAPIZ+'</button></div>'}
+function plRepinta(){var v=$id("l-vista"),x=v?v.scrollLeft:0,y=window.scrollY;pintarPlano();var v2=$id("l-vista");if(v2)v2.scrollLeft=x;window.scrollTo(0,y);plProg()}
+function plToast(m){var d=$id("pl-toast");if(!d){d=document.createElement("div");d.id="pl-toast";d.className="pl-toast";d.setAttribute("role","status");document.body.appendChild(d)}
+  d.textContent=m;d.classList.add("ver");clearTimeout(d._t);d._t=setTimeout(function(){d.classList.remove("ver")},2200)}
+function plTipoFinal(s){var pl=PLANOS[PLSEL];return pl&&plPos(pl,s)?"f":"n"}
+function plOp(pl,s,et){var nd=!!PLND[plKey(pl,s)],en=plPos(pl,s),fl=PLI.tipo==="n"&&en;
+  return '<button type="button" class="pli-op" data-sel="'+s+'" aria-pressed="'+(PLI.sel===s)+'"'+(nd?' disabled':'')+'>'+plMini(s)+'<span>'+(et?'<small>'+esc(et)+'</small>':'')+'<b>'+s+'</b><span>'+esc(plDesc(s))+'</span>'
+    +(nd?'<em class="pg-nd">No Disponible</em>':'')+(fl?'<em class="chip">Ya Está En Este Planograma (Charola '+plCharola(pl,en.c)+') · Va Como Flex</em>':'')+'</span></button>'}
+function plImpAbrir(k){var pl=PLANOS[PLSEL];if(!pl||!k)return;var im=PLIM[k];
+  PLI={k:k,s:k.split("|").pop(),sel:null,tipo:im?im.t:"f",q:"",nota:null};plImpPinta();$id("pl-imp").hidden=false;$id("pli-c").scrollTop=0}
+function plImpCierra(){var h=$id("pl-imp");if(h)h.hidden=true;PLI.k=null}
+function plImpPinta(){var pl=PLANOS[PLSEL],k=PLI.k,s=PLI.s,im=PLIM[k],pos=plPos(pl,s),h="";
+  $id("pli-t").textContent=im?"Implementación En Este Lugar":"Implementar En Este Lugar";
+  h+='<div class="pli-lugar">'+plMini(s)+'<span><small>Lugar Del Planograma'+(pos?' · Charola '+plCharola(pl,pos.c)+' · Posición '+(pos.j+1):'')+'</small><b>'+s+'</b><span>'+esc(plDesc(s))+'</span></span></div>';
+  if(im)h+='<div class="pli-act imp-'+im.t+'"><em class="pg-imp-tag">'+(im.t==="n"?"★ Producto Nuevo":"↔ Flex")+'</em>'+plMini(im.s)+'<span><small>Puesto Aquí'+(im.f?' El '+esc(im.f):'')+(im.n?' · '+esc(im.n):'')+'</small><b>'+im.s+'</b><span>'+esc(plDesc(im.s))+'</span></span></div>'
+    +'<button type="button" class="pli-quitar" id="pli-quitar">Quitar Implementación</button><p class="pli-g">O Cámbiala Por Otra</p>';
+  else h+='<p class="pli-exp">¿No Hay Este Producto? Cubre Su Lugar Con Un <b>Flex</b> (Recorres Un Producto Del Planograma) O Con Un <b>Producto Nuevo</b> Que No Está En La Hoja. Queda Marcado Como Implementación Y Lo Quitas Cuando Llegue El Original.</p>';
+  h+='<div class="pl-seg pli-seg" role="group" aria-label="Tipo De Implementación"><button type="button" data-t="f" aria-pressed="'+(PLI.tipo==="f")+'">↔ Flex</button><button type="button" data-t="n" aria-pressed="'+(PLI.tipo==="n")+'">★ Producto Nuevo</button></div>';
+  if(PLI.tipo==="f"){var V=[];
+    function add(a,et){if(!a||a[0]===s||V.some(function(v){return v.s===a[0]}))return;V.push({s:a[0],et:et})}
+    if(pos){var c=pl.ch[pos.c],up=pl.ch[pos.c-1],dn=pl.ch[pos.c+1];
+      add(c[pos.j-1],"← Izquierda");add(c[pos.j+1],"Derecha →");
+      if(up)add(up[Math.min(pos.j,up.length-1)],"↑ Arriba · Charola "+plCharola(pl,pos.c-1));
+      if(dn)add(dn[Math.min(pos.j,dn.length-1)],"↓ Abajo · Charola "+plCharola(pl,pos.c+1))}
+    h+='<p class="pli-g">Productos De Al Lado</p><div class="pli-ops">'+(V.length?V.map(function(v){return plOp(pl,v.s,v.et)}).join(""):'<p class="pli-vacio">No Tiene Productos Al Lado; Elige Otro Abajo.</p>')+'</div>';
+    h+='<p class="pli-g">Otro Del Planograma</p><select class="pli-sel" id="pli-sel" aria-label="Otro Producto Del Planograma"><option value="">Elige Un SKU…</option>';
+    var u={};pl.ch.forEach(function(c,ci){c.forEach(function(a){if(a[0]===s||u[a[0]]||PLND[plKey(pl,a[0])])return;u[a[0]]=1;
+      h+='<option value="'+a[0]+'"'+(PLI.sel===a[0]?' selected':'')+'>Charola '+plCharola(pl,ci)+' · '+a[0]+' · '+esc(plDesc(a[0]).slice(0,46))+'</option>'})});
+    h+='</select>'}
+  else h+='<p class="pli-g">Busca El Producto Nuevo</p><input class="pl-bus" id="pli-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="SKU O Nombre Del Producto" value="'+esc(PLI.q)+'"><div class="pli-ops" id="pli-res" style="margin-top:8px"></div>';
+  h+='<p class="pli-g">Nota (Opcional)</p><input class="pl-bus" id="pli-nota" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Ya Se Pidió, Llega El Martes" value="'+esc(PLI.nota!=null?PLI.nota:(im&&im.n)||"")+'">';
+  h+='<button type="button" class="p-btn pri pli-ok" id="pli-ok" disabled>Elige Un Producto</button>';
+  $id("pli-c").innerHTML=h;if(PLI.tipo==="n")plImpBusca();plImpSel(PLI.sel);plFondos($id("pli-c"))}
+function plImpBusca(){var r=$id("pli-res");if(!r)return;var t=(PLI.q||"").trim(),pl=PLANOS[PLSEL],L=[],i;
+  if(!t){r.innerHTML='<p class="pli-vacio">Escribe El SKU O Parte Del Nombre.</p>';return}
+  if(/^\d+$/.test(t)){var t0=t.replace(/^0+/,""),ex=t.length<=9?("000000000"+t).slice(-9):t;
+    if(IDX[ex])L.push(ex);
+    for(i=0;i<D.length&&L.length<8;i++){var k=D[i][0];if(L.indexOf(k)<0&&t0&&k.replace(/^0+/,"").indexOf(t0)===0)L.push(k)}
+    for(i=0;i<D.length&&L.length<8;i++){k=D[i][0];if(L.indexOf(k)<0&&t0&&k.indexOf(t0)>-1)L.push(k)}
+    if(t.length>=6&&t.length<=9&&!IDX[ex]&&ex!==PLI.s)L.unshift("#"+ex)}
+  else{var R=null;try{R=B106.resolver(t)}catch(e){}if(R)for(i in R){L.push(D[i][0]);if(L.length>=8)break}}
+  L=L.filter(function(x){return x!==PLI.s});
+  r.innerHTML=L.length?L.map(function(x){if(x.charAt(0)==="#"){x=x.slice(1);return '<button type="button" class="pli-op" data-sel="'+x+'" aria-pressed="'+(PLI.sel===x)+'"><span class="ph"></span><span><small>Usar Este SKU</small><b>'+x+'</b><span>No Está En El Catálogo De La Página</span></span></button>'}return plOp(pl,x,"")}).join("")
+    :'<p class="pli-vacio">No Encontré Nada; Prueba Con El SKU Completo.</p>';
+  plFondos(r)}
+function plImpSel(s){var c=$id("pli-c");PLI.sel=s||null;
+  [].forEach.call(c.querySelectorAll(".pli-op"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-sel")===PLI.sel)});
+  var sl=$id("pli-sel");if(sl)sl.value=PLI.sel&&sl.querySelector('option[value="'+PLI.sel+'"]')?PLI.sel:"";
+  var b=$id("pli-ok");if(!b)return;b.disabled=!PLI.sel;
+  b.textContent=PLI.sel?(plTipoFinal(PLI.sel)==="n"?"Poner Producto Nuevo ":"Poner Flex ")+PLI.sel+" Aquí":"Elige Un Producto"}
+function plImpGuarda(){var k=PLI.k,s=PLI.sel;if(!k||!s)return;var nt=$id("pli-nota"),d=new Date(),o=k.split("|").pop();
+  PLIM[k]={t:plTipoFinal(s),s:s,n:(nt?nt.value:"").trim(),f:("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)};
+  delete PLH[k];delete PLND[k];plIMGuarda();plGuarda();plNDGuarda();
+  var tx=plImpTxt(PLIM[k]);plImpCierra();plRepinta();plToast(tx+" "+s+" · En Lugar De "+o)}
+(function(){var hj=$id("pl-imp");if(!hj)return;
+  hj.addEventListener("click",function(e){var t=e.target;
+    if(t.getAttribute("data-x")||t.id==="pl-imp-x"){plImpCierra();return}
+    var sg=t.closest(".pli-seg button[data-t]");if(sg){var nt=$id("pli-nota");if(nt)PLI.nota=nt.value;PLI.tipo=sg.getAttribute("data-t");PLI.sel=null;plImpPinta();return}
+    var op=t.closest(".pli-op");if(op&&!op.disabled){plImpSel(op.getAttribute("data-sel"));return}
+    if(t.id==="pli-ok"){plImpGuarda();return}
+    if(t.id==="pli-quitar"){if(!t.classList.contains("peli")){t.classList.add("peli");t.textContent="¿Quitar? Toca De Nuevo";clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("peli");t.textContent="Quitar Implementación"},3000);return}
+      var k=PLI.k,o=PLI.s;delete PLIM[k];plIMGuarda();plImpCierra();plRepinta();plToast("Implementación Quitada · "+o+" Regresa A Su Lugar")}});
+  var tm=null;
+  hj.addEventListener("input",function(e){if(e.target.id==="pli-q"){PLI.q=e.target.value;clearTimeout(tm);tm=setTimeout(plImpBusca,140)}else if(e.target.id==="pli-nota")PLI.nota=e.target.value});
+  hj.addEventListener("change",function(e){if(e.target.id==="pli-sel")plImpSel(e.target.value)});
+  hj.addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();plImpCierra()}})})();
 /* ===== Reinicio Diario A Las 00:00 (Hora De Querétaro): Cambio De Precios, Finalización Y Pedidos ===== */
 var DIA=hoyMX();
 function revisarDia(){var h=hoyMX();if(h===DIA)return;DIA=h;
@@ -9419,7 +9617,7 @@ var P=[
  {v:aInicio,t:function(){return $(".ini-calc")},c:'var(--azul)',i:'tabla',tit:'Calculadora De Extracobertura',x:'<p>Escribe el precio del producto y ve el precio de la <b>Extracobertura</b> de 1 y 2 años.</p>'},
  {v:aInicio,t:function(){return $(".ini-inv")},c:'var(--marino)',i:'tabla',tit:'Inventario',x:'<p>Sube el Excel del inventario y anota lo que encuentras en <b>Top</b>, <b>Mid</b> y <b>Piso</b>; la suma y las <b>pérdidas</b> se calculan solas. «Hacer Resumen» descarga un Excel con dos hojas: <b>Diferencias De $500 O Más</b> (la que abre primero; faltantes y sobrantes) y <b>Otras Diferencias</b> (todo lo demás, con el resumen general).</p><p><b>Actualizar Existencias</b> solo cambia el stock (no toca el conteo); los SKU que cambiaron llevan un <b>punto rojo</b> para volver a contarlos; tócalo para quitar el aviso. El <b>ojito</b> de cada columna la oculta.</p><p><b>Contador De Inventario</b> (siempre arriba, aunque bajes por la tabla): escribe SKU, cantidad y ubicación y se mete solo; todo se suma en <b>Top</b> y la ubicación se guarda con <b>-0</b> (0603 → 0603-0). Si un SKU está en varias ubicaciones, se juntan en su casilla.</p>'},
  {v:aInicio,t:function(){return $(".ini-tienda")},c:'var(--azul)',i:'area',tit:'La Tienda',x:'<p>Artículos por área y <b>Planogramas</b>.</p>'},
- {v:function(){if(!PLANO){abrirPlano();return true}return false},t:function(){return $("#l-tabs")},c:'var(--naranja)',i:'area',tit:'Planogramas',x:'<p>Elige el pasillo y abre un planograma. Marca con ✓ lo acomodado; <b>mantén presionado</b> un producto para marcarlo como <b>No Disponible</b>.</p>'},
+ {v:function(){if(!PLANO){abrirPlano();return true}return false},t:function(){return $("#l-tabs")},c:'var(--naranja)',i:'area',tit:'Planogramas',x:'<p>Elige el pasillo y abre un planograma. Marca con ✓ lo acomodado; <b>mantén presionado</b> un producto para marcarlo como <b>No Disponible</b>.</p><p>Si falta un producto, toca su <b>+</b> para poner un <b>Flex</b> (recorres uno del planograma) o un <b>Producto Nuevo</b> que no está en la hoja. Queda marcado con su etiqueta y «Lugar De…», y lo quitas con el lápiz cuando llegue el original.</p>'},
  {v:aMuebles,t:function(){return $("#subs")},c:'var(--azul)',i:'chips',tit:'Muévete Entre Secciones',x:'<p>Filtra por subcategoría.</p>'},
  {v:aMuebles,t:function(){var e=$(".tools");return e&&e.offsetParent?e:null},c:'var(--naranja)',i:'filtro',tit:'Lo Que Falta Exhibir',x:'<p><b>Sin Exhibir</b> muestra solo los muebles <b>Por Exhibir</b>.</p>'},
  {v:aMuebles,t:function(){return fila("tr.fila td")},c:'var(--rojo)',i:'tabla',tit:'Lee Cada Fila',x:'<p>Foto, SKU, descripción y piezas <b>disponibles</b>. Toca la foto para verla en grande.</p>'},
@@ -10325,6 +10523,7 @@ function oculto(id){var e=G(id);return !e||e.hidden}
 function capa(){
   if(document.querySelector(".zoom"))return "zoom";
   if(document.querySelector(".tour-globo"))return "tour";
+  if(!oculto("pl-imp"))return "impl";
   if(!oculto("hoja"))return "hoja";
   if(!oculto("calc"))return "calc";
   if(!oculto("inv"))return "inv";
@@ -10336,6 +10535,7 @@ function atras(){
   var c=capa();
   if(c==="zoom"){document.querySelector(".zoom").click();return}
   if(c==="tour"){var x=document.querySelector(".tour-x");if(x)x.click();return}
+  if(c==="impl"){G("pl-imp-x").click();return}
   if(c==="hoja"){G("hoja-x").click();return}
   if(c==="calc"){G("calc").hidden=true;return}
   if(c==="inv"){G("inv").hidden=true;return}
