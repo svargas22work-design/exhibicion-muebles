@@ -16,6 +16,6 @@ self.addEventListener("fetch",e=>{
       if(!g)return red;
       return Promise.race([red.catch(()=>g),new Promise(ok=>setTimeout(()=>ok(g),ESPERA))])}));
     return}
-  if(/\/img\/[^/]+\.jpg$/.test(u.pathname)){e.respondWith(caches.open(FOT).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}))));return}
+  if(/\/img\/(r\/)?[^/]+\.(jpg|webp)$/.test(u.pathname)){e.respondWith(caches.open(FOT).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}))));return}
   if(/\/fonts\/[^/]+\.woff2$/.test(u.pathname)){e.respondWith(caches.open(FUE).then(c=>c.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}))));return}
   e.respondWith(fetch(r).catch(()=>caches.match(r)))});
