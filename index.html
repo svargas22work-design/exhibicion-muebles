@@ -357,6 +357,8 @@ body.en-plano .modo,body.en-plano .datos,body.en-plano .progreso,body.en-plano .
 .pg-it.an .pg-st{position:sticky;left:46px;width:230px}
 .pg-fr{display:flex;height:100%}
 .pg-fr img,.pg-fr i{flex:1 1 0;min-width:0;height:100%;padding:10px 4px 34px;box-sizing:border-box;object-fit:contain;object-position:center bottom;background:var(--pg-foto,#fff);cursor:zoom-in}
+/* En Oscuro Cada Foto Va Completa En Su Recuadro Blanco, Con Margen Entre Una Y Otra */
+.pg-fr img{margin:var(--pg-fm,0);padding:var(--pg-fp,10px 4px 34px);height:var(--pg-fh,100%);border-radius:var(--pg-fr-r,0)}
 .pg-fr.del img{object-fit:cover;object-position:center;padding:0}
 .pg-fr i{background:repeating-linear-gradient(90deg,var(--pg-ph1,#f1f1f1) 0 6px,var(--pg-ph2,#fff) 6px 12px)}
 .pg-et{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:2;background:var(--pg-et-bg,#fff);border:1px solid var(--pg-et-borde,#333);padding:2px 4px;font:500 13px/1.1 var(--mono);color:var(--pg-et-c,#111);white-space:nowrap;pointer-events:none}
@@ -471,7 +473,8 @@ th .sm{display:none}
   --sombra:0 1px 0 rgba(255,255,255,.03) inset,0 6px 18px -10px rgba(0,0,0,.7);
   --sombra-alta:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -12px rgba(0,0,0,.8);
   --pg-papel:#1C1C1F; --pg-tinta:#F2F2F4; --pg-borde:#3A3A40; --pg-tt:#C7C7CC; --pg-vista:#141416; --pg-sl:rgba(28,28,31,.94); --pg-sl-borde:#2F2F34;
-  --pg-foto:transparent; --pg-ph1:#232327; --pg-ph2:#1A1A1D; --pg-et-bg:#26262A; --pg-et-borde:#6E6E76; --pg-et-c:#F2F2F4; --pg-mezcla:normal; --pg-espera:0;
+  --pg-foto:#fff; --pg-ph1:#232327; --pg-ph2:#1A1A1D; --pg-et-bg:#26262A; --pg-et-borde:#6E6E76; --pg-et-c:#F2F2F4; --pg-mezcla:normal;
+  --pg-fm:14px 13px 40px; --pg-fp:7px; --pg-fr-r:12px; --pg-fh:calc(100% - 54px); --pg-fmi:28px 13px 52px; --pg-fhi:calc(100% - 80px); --pg-fimp:#fff;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
@@ -484,7 +487,8 @@ th .sm{display:none}
   --sombra:0 1px 0 rgba(255,255,255,.03) inset,0 6px 18px -10px rgba(0,0,0,.7);
   --sombra-alta:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -12px rgba(0,0,0,.8);
   --pg-papel:#1C1C1F; --pg-tinta:#F2F2F4; --pg-borde:#3A3A40; --pg-tt:#C7C7CC; --pg-vista:#141416; --pg-sl:rgba(28,28,31,.94); --pg-sl-borde:#2F2F34;
-  --pg-foto:transparent; --pg-ph1:#232327; --pg-ph2:#1A1A1D; --pg-et-bg:#26262A; --pg-et-borde:#6E6E76; --pg-et-c:#F2F2F4; --pg-mezcla:normal; --pg-espera:0;
+  --pg-foto:#fff; --pg-ph1:#232327; --pg-ph2:#1A1A1D; --pg-et-bg:#26262A; --pg-et-borde:#6E6E76; --pg-et-c:#F2F2F4; --pg-mezcla:normal;
+  --pg-fm:14px 13px 40px; --pg-fp:7px; --pg-fr-r:12px; --pg-fh:calc(100% - 54px); --pg-fmi:28px 13px 52px; --pg-fhi:calc(100% - 80px); --pg-fimp:#fff;
 }}
 /* Detalles que en oscuro necesitan ajuste propio */
 :root[data-theme="dark"] .th,:root[data-theme="dark"] tr.pex .th{border-color:transparent}
@@ -852,8 +856,6 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
 .pll-it.hecho .tx,.pll-it.hecho img,.pll-it.hecho .qq{opacity:.4}
 .pll-it.hecho .tx span{text-decoration:line-through}
 .pll-it.pg-no{display:none}
-/* Planogramas En Modo Oscuro: La Foto Se Muestra Ya Sin Su Fondo Blanco (Mientras Se Recorta, No Se Ve El Blanco) */
-#l-cont img[data-g]:not([data-fx="1"]):not([data-fx="x"]),.pli img.fx:not([data-fx="1"]):not([data-fx="x"]){opacity:var(--pg-espera,1);transition:opacity .15s}
 /* Flex E Implementaciones — Se Pueden Quitar */
 .imp-n .pg-imp-tag{letter-spacing:.02em;font-size:9.5px}
 .imp-f{--imp:var(--naranja);--imp-t:rgba(254,111,1,.11);--imp-txt:var(--naranja-texto)}
@@ -864,7 +866,7 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
 .pg-mas.ed{border-color:var(--imp);color:var(--imp-txt)}
 .pg-mas svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .pg-it.imp .pg-st{background:repeating-linear-gradient(135deg,var(--imp-t) 0 7px,transparent 7px 14px);outline:2px dashed var(--imp);outline-offset:-3px}
-.pg-it.imp .pg-fr img{padding:26px 8px 50px;background:transparent;mix-blend-mode:var(--pg-mezcla,multiply)}
+.pg-it.imp .pg-fr img{padding:var(--pg-fp,26px 8px 50px);margin:var(--pg-fmi,0);height:var(--pg-fhi,100%);background:var(--pg-fimp,transparent);mix-blend-mode:var(--pg-mezcla,multiply)}
 .pg-it.imp .pg-fr i{margin:26px 8px 50px;height:auto}
 .pg-imp-tag{position:absolute;top:6px;left:5px;z-index:3;display:inline-block;background:var(--imp);color:#fff;font:800 10px/1.2 var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .pg-imp-de{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:2;width:max-content;max-width:calc(100% - 8px);box-sizing:border-box;padding:1px 6px;border:1px solid var(--imp);border-radius:99px;background:var(--pg-papel,#fff);color:var(--imp-txt);font:700 9.5px/1.3 var(--sans);white-space:nowrap;pointer-events:none}
@@ -1053,7 +1055,7 @@ tr.ent .et-p{background:transparent;border-color:var(--linea);color:inherit}
   </div>
  <div id="fin-inv" class="subir-fin "><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div></div>
 </div>
-<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 07/12 · 19:40</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
+<div class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 07/12 · 20:05</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></div>
 <button type="button" class="info-btn" id="info-btn" aria-label="Cómo Usar La Página" title="Cómo Usar La Página">i</button>
 <div class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calc-tit" hidden>
  <div class="calc-wrap">
@@ -9296,10 +9298,7 @@ var PLANOS=[
 ];
 /* Fotos Tomadas Del Planograma Para Los SKU Que Aún No Tienen Foto En El Catálogo */
 var PLFOTO={"100035956":"img/plano/100035956.jpg","100159027":"img/plano/100159027.jpg"};
-/* Recortes De Alta Calidad Ya Preparados (img/r/<SKU>.webp, Sin Fondo Y Ajustados Al Producto) Para Los SKU De Planogramas */
-var PLREC=(function(){var o={};"000000421 000000458 000000459 000000460 000000514 000000536 000001325 000001349 000001416 000001419 000001424 000001732 000001736 000001740 000004321 000004322 000004328 000004385 000004386 000004387 000004388 000005061 000007135 000007136 000008997 000009304 000010487 000010735 000011698 000011706 000015709 000018967 000019297 000019299 000020637 000020640 000020951 000020953 000020955 000020956 000020957 000020958 000020959 000020960 000020961 000021768 000021820 000022748 000022973 000022984 000023001 000023013 000024014 000024015 000024016 000025823 000025824 000025825 000027859 000027860 000028866 000028867 000029975 000029976 000029977 000030040 000030041 000030053 000030055 000030057 000032379 000033513 000035618 000035619 000036080 000036095 000036100 000036110 000036143 000036145 000036146 000036149 000036151 000036152 000036153 000036154 000036156 000036363 000036381 000039451 000039628 000039629 000041194 000041195 000041214 000041217 000041218 000041450 000041456 000041459 000041460 000041461 000041463 000041467 000041470 000041718 000041719 000041721 000041722 000041723 000041732 000041733 000041735 000043869 000043872 000043874 000043877 000043880 000044090 000044849 000044850 000044875 000044929 000044930 000044931 000046328 000046780 000050705 000050807 000051151 000052105 000052106 000052112 000052116 000052117 000053130 000053132 000053133 000053134 000053136 000053138 000053140 000053908 000055176 000055177 000055178 000055182 000055188 000055191 000055192 000055193 000055196 000055197 000055236 000056665 000056674 000056681 000056683 000056684 000056950 000056953 000060792 000060795 000063271 000064120 000064122 000064205 000064275 000064405 000064407 000064410 000064413 000064414 000064415 000064416 000064417 000064418 000065027 000065028 000065029 000065030 000065256 000068309 000068311 000068318 000068691 000074278 000074280 000074282 000074283 000074285 000074296 000074297 000074298 000074702 000075783 000075853 000076078 000076088 000076089 000077923 000077924 000079338 000082486 000082917 000085680 000086900 000087214 000087218 000089703 000089704 000089705 000089707 000089714 100005221 100005239 100005255 100005378 100005386 100007023 100007031 100007040 100007074 100007091 100007103 100007111 100007138 100007146 100007162 100007171 100007189 100007200 100007218 100007226 100007251 100007269 100007277 100007285 100007306 100007331 100007357 100011401 100011532 100011621 100011680 100011807 100011815 100011911 100011938 100011946 100011954 100011962 100011971 100011989 100011997 100012009 100012017 100012025 100012033 100014338 100014354 100014389 100017601 100017619 100017627 100017635 100017758 100017803 100017838 100017846 100018371 100018398 100018451 100018523 100035796 100035817 100035833 100035841 100035876 100035884 100035892 100035905 100035913 100035921 100035930 100035956 100039121 100039130 100044297 100057291 100057346 100057389 100057400 100057418 100057426 100063551 100068715 100070292 100070305 100070663 100070786 100071261 100071287 100071341 100071359 100071375 100071383 100071391 100071412 100071480 100071498 100084176 100084256 100108511 100120763 100123219 100123227 100123260 100123323 100126760 100126815 100126858 100127130 100127164 100127172 100127199 100127201 100127210 100127236 100127252 100127279 100127287 100130005 100130056 100135691 100135703 100135720 100135818 100135826 100135842 100138576 100138584 100139405 100145928 100145979 100152407 100157398 100158260 100158999 100159043 100159086 100159115 100159131 100159140 100159166 100159174 100171974 100173603 100173751 100173929 100174278 100174294 100174307 100174315 100174497 100174585 100174631 100174702 100174825 100176100 100177621 100186501 100186818 100193145 100193161 100193196 100193209 100208909 100214663 100214671 100219659 100219675 100219747 100219771 100219798 100220182 100233493 100233549 100233557 100233573 100233581 100233590 100233637 100233653 100233670 100236264 100242787 100243632 100243659 100244002 100245048 100245216 100245726 100245734 100250445 100263490 100263502 100263511 100263529 100263537 100263545 100263553 100264329 100264337 100266586 100266615 100268223 100275044 100275061 100275079 100275087 100282640 100282703 100284303 100303738 100303746 100303754 100303762 100303771 100303789 100303800 100303818 100303842 100303869 100303877 100303893 100303922 100303957 100303990 100307851 100307878 100307886 100307907 100307915 100307923 100307931 100307940 100307958 100307966 100307974 100307982 100307991 100308002 100308011 100308029 100308037 100308053 100308061 100308791 100308811 100308846 100308854 100308862 100308871 100308889 100308934 100308942 100308969 100308977 100309064 100309603 100309611 100309620 100309638 100309646 100309654 100309662 100309671 100309689 100310006 100310022 100310031 100310057 100310073 100310081 100310196 100310225 100310233 100310241 100310250 100310268 100310276 100310284 100310305 100310313 100310330 100310348 100310356 100310364 100310372 100310399 100310401 100310410 100310428 100310436 100310452 100310461 100310495 100310516 100310524 100310541 100310559 100310567 100310583 100310591 100310604 100310612 100310621 100311041 100311156 100311164 100311199 100311210 100311228 100311244 100311261 100311287 100311295 100311308 100311324 100311341 100311375 100311383 100311391 100311404 100311412 100311421 100311447 100311480 100311527 100311551 100311578 100311607 100311615 100311623 100311631 100311666 100311674 100311691 100311703 100311738 100311746 100311754 100311762 100311800 100311818 100312301 100312343 100312415".split(" ").forEach(function(k){if(k)o[k]=1});return o})();
 function plOrig(s){return FOTOS[s]?"img/"+s+".jpg":(PLFOTO[s]||"")}
-function plR(s){return PLREC[s]?' data-r="1" data-fx="1" data-o="'+plOrig(s)+'"':""}
 ["000065030","000065028","000065027","100174825","100281639","100152407","100152458","100282640","000000514"].forEach(function(k){PLFOTO[k]="img/plano/"+k+".jpg"});
 function plCuenta(pl){var s=0,u={};pl.ch.forEach(function(c){c.forEach(function(a){u[a[0]]=1;s+=a[1]})});return {k:Object.keys(u).length,s:s}}
 function tarjetaPlano(){var L=PLANOS||[],n=L.length;
@@ -9364,14 +9363,14 @@ function pintarPlano(){
   pl.ch.forEach(function(ch,ci){var n=(pl.c0||1)+ci;
     if(pl.dn&&!(pl.u&&pl.u[n])){var m=Math.ceil(ch.length/2);filas.push({n:n,l:"",ch:ch.slice(0,m)});filas.push({n:n,l:"b",ch:ch.slice(m)})}
     else filas.push({n:n,l:"",ch:ch})});
-  function foto(sku){return PLREC[sku]?"img/r/"+sku+".webp":FOTOS[sku]?"img/"+sku+".jpg":PLFOTO[sku]}
+  function foto(sku){return FOTOS[sku]?"img/"+sku+".jpg":PLFOTO[sku]}
   if(PLVISTA==="lista"){
     var ult=null;filas.forEach(function(fi){var ch=fi.ch.filter(function(x){return !(OJO.l&&PLH[plKey(pl,x[0])])});
       if(fi.n!==ult){if(ult!==null)h+='</div>';ult=fi.n;var tot=pl.ch[fi.n-(pl.c0||1)];
         h+=(pl.prov&&pl.prov[fi.n]?'<div class="pg-prov" style="position:static;margin:4px 0 10px">'+esc(pl.prov[fi.n])+'</div>':'')+'<div class="pll-ch"><div class="pll-cab"><span class="n">'+fi.n+'</span>Charola '+fi.n+'<small>'+(tot?tot.length:0)+' SKU</small></div>'}
       ch.forEach(function(x){var sku=x[0],hk=!!PLH[plKey(pl,sku)],r=IDX[sku],src=foto(sku);
         var nd=!!PLND[plKey(pl,sku)],imx=PLIM[plKey(pl,sku)];if(imx){h+=plImpFila(pl,sku,imx,x[1]);return}
-        h+='<label class="pll-it pg-it'+(hk?' hecho':'')+(nd?' nd':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'">'+(src?'<img data-g="1"'+plR(sku)+' alt="Foto '+sku+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
+        h+='<label class="pll-it pg-it'+(hk?' hecho':'')+(nd?' nd':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'">'+(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
           +'<span class="tx"><b>'+sku+'</b><em class="pg-nd">No Disponible</em>'+(fi.l?' <small style="color:var(--gris)">Nivel 2</small>':'')+'<span>'+(r?r[1]:"Sin Descripción En El Catálogo")+'</span></span>'
           +(x[1]?'<span class="qq">×'+x[1]+'</span>':'<span></span>')+'<input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'>'+plMas(pl,sku)+'</label>'})});
     if(ult!==null)h+='</div>'}
@@ -9385,12 +9384,12 @@ function pintarPlano(){
       ch.forEach(function(x){var sku=x[0],hk=!!PLH[plKey(pl,sku)];if(OJO.l&&hk)return;var src=foto(sku),r=IDX[sku];
         var nd=!!PLND[plKey(pl,sku)],imx=PLIM[plKey(pl,sku)];if(imx){h+=plImpCelda(pl,sku,imx,CW,x[1]);return}
         h+='<div class="pg-it'+(hk?' hecho':'')+(nd?' nd':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'" style="width:'+CW+'px" title="'+esc(r?r[1]:sku)+'"><div class="pg-st"><em class="pg-nd">No Disponible</em><input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'><div class="pg-fr">'
-          +(src?'<img data-g="1"'+plR(sku)+' alt="Foto '+sku+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-et ch">'+sku+'</span>'+(x[1]?'<span class="pg-q" title="Piezas">'+x[1]+'</span>':'')+plMas(pl,sku)+'</div></div>'});
+          +(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-et ch">'+sku+'</span>'+(x[1]?'<span class="pg-q" title="Piezas">'+x[1]+'</span>':'')+plMas(pl,sku)+'</div></div>'});
       h+='</div><div class="pg-rep" style="width:'+(ch.length*CW+10)+'px"></div>'});
     h+='</div></div><input type="range" class="pg-sl pg-sl-b" min="0" max="1000" value="0" aria-label="Deslizar El Planograma De Lado A Lado"></div>'}
   var pv=pos>0?PLANOS[mismos[pos-1]]:null,sg=pos<mismos.length-1?PLANOS[mismos[pos+1]]:null;
   h+='<div class="pl-nav"><button type="button" class="ant" data-ir="'+(pv?mismos[pos-1]:"")+'"'+(pv?'':' disabled')+'><small>← Anterior</small>'+(pv?esc(pv.t):'')+'</button><button type="button" class="sig" data-ir="'+(sg?mismos[pos+1]:"")+'"'+(sg?'':' disabled')+'><small>Siguiente →</small>'+(sg?esc(sg.t):'')+'</button></div>';
-  cont.innerHTML=h;plFiltra(false);plFondos(cont);
+  cont.innerHTML=h;plFiltra(false);
   var v=$id("l-vista"),sl=cont.querySelector(".pg-sl-b");
   if(v&&sl){var mov=false;function mx(){return Math.max(1,v.scrollWidth-v.clientWidth)}
     sl.addEventListener("input",function(){mov=true;v.scrollLeft=this.value/1000*mx();mov=false});
@@ -9452,68 +9451,6 @@ $id("l-cont").addEventListener("click",function(e){var t=e.target;
   var n=t.closest(".pl-nav button[data-ir]");if(n&&n.getAttribute("data-ir")!==""){PLSEL=+n.getAttribute("data-ir");PLBUS="";pintar(true);window.scrollTo(0,0)}});
 $id("l-cont").addEventListener("click",function(e){if(e.target.getAttribute&&e.target.getAttribute("data-g")&&e.target.closest(".pll-it"))e.preventDefault()},true);
 ["p","c","m"].forEach(ojoPoner);
-/* ===== Planogramas En Modo Oscuro: Las Fotos Pierden Su Fondo Blanco =====
-   Las fotos del catálogo traen fondo blanco. En oscuro se quita el blanco que toca los bordes de la foto
-   (relleno desde la orilla, así no se borra lo blanco dentro del producto) y la orilla se suaviza para no dejar halo. */
-function plOscuro(){var t=document.documentElement.getAttribute("data-theme");if(t==="dark")return true;if(t==="light")return false;
-  try{return matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return false}}
-var PLFX={},PLFXQ=Promise.resolve();
-/* Recorte Con La Foto Grande (img/g/, 1000 px): se trabaja a 600 px, el fondo se agranda 1 px para no dejar halo
-   y la orilla se suaviza (desenfoque del canal alfa) para que no quede picuda. Se procesan de una en una. */
-function plCargaImg(u){return new Promise(function(ok,no){var im=new Image();im.decoding="async";im.onload=function(){ok(im)};im.onerror=no;im.src=u})}
-function plRecorta(src){if(PLFX[src])return PLFX[src];
-  var g=/(^|\/)img\/(\d+\.jpg)$/.test(src)?src.replace(/img\/(\d+\.jpg)$/,"img/g/$1"):null;
-  var pr=PLFXQ.then(function(){return (g?plCargaImg(g).catch(function(){return plCargaImg(src)}):plCargaImg(src))}).then(function(im){
-    var W=im.naturalWidth,H=im.naturalHeight;if(!W||!H)throw 0;
-    var s=Math.min(1,600/Math.max(W,H)),w=Math.max(1,Math.round(W*s)),h=Math.max(1,Math.round(H*s));
-    var cv=document.createElement("canvas");cv.width=w;cv.height=h;var cx=cv.getContext("2d",{willReadFrequently:true});
-    cx.imageSmoothingQuality="high";cx.drawImage(im,0,0,w,h);
-    var d=cx.getImageData(0,0,w,h),p=d.data,n=w*h,m=new Uint8Array(n),q=new Int32Array(n),qt=0,qh=0,i,X,j,k;
-    function mn(i){var j=i*4;return Math.min(p[j],p[j+1],p[j+2])}
-    /* Si el fondo es blanco puro (255), solo se quita ese blanco: el papel o empaque blanco del producto (235–250) se queda */
-    var pu=0,cs=[0,w-1,n-w,n-1];cs.forEach(function(c){var j=c*4;if(Math.min(p[j],p[j+1],p[j+2])>=253)pu++});
-    var TH=pu===4?251:248,TZ=pu===4?4:10;
-    function claro(i){var j=i*4,a=Math.min(p[j],p[j+1],p[j+2]),z=Math.max(p[j],p[j+1],p[j+2]);return a>=TH&&z-a<=TZ}
-    function sem(i){if(!m[i]&&claro(i)){m[i]=1;q[qt++]=i}}
-    for(X=0;X<w;X++){sem(X);sem(n-w+X)}for(X=0;X<h;X++){sem(X*w);sem(X*w+w-1)}
-    while(qh<qt){i=q[qh++];X=i%w;if(X>0)sem(i-1);if(X<w-1)sem(i+1);if(i>=w)sem(i-w);if(i<n-w)sem(i+w)}
-    if(qt<n*0.01)throw 0;
-    /* El fondo se agranda 1 px (quita el halo blanco de la orilla) */
-    for(i=0;i<n;i++){if(m[i])continue;X=i%w;if((X>0&&m[i-1]===1)||(X<w-1&&m[i+1]===1)||(i>=w&&m[i-w]===1)||(i<n-w&&m[i+w]===1))m[i]=3}
-    /* Alfa: fondo transparente; la franja siguiente, semitransparente según qué tan blanca es */
-    var al=new Float32Array(n);
-    for(i=0;i<n;i++){if(m[i]===1||m[i]===3){al[i]=m[i]===1?Math.min(1,Math.max(0,(255-mn(i))/7)):Math.min(1,Math.max(0,(255-mn(i))/60));continue}al[i]=1}
-    for(i=0;i<n;i++){if(m[i])continue;X=i%w;if((X>0&&m[i-1]===3)||(X<w-1&&m[i+1]===3)||(i>=w&&m[i-w]===3)||(i<n-w&&m[i+w]===3))al[i]=Math.min(1,Math.max(0,(255-mn(i))/30))}
-    /* Orilla suave: desenfoque [1,4,6,4,1] y se queda el menor (nunca agrega blanco) */
-    var t=new Float32Array(n),b=new Float32Array(n),K=[1,4,6,4,1];
-    for(i=0;i<n;i++){X=i%w;var v=0,sw=0;for(k=-2;k<=2;k++){var xx=X+k;if(xx<0||xx>=w)continue;v+=al[i+k]*K[k+2];sw+=K[k+2]}t[i]=v/sw}
-    for(i=0;i<n;i++){var Y=(i/w)|0,v2=0,sw2=0;for(k=-2;k<=2;k++){var yy=Y+k;if(yy<0||yy>=h)continue;v2+=t[i+k*w]*K[k+2];sw2+=K[k+2]}b[i]=Math.min(al[i],v2/sw2)}
-    for(i=0;i<n;i++){var a=b[i];j=i*4;if(a>=0.999)continue;if(a<=0.004){p[j+3]=0;continue}
-      for(k=0;k<3;k++){var c=(p[j+k]-255*(1-a))/a;p[j+k]=c<0?0:c>255?255:c}p[j+3]=Math.round(a*255)}
-    cx.putImageData(d,0,0);
-    return new Promise(function(ok,no){cv.toBlob(function(bl){bl?ok(URL.createObjectURL(bl)):no(0)},"image/png")})});
-  PLFXQ=pr.then(function(){return new Promise(function(r){setTimeout(r,0)})},function(){return new Promise(function(r){setTimeout(r,0)})});
-  return PLFX[src]=pr}
-function plFondo(img){if(!img||!(img.hasAttribute("data-g")||img.classList.contains("fx")))return;
-  if(img.hasAttribute("data-r"))return; /* Ya viene recortada (img/r/) */
-  if(img.closest(".del")){img.setAttribute("data-fx","x");return}
-  var o=img.getAttribute("data-o");
-  if(!plOscuro()){img.removeAttribute("data-fx");if(o){img.removeAttribute("data-o");img.src=o}return}
-  if(img.getAttribute("data-fx"))return;
-  if(!img.complete||!img.naturalWidth)return; /* Se procesa al cargar (evento load) */
-  o=img.getAttribute("src");if(!o){img.setAttribute("data-fx","x");return}
-  img.setAttribute("data-o",o);img.setAttribute("data-fx","p");
-  plRecorta(o).then(function(u){if(img.getAttribute("data-o")!==o)return;if(!plOscuro()){plFondo(img);return}img.setAttribute("data-fx","1");img.src=u},
-    function(){if(img.getAttribute("data-o")===o)img.setAttribute("data-fx","x")})}
-function plFondos(c){if(c)[].forEach.call(c.querySelectorAll("img[data-g],img.fx"),plFondo)}
-(function(){var cs=[$id("l-cont"),$id("pl-imp")];
-  cs.forEach(function(c){if(!c)return;
-    c.addEventListener("load",function(e){var t=e.target;if(t&&t.tagName==="IMG")plFondo(t)},true);
-    c.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&!t.getAttribute("data-o"))t.setAttribute("data-fx","x")},true)});
-  function todo(){cs.forEach(plFondos)}
-  new MutationObserver(todo).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-  try{var mq=matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",todo);else mq.addListener(todo)}catch(e){}})();
-
 /* ===== Cubrir Un Lugar En Planogramas: Flex O Implementación (Revocables) =====
    Cuando falta el producto del planograma se cubre su lugar:
    «Flex» = se recorre el producto de cualquiera de sus lados (izquierda, derecha, arriba o abajo);
@@ -9521,21 +9458,21 @@ function plFondos(c){if(c)[].forEach.call(c.querySelectorAll("img[data-g],img.fx
    Queda marcado (rayado, etiqueta y «Lugar De …») y se quita con el lápiz. */
 var PLI={k:null,s:null,sel:null,tipo:"f",q:"",nota:null};
 var IC_LAPIZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
-function plSrc(s){return PLREC[s]?"img/r/"+s+".webp":plOrig(s)}
+function plSrc(s){return plOrig(s)}
 function plDesc(s){var r=IDX[s];return r?r[1]:"Sin Descripción En El Catálogo"}
 function plPos(pl,s){for(var i=0;i<pl.ch.length;i++)for(var j=0;j<pl.ch[i].length;j++)if(pl.ch[i][j][0]===s)return {c:i,j:j};return null}
 function plCharola(pl,i){return (pl.c0||1)+i}
-function plMini(s){var src=plSrc(s);return src?'<img class="fx"'+plR(s)+' alt="" src="'+src+'">':'<span class="ph"></span>'}
+function plMini(s){var src=plSrc(s);return src?'<img class="fx" alt="" src="'+src+'">':'<span class="ph"></span>'}
 function plMas(pl,sku){return '<button type="button" class="pg-mas" data-imp="'+esc(plKey(pl,sku))+'" aria-label="Cubrir El Lugar De '+sku+' Con Un Flex O Una Implementación" title="Cubrir Este Lugar: Flex O Implementación">+</button>'}
 function plImpTxt(im){return im.t==="n"?"Implementación":"Flex"}
 function plImpTag(im){return im.t==="n"?"★ Implementación":"↔ Flex"}
 function plImpArt(im){return im.t==="n"?"La Implementación":"El Flex"}
 function plImpCelda(pl,sku,im,CW,fr){var k=plKey(pl,sku),s=im.s,src=plSrc(s),ti=plImpTxt(im)+" "+s+" · "+plDesc(s)+" · En Lugar De "+sku+(fr?" · "+fr+(fr==1?" Frente":" Frentes"):"")+(im.n?" · "+im.n:"");
   return '<div class="pg-it imp imp-'+im.t+'" data-s="'+sku+'" data-si="'+s+'" data-k="'+esc(k)+'" style="width:'+CW+'px" title="'+esc(ti)+'"><div class="pg-st"><em class="pg-imp-tag">'+plImpTag(im)+'</em><div class="pg-fr">'
-    +(src?'<img data-g="1" data-si="'+s+'"'+plR(s)+' alt="Foto '+s+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-imp-de">Lugar De '+sku+'</span><span class="pg-et ch">'+s+'</span>'
+    +(src?'<img data-g="1" data-si="'+s+'" alt="Foto '+s+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-imp-de">Lugar De '+sku+'</span><span class="pg-et ch">'+s+'</span>'
     +(fr?'<span class="pg-q" title="Frentes Del Lugar">'+fr+'</span>':'')+'<button type="button" class="pg-mas ed" data-imp="'+esc(k)+'" aria-label="Editar O Quitar '+plImpArt(im)+' En El Lugar De '+sku+'" title="Editar O Quitar">'+IC_LAPIZ+'</button></div></div>'}
 function plImpFila(pl,sku,im,fr){var k=plKey(pl,sku),s=im.s,src=plSrc(s);
-  return '<div class="pll-it pg-it imp imp-'+im.t+'" data-s="'+sku+'" data-si="'+s+'" data-k="'+esc(k)+'">'+(src?'<img data-g="1" data-si="'+s+'"'+plR(s)+' alt="Foto '+s+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
+  return '<div class="pll-it pg-it imp imp-'+im.t+'" data-s="'+sku+'" data-si="'+s+'" data-k="'+esc(k)+'">'+(src?'<img data-g="1" data-si="'+s+'" alt="Foto '+s+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
     +'<span class="tx"><b>'+s+'</b><em class="pg-imp-tag">'+plImpTag(im)+'</em><span>'+esc(plDesc(s))+'</span><small class="pll-de">En Lugar De <strong>'+sku+'</strong> · '+esc(plDesc(sku))+(im.n?' · '+esc(im.n):'')+(im.f?' · Desde '+esc(im.f):'')+'</small></span>'+(fr?'<span class="qq" title="Frentes Del Lugar">×'+fr+'</span>':'<span></span>')+'<span></span>'
     +'<button type="button" class="pg-mas ed" data-imp="'+esc(k)+'" aria-label="Editar O Quitar '+plImpArt(im)+' En El Lugar De '+sku+'" title="Editar O Quitar">'+IC_LAPIZ+'</button></div>'}
 function plRepinta(){var v=$id("l-vista"),x=v?v.scrollLeft:0,y=window.scrollY;pintarPlano();var v2=$id("l-vista");if(v2)v2.scrollLeft=x;window.scrollTo(0,y);plProg()}
@@ -9573,7 +9510,7 @@ function plImpPinta(){var pl=PLANOS[PLSEL],k=PLI.k,s=PLI.s,im=PLIM[k],pos=plPos(
   else h+='<p class="pli-g">Busca El Producto Nuevo (Implementación)</p><input class="pl-bus" id="pli-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="SKU O Nombre Del Producto" value="'+esc(PLI.q)+'"><div class="pli-ops" id="pli-res" style="margin-top:8px"></div>';
   h+='<p class="pli-g">Nota (Opcional)</p><input class="pl-bus" id="pli-nota" type="text" maxlength="80" autocomplete="off" placeholder="Ej. Ya Se Pidió, Llega El Martes" value="'+esc(PLI.nota!=null?PLI.nota:(im&&im.n)||"")+'">';
   h+='<button type="button" class="p-btn pri pli-ok" id="pli-ok" disabled>Elige Un Producto</button>';
-  $id("pli-c").innerHTML=h;if(PLI.tipo==="n")plImpBusca();plImpSel(PLI.sel);plFondos($id("pli-c"))}
+  $id("pli-c").innerHTML=h;if(PLI.tipo==="n")plImpBusca();plImpSel(PLI.sel)}
 function plImpBusca(){var r=$id("pli-res");if(!r)return;var t=(PLI.q||"").trim(),pl=PLANOS[PLSEL],L=[],i;
   if(!t){r.innerHTML='<p class="pli-vacio">Escribe El SKU O Parte Del Nombre.</p>';return}
   if(/^\d+$/.test(t)){var t0=t.replace(/^0+/,""),ex=t.length<=9?("000000000"+t).slice(-9):t;
@@ -9585,7 +9522,7 @@ function plImpBusca(){var r=$id("pli-res");if(!r)return;var t=(PLI.q||"").trim()
   L=L.filter(function(x){return x!==PLI.s});
   r.innerHTML=L.length?L.map(function(x){if(x.charAt(0)==="#"){x=x.slice(1);return '<button type="button" class="pli-op" data-sel="'+x+'" aria-pressed="'+(PLI.sel===x)+'"><span class="ph"></span><span><small>Usar Este SKU</small><b>'+x+'</b><span>No Está En El Catálogo De La Página</span></span></button>'}return plOp(pl,x,"")}).join("")
     :'<p class="pli-vacio">No Encontré Nada; Prueba Con El SKU Completo.</p>';
-  plFondos(r)}
+}
 function plImpSel(s){var c=$id("pli-c");PLI.sel=s||null;
   [].forEach.call(c.querySelectorAll(".pli-op"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-sel")===PLI.sel)});
   var sl=$id("pli-sel");if(sl)sl.value=PLI.sel&&sl.querySelector('option[value="'+PLI.sel+'"]')?PLI.sel:"";
