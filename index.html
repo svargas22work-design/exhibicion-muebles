@@ -1004,6 +1004,9 @@ th .sm{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .anillo circle.a,.anillo .icono{stroke-dashoffset:0}
 }
+.pl-guia{padding:2px 0 6px}
+.pl-guia>img{display:block;width:100%;height:auto;border:1.5px solid var(--linea);border-radius:12px;background:#fff}
+.pl-guia>h3{margin:16px 2px 6px;font:700 15px/1.2 var(--sans)}
 </style>
 </head><body class="carga">
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -1178,7 +1181,7 @@ th .sm{display:none}
   <div id="fin-inv" class="subir-fin"><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div>
  </div>
 </div>
-<footer class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 08/12 · 13:44</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></footer>
+<footer class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 08/12 · 16:24</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></footer>
 <button type="button" class="info-btn fab" id="info-btn" aria-label="Cómo Usar La Página" title="Cómo Usar La Página"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
 <div class="calc capa" id="calc" role="dialog" aria-modal="true" aria-labelledby="calc-tit" hidden>
  <div class="calc-wrap">
@@ -9354,12 +9357,72 @@ var PLANOS=[
   [["000053138",2],["000053134",1],["000053133",1],["000053132",1],["000060792",2]],
   [["100171317",1],["000032379",2],["000027860",2],["000076089",2]],
   [["000076088",1],["000027859",1],["100284303",1]]
+ ]},
+ {p:6,t:"Sacapuntas Y Gomas",f:"06/02/2026",img:"img/plano/sacapuntas-y-gomas.jpg",ch:[
+  [["000005253",1,100],["000022055",1,100],["000056397",1,100],["000027740",1,100],["000002858",1,100],["000005254",1,100],["000039337",1,100],["100072001",2,200],["000013960",1,100]],
+  [["000059990",1,100],["000059989",2,200],["100072001",2,200]],
+  [["100096775",1,100],["000026521",1,100],["100137768",1,100],["100124182",1,100],["000092658",1,100],["000079088",1,100],["100096687",1,100],["000014004",2,200],["000016047",2,200]],
+  [["000093104",1,100],["000037274",1,100],["000011228",1,100],["000041378",2,200],["100118284",1,100],["000042692",2,200],["100097372",1,100]],
+  [["000011229",1,100],["000045663",1,100],["000061751",1,100],["000089604",2,200],["100148272",1,100],["100148256",1,100],["100148248",1,100],["100148230",1,100],["000091482",1,100],["000086704",1,100]],
+  [["100077110",1,100],["000031670",1,100],["000093030",1,100]],
+  [["100110936",1,100],["000014505",1,100],["000028343",1,100],["000038654",2,200],["000009201",1,100],["000078994",1,100],["000078988",1,100],["000009205",1,100],["100217055",1,100],["100217098",1,100]],
+  [["000023453",1,100],["100137784",1,100],["000083443",1,100],["000041293",2,200],["000034384",1,100],["000076793",1,100],["100039375",2,200],["100039383",1,100],["100082146",1,100]],
+  [["000066583",1,100],["100031293",1,100],["100031277",1,100]],
+  [["000004393",3,300],["000026985",4,400]]
+ ]},
+ {p:6,t:"Resaltadores",f:"28/04/2026",img:"img/plano/resaltadores.jpg",ch:[
+  [["100202179",1,100],["000045637",1,100],["000016584",1,100],["100029126",1,100],["100202187",1,100],["100157072",1,100],["100157030",1,100],["100156660",1,100]],
+  [["000069960",1,100],["100205901",1,100],["000016583",1,100],["000066009",2,200],["000093109",1,100],["100137741",1,100],["100147042",1,100],["100040755",1,100]],
+  [["000018491",1,100],["000000021",1,100],["000048486",1,100],["100155317",1,100],["000058330",2,200],["100088564",1,100],["000092661",1,100],["000086780",1,100],["100087211",1,100]],
+  [["000000192",1,100],["000058298",1,100],["000000193",1,100],["000053463",1,100],["000053462",1,100],["000086702",1,100],["100155309",1,100],["100037302",1,100],["000086701",1,100],["100037290",1,100]],
+  [["000022017",1,100],["000017701",1,100],["000038471",1,100],["000041353",1,100],["000041285",2,200],["100098121",1,100],["000083458",1,100],["100079844",1,100]],
+  [["000055479",1,100],["000030049",2,200],["000092099",1,100],["000056569",1,100],["000085579",1,100],["100098113",1,100],["000087501",1,100],["000083459",1,100]],
+  [["000070308",1,100],["100147093",1,100],["000041260",1,100],["000000185",5,500],["000053464",4,400]]
+ ]},
+ {p:6,t:"Marcadores Lado A",f:"28/04/2026",img:"img/plano/marcadores-lado-a.jpg",ch:[
+  [["100194404",1,100],["000062211",2,200],["000058245",4,400]],
+  [["100194375",1,100],["000062211",2,200],["000061016",3,300],["000058243",3,300]],
+  [["100194341",1,100],["000030540",4,400],["000040068",3,300],["000030539",3,300]],
+  [["100194391",1,100],["100194295",1,100],["000030540",4,400],["000045638",4,400],["100084731",2,200]],
+  [["000016568",4,400],["000040067",4,400],["000016567",4,400]],
+  [["000009286",2,200],["000009287",5,500],["100156539",2,200],["100190251",1,100],["000028697",3,300],["000028698",1,100]],
+  [["000000207",4,400],["100202048",1,100],["100202005",1,100],["100043913",1,100],["000062162",1,100],["000035729",2,200]]
+ ]},
+ {p:6,t:"Marcadores Lado B",f:"28/04/2026",img:"img/plano/marcadores-lado-b.jpg",ch:[
+  [["100021423",1,100],["000052264",2,200],["100155149",1,100],["000092660",1,100],["000024321",1,100],["000064863",1,100],["100042021",1,100]],
+  [["000052278",1,100],["100073522",2,200],["000083940",2,200],["100037206",1,100],["000064863",1,100],["100042021",1,100]],
+  [["100155165",2,200],["000073202",1,100],["000051186",1,100],["100036318",1,100],["100036300",1,100],["100036326",1,100],["100036297",1,100],["100036289",1,100],["100036271",1,100],["000064862",1,100]],
+  [["000030058",2,200],["100082787",1,100],["000087276",2,200],["100155229",1,100],["100155157",1,100],["000078716",1,100],["000078717",1,100],["000064862",1,100],["000020974",1,100]],
+  [["000056570",1,100],["100137856",1,100],["000030060",2,200],["000020626",1,100],["000047995",1,100],["100155173",1,100],["000000159",1,100],["000051158",1,100],["000069683",1,100],["000064861",1,100],["000020974",1,100]],
+  [["000030052",1,100],["000035737",1,100],["000078720",1,100],["100155202",1,100],["000078721",1,100],["000066251",1,100],["100155211",1,100],["000051160",1,100],["000064866",1,100],["000020974",1,100]],
+  [["000036400",3,300],["000036404",1,100],["000036402",3,300],["000032989",2,200],["000000155",2,200]]
+ ]},
+ {p:6,t:"Lápices Lapiceros Y Puntillas",f:"06/02/2026",img:"img/plano/lapices-lapiceros-y-puntillas.jpg",ch:[
+  [["000061829",1,100],["100040704",1,100],["100064440",1,100],["100216896",1,100],["100080010",1,100],["100080028",1,100],["000043951",1,100],["000002877",1,100],["000003961",1,100],["000002878",1,100],["100151341",1,100],["000003972",1,100],["000003981",1,100],["000044695",1,100]],
+  [["000088290",1,100],["000045608",1,100],["000005252",1,100],["000031591",1,100],["000041362",1,100]],
+  [["000042654",1,100],["000056908",1,100],["100067114",1,100],["100039287",1,100],["100039295",1,100],["000078559",1,100],["100080001",1,100]],
+  [["000042061",1,100],["000051347",1,100],["000044688",1,100],["000039331",1,100],["000011201",1,100],["000011202",1,100],["000011203",1,100]],
+  [["100084555",1,100],["000062204",1,100],["100034945",1,100],["000061826",1,100],["000061827",1,100],["000048872",1,100],["000050077",1,100],["000030064",1,100],["000085716",1,100],["000089605",1,100],["000047100",1,100]],
+  [["100039252",1,100],["000069801",1,100],["100039279",1,100],["100079932",1,100],["000061826",1,100],["000061827",1,100],["000048872",1,100],["000027739",1,100],["000051101",1,100],["000065150",1,100],["100037450",1,100],["000031554",1,100],["000027738",1,100]],
+  [["000087450",1,100],["000091484",1,100],["000091485",1,100],["000061070",1,100],["100096564",1,100],["000022041",1,100],["000030409",1,100],["100232618",1,100],["000017277",3,300],["000062207",1,100]],
+  [["100079254",1,100],["000043954",1,100],["100079959",1,100],["000065356",1,100],["000081991",1,100],["000048871",1,100],["000065993",1,100],["000065992",1,100],["000030717",1,100],["000066818",1,100],["000052156",1,100],["000043956",1,100]]
+ ]},
+ {p:6,t:"Cuadernos Y Libretas",f:"2026",guia:1,gi:"img/plano/cuadernos-y-libretas.jpg",nota:["Colocar Por Precio Del Mayor Al Menor ( + ) Al ( - )","De Acuerdo A Venta De Tu Región, Asígnale El Espacio A La Presentación Más Vendida (Raya O Cuadro Grande O Cuadro Chico)","Aplica Para Góndola De 6 Y 5 Pies De Altura"],ch:[]},
+ {p:6,t:"Bolígrafos Repuestos Y Correctores",f:"23/01/2026",img:"img/plano/boligrafos-repuestos-y-correctores.jpg",ch:[
+  [["000061850",1,100],["100201740",1,100],["100202507",1,100],["100034911",1,100],["100034902",1,100],["000087480",1,100],["000069111",1,100],["100062874",1,100],["100061071",1,100],["100068918",1,100],["000036287",1,100],["000027619",1,100],["100037345",1,100],["100078420",1,100],["100037388",1,100],["100036174",1,100],["000039350",1,100],["100029206",1,100],["000036285",1,100],["100078497",1,100],["100151308",1,100],["100155106",1,100],["100036262",1,100],["100036246",1,100],["000065155",1,100],["100078307",1,100],["100037370",1,100],["000069700",1,100],["000036283",1,100],["000065156",1,100],["100078471",1,100],["100036191",1,100],["100036220",1,100],["100029222",1,100],["000028253",1,100],["100037652",1,100],["100037695",1,100],["000039353",1,100],["100141919",1,100],["000054441",1,100],["000052240",1,100],["000011114",1,100],["100133783",1,100],["000042647",1,100],["000000033",2,200],["000004548",1,100]],
+  [["000055768",1,100],["100084475",1,100],["000052184",1,100],["000058248",1,100],["100084467",1,100],["100038461",1,100],["100038479",1,100],["000035730",1,100],["000030048",1,100],["100266535",1,100],["000053461",1,100],["000069701",1,100],["000027621",1,100],["000065151",1,100],["000055792",1,100],["000065154",1,100],["000042077",1,100],["000036284",1,100],["000039349",1,100],["000017834",1,100],["100078446",1,100],["000069698",1,100],["100036182",1,100],["100036211",1,100],["100155069",1,100],["000036286",1,100],["100151279",1,100],["000027620",1,100],["000055790",1,100],["000039347",1,100],["000065153",1,100],["000069697",1,100],["100036254",1,100],["100036203",1,100],["100029214",1,100],["000028253",1,100],["000000119",1,100],["000000112",1,100],["000000118",1,100],["000000111",2,200],["000052240",1,100],["000011114",1,100],["000031524",1,100],["000042647",1,100],["100088581",2,200],["000034425",1,100]],
+  [["000066248",1,100],["100082621",1,100],["000083813",1,100],["100155026",1,100],["000087801",1,100],["100037311",1,100],["100155034",1,100],["000087800",1,100],["000078728",1,100],["000073192",1,100],["100037337",1,100],["000066247",1,100],["000087809",1,100],["000073198",1,100],["000020632",1,100],["000073195",1,100],["000065182",1,100],["100190243",1,100],["000050078",1,100],["000041295",1,100],["000043796",1,100],["000043800",1,100],["000030039",1,100],["000041357",1,100],["000062894",1,100],["000051382",1,100],["000017700",1,100],["000027337",1,100],["000038418",1,100],["000016622",1,100],["100190016",1,100],["000028254",1,100],["000000116",2,200],["000000114",1,100],["000000120",2,200],["000056571",6,600],["000035712",6,600]],
+  [["000020946",1,100],["100251456",1,100],["000062694",1,100],["000000004",1,100],["100149371",1,100],["000083620",1,100],["000055321",1,100],["000040022",1,100],["000054444",1,100],["100138517",1,100],["100138470",1,100],["100232731",1,100],["000016624",1,100],["000047261",1,100],["000065179",1,100],["100232685",1,100],["100236598",1,100],["000016620",1,100],["100082761",1,100],["100082656",1,100],["000073193",1,100],["000066246",1,100],["100082672",1,100],["000073194",1,100],["100082779",1,100],["000073196",1,100],["100154980",1,100],["100061118",1,100],["100050283",1,100],["000065181",1,100],["000047259",1,100],["000016666",1,100],["000051169",1,100],["000065177",1,100],["000028254",1,100],["000065189",1,100],["000065188",1,100],["000016661",1,100],["000016657",1,100],["000016660",1,100],["000065187",1,100],["000068643",1,100],["100037530",1,100],["100207965",1,100],["000026509",1,100],["000005311",1,100],["100200325",1,100],["100053441",1,100]],
+  [["000054403",1,100],["000062901",1,100],["100073493",1,100],["000000014",1,100],["100073451",1,100],["000062905",1,100],["000048484",1,100],["000000013",1,100],["000061014",1,100],["000026470",1,100],["000087610",1,100],["100138541",1,100],["100232706",1,100],["100232714",1,100],["000042721",1,100],["100190235",1,100],["100190227",1,100],["100138461",1,100],["000007283",1,100],["000016647",1,100],["100190198",1,100],["000016639",1,100],["000065178",1,100],["100236601",1,100],["000036237",1,100],["000072967",1,100],["000017278",1,100],["000059409",1,100],["000039310",1,100],["000054445",1,100],["000007284",1,100],["000000142",1,100],["000030412",1,100],["000016638",1,100],["000051174",1,100],["000016646",1,100],["000000149",1,100],["000000148",1,100],["000051084",1,100],["000041364",2,200],["100037548",1,100],["000069703",1,100],["100208010",1,100],["100082162",1,100],["000034573",1,100],["000005883",1,100],["000002904",1,100]],
+  [["100161531",1,100],["100154998",1,100],["000066245",1,100],["100037265",1,100],["000006811",1,100],["000006283",1,100],["000000003",1,100],["000086681",1,100],["000000007",1,100],["000010670",1,100],["000073210",1,100],["000052182",1,100],["000006809",1,100],["000073180",1,100],["000000005",1,100],["000000001",1,100],["000009418",1,100],["000073208",1,100],["000078729",1,100],["000066244",1,100],["000069109",1,100],["000052181",1,100],["000062117",1,100],["000006810",1,100],["000073179",1,100],["000000006",1,100],["000051384",1,100],["000000002",1,100],["000009419",1,100],["000073209",1,100],["000078730",1,100],["000066243",1,100],["000069108",1,100],["000052180",1,100],["100050275",1,100],["000028699",1,100]],
+  [["100161531",1,100],["100154998",1,100],["000066245",1,100],["100037265",1,100],["000006811",1,100],["000092793",1,100],["000000003",1,100],["000086681",1,100],["000000007",1,100],["000010670",1,100],["000073210",1,100],["000052182",1,100],["000006809",1,100],["000073180",1,100],["000000005",1,100],["000000001",1,100],["000009418",1,100],["000073208",1,100],["000078729",1,100],["000066244",1,100],["000069109",1,100],["000052181",1,100],["000062117",1,100],["000006810",1,100],["000073179",1,100],["000000006",1,100],["000051384",1,100],["000000002",1,100],["000009419",1,100],["000073209",1,100],["000078730",1,100],["000066243",1,100],["000069108",1,100],["000052180",1,100],["100050275",1,100],["000028699",1,100]]
  ]}
 ];
 /* Fotos Tomadas Del Planograma Para Los SKU Que Aún No Tienen Foto En El Catálogo */
 var PLFOTO={"100035956":"img/plano/100035956.jpg","100159027":"img/plano/100159027.jpg"};
 function plOrig(s){return FOTOS[s]?"img/"+s+".jpg":(PLFOTO[s]||"")}
 ["000065030","000065028","000065027","100174825","100281639","100152407","100152458","100282640","000000514"].forEach(function(k){PLFOTO[k]="img/plano/"+k+".jpg"});
+["000092658","000089604","100148272","100137784","100039383","100031277","100205901","100088564","100079844","100084731","100155149","100073522","000073202","100216896","000043951","100151341","000044695","100080001","000091484","000039350","000065154","100037337","000020632","100082779","100050283"].forEach(function(k){PLFOTO[k]="img/plano/"+k+".jpg"});
 function plCuenta(pl){var s=0,u={};pl.ch.forEach(function(c){c.forEach(function(a){u[a[0]]=1;s+=a[1]})});return {k:Object.keys(u).length,s:s}}
 function estPlano(){var n=(PLANOS||[]).length;return n?n+(n===1?' Planograma':' Planogramas')+' · Pasillo 2, 6 Y 8':'Aún No Hay Planogramas'}
 function tarjetaPlano(i){var L=PLANOS||[],m=0,k=0;L.forEach(function(p){var x=plCta(p);m+=x.m;k+=x.k});
@@ -9396,7 +9459,7 @@ var PLVISTA=(function(){try{return localStorage.getItem("plano-vista")||"plano"}
 var IC_CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',IC_LUPA='<svg class="busca-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 function pintarPlano(anim){
   var cont=$id("l-cont"),h="",pl=PLSEL>=0?PLANOS[PLSEL]:null,IP='<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/>';
-  $id("l-atras").hidden=!pl;$id("l-ojo").hidden=!pl;$id("l-des").hidden=!pl;ojoPoner("l");$id("l-orig").hidden=!pl||!pl.img;$id("l-tabs").hidden=!!pl;
+  $id("l-atras").hidden=!pl;$id("l-ojo").hidden=!pl||!!pl.guia;$id("l-des").hidden=!pl||!!pl.guia;ojoPoner("l");$id("l-orig").hidden=!pl||!pl.img;$id("l-tabs").hidden=!!pl;
   var oi=$id("l-img");if(!pl){oi.hidden=true;oi.removeAttribute("src")}
   $id("l-orig").textContent=oi.hidden?"Ver Original":"Ocultar Original";
   var tb=$id("l-tabs");
@@ -9413,14 +9476,18 @@ function pintarPlano(anim){
     if(!lst.length)h='<p class="pl-vacio">Aún No Hay Planogramas En El Pasillo '+PLPAS+'.</p>';
     else{h='<div class="pl-lista">';lst.forEach(function(x,j){var a=av(x[0]),okk=a.k&&a.m>=a.k;
       var ico=plIcono(x[0].t);
-      h+='<button type="button" class="pl-card'+(okk?' ok':'')+'" data-pl="'+x[1]+'" style="--c:'+ico.c+';--i:'+j+'"><span class="pl-c1"><span class="pl-ic" style="background:'+ico.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ico.svg+'</svg></span><span class="pl-tx"><b>'+esc(x[0].t)+'</b><small>'+x[0].ch.length+' Charolas · '+a.k+' SKU'+(x[0].dn?' · Doble Nivel':'')+'</small></span><span class="pl-go" aria-hidden="true">'+IC_CHEV+'</span></span>'
-        +'<span class="pl-bar'+(okk?' ok':'')+'"><i style="width:'+a.pct+'%"></i></span><span class="pl-av"><span'+(okk?' class="ok"':'')+'>'+(okk?'✓ Completo':a.m+' De '+a.k+' Revisados')+(a.im?' · <span class="pl-imt">'+plImCnt(a,true)+'</span>':'')+'</span><span class="pl-pc">'+a.pct+' %</span></span></button>'});
+      h+='<button type="button" class="pl-card'+(okk?' ok':'')+'" data-pl="'+x[1]+'" style="--c:'+ico.c+';--i:'+j+'"><span class="pl-c1"><span class="pl-ic" style="background:'+ico.c+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ico.svg+'</svg></span><span class="pl-tx"><b>'+esc(x[0].t)+'</b><small>'+(x[0].guia?'Guía De Acomodo · Sin SKU':x[0].ch.length+' Charolas · '+a.k+' SKU'+(x[0].dn?' · Doble Nivel':''))+'</small></span><span class="pl-go" aria-hidden="true">'+IC_CHEV+'</span></span>'
+        +(x[0].guia?'</button>':'<span class="pl-bar'+(okk?' ok':'')+'"><i style="width:'+a.pct+'%"></i></span><span class="pl-av"><span'+(okk?' class="ok"':'')+'>'+(okk?'✓ Completo':a.m+' De '+a.k+' Revisados')+(a.im?' · <span class="pl-imt">'+plImCnt(a,true)+'</span>':'')+'</span><span class="pl-pc">'+a.pct+' %</span></span></button>')});
       h+='</div>'}
     cont.innerHTML=h;return}
   var a=av(pl),okk=a.k&&a.m>=a.k,mismos=PLANOS.map(function(p,i){return i}).filter(function(i){return PLANOS[i].p===pl.p}),pos=mismos.indexOf(PLSEL);
   $id("l-tit").textContent=pl.t;
-  $id("l-sub").textContent="Pasillo "+pl.p+(pl.f?" · Del "+pl.f:"")+" · "+pl.ch.length+" Charolas"+(a.s?" · "+a.s+" Piezas":"");
+  $id("l-sub").textContent="Pasillo "+pl.p+(pl.f&&!pl.guia?" · Del "+pl.f:"")+(pl.guia?" · Guía De Acomodo":" · "+pl.ch.length+" Charolas"+(a.s?" · "+a.s+" Piezas":""));
   if(PLCARGA){cont.innerHTML=plEsqueleto("hoja",0,pl.t);return}
+  if(pl.guia){var pg=pos>0?PLANOS[mismos[pos-1]]:null,sgg=pos<mismos.length-1?PLANOS[mismos[pos+1]]:null;
+    h='<div class="pl-guia"><img src="'+pl.gi+'" alt="Guía De Acomodo De '+esc(pl.t)+'" decoding="async"><h3>Nota</h3><ul class="pl-tip">'+pl.nota.map(function(n){return '<li><i class="t-ok" aria-hidden="true">✓</i>'+esc(n)+'</li>'}).join("")+'</ul><p class="pli-exp">Esta Hoja Es Una Guía De Acomodo (Sin SKU): Los Cuadernos Y Libretas Se Colocan Por Precio, Del Mayor (+) Al Menor (−).</p></div>'
+     +'<div class="pl-nav"><button type="button" class="ant" data-ir="'+(pg?mismos[pos-1]:"")+'"'+(pg?'':' disabled')+'><small>← Anterior</small><span>'+(pg?esc(pg.t):'')+'</span></button><button type="button" class="sig" data-ir="'+(sgg?mismos[pos+1]:"")+'"'+(sgg?'':' disabled')+'><small>Siguiente →</small><span>'+(sgg?esc(sgg.t):'')+'</span></button></div>';
+    cont.innerHTML=h;return}
   h='<div class="pl-head"><div class="pl-av"><span class="pl-pct" id="pl-p">'+(okk?'✓ Completo':a.pct+' %')+'</span><span class="pl-avt"><span><b id="pl-m">'+a.m+'</b> De '+a.k+' SKU Revisados</span><span class="pl-imt" id="pl-im">'+(a.im?' · '+plImCnt(a):'')+'</span></span></div><div class="pl-bar'+(okk?' ok':'')+'" id="pl-bar"><i style="width:'+a.pct+'%"></i></div>'
    +'<div class="pl-ctrl"><div class="pl-seg seg" role="group" aria-label="Vista" style="--n:2;--k:'+(PLVISTA==="lista"?1:0)+'"><i class="seg-ind" aria-hidden="true"></i><button type="button" data-v="plano" aria-pressed="'+(PLVISTA==="plano")+'">Planograma</button><button type="button" data-v="lista" aria-pressed="'+(PLVISTA==="lista")+'">Lista</button></div>'
    +'<div class="pl-busw">'+IC_LUPA+'<input class="pl-bus" id="pl-bus" type="search" placeholder="Buscar SKU O Artículo Aquí" autocomplete="off" value="'+esc(PLBUS)+'"></div></div>'
@@ -9439,7 +9506,7 @@ function pintarPlano(anim){
       ch.forEach(function(x){var sku=x[0],hk=!!PLH[plKey(pl,sku)],r=IDX[sku],src=foto(sku);
         var imx=PLIM[plKey(pl,sku)];if(imx){h+=plImpFila(pl,sku,imx,x[1]);return}
         h+='<label class="pll-it pg-it'+(hk?' hecho':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'">'+(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
-          +'<span class="tx"><b>'+sku+'</b>'+(fi.l?' <small style="color:var(--gris)">Nivel 2</small>':'')+'<span>'+(r?r[1]:"Sin Descripción En El Catálogo")+'</span></span>'
+          +'<span class="tx"><b>'+sku+'</b>'+(fi.l?' <small style="color:var(--gris)">Nivel 2</small>':'')+'<span>'+plDesc(sku)+'</span></span>'
           +(x[1]?'<span class="qq">×'+x[1]+'</span>':'<span></span>')+'<input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'>'+plMas(pl,sku)+'</label>'})});
     if(ult!==null)h+='</div>'}
   else{
@@ -9451,7 +9518,7 @@ function pintarPlano(anim){
       h+='<div class="pg-fila"><span class="pg-num'+(fi.l?' pg-num2':'')+'" aria-label="Charola '+fi.n+(pl.dn?(fi.l?' Nivel 2':' Nivel 1'):'')+'">'+(fi.l?'↳':fi.n)+'</span>';
       ch.forEach(function(x){var sku=x[0],hk=!!PLH[plKey(pl,sku)];if(OJO.l&&hk)return;var src=foto(sku),r=IDX[sku];
         var imx=PLIM[plKey(pl,sku)];if(imx){h+=plImpCelda(pl,sku,imx,CW,x[1]);return}
-        h+='<div class="pg-it'+(hk?' hecho':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'" style="width:'+CW+'px" title="'+esc(r?r[1]:sku)+'"><div class="pg-st"><input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'><div class="pg-fr'+(src?' cg':'')+'">'
+        h+='<div class="pg-it'+(hk?' hecho':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'" style="width:'+CW+'px" title="'+esc(r?r[1]:(PLNOM[sku]||sku))+'"><div class="pg-st"><input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'><div class="pg-fr'+(src?' cg':'')+'">'
           +(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" decoding="async" src="'+src+'">':'<i></i>')+'</div><span class="pg-et ch">'+sku+'</span>'+(x[1]?'<span class="pg-q" title="Piezas">'+x[1]+'</span>':'')+plMas(pl,sku)+'</div></div>'});
       h+='</div><div class="pg-rep" style="width:'+(ch.length*CW+10)+'px"></div>'});
     h+='</div></div><input type="range" class="pg-sl pg-sl-b" min="0" max="1000" value="0" aria-label="Deslizar El Planograma De Lado A Lado"></div>'}
@@ -9537,7 +9604,9 @@ $id("l-cont").addEventListener("click",function(e){if(e.target.getAttribute&&e.t
 var PLI={k:null,s:null,sel:null,tipo:"f",q:"",nota:null};
 var IC_LAPIZ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 function plSrc(s){return plOrig(s)}
-function plDesc(s){var r=IDX[s];return r?r[1]:"Sin Descripción En El Catálogo"}
+/* Nombres De SKU Que Están En Los Planogramas Pero No En El Catálogo De La Página */
+var PLNOM={"000092658": "Goma De Borrar Tipo Lápiz Para Dibujo Profesional Con Pincel Staedtler Mars Rasor Azul", "000089604": "Goma De Borrar Tipo Lápiz Retráctil Office Depot Azul", "100148272": "Gomas Infantiles Factis 6 Piezas", "100217055": "Goma Artco Triang Ergo VAR 2PZ", "100217098": "Goma Artesco Aguacate Pop-it PZ", "100137784": "Sacapuntas Maped Croc Croc", "100039383": "Goma De Borrar Con Base Maped Little Monster Colores Surtidos", "100031277": "Sacapuntas Maped Shakky Surtido", "100205901": "Marcatexto Carioca Colores Pastel 4 Piezas", "100088564": "Marcatextos Pastel Kores 6 Piezas", "100079844": "Marcatextos Pastel Bic Intensity Doble Punta 6 Piezas", "100084731": "Marcadores Permanentes Sharpie · Punta Fina · 3 Piezas", "100043913": "Marc Sharpie Fino CJ 12 Azul", "100155149": "Marcadores Azor Signal Pastel 6 Piezas", "100073522": "Marcadores Permanentes Bic Punta Fina Pastel 6 Piezas", "000073202": "Marcador Permanente Azor Signal Dúo Punta Doble Colores 2 Piezas", "100216896": "Lápiz Bicolor Artesco Azul Y Rojo 2 Piezas", "000043951": "Lápiz Bicolor Office Depot Rojo Azul 4 Piezas", "100151341": "Puntillas Pentel Súper Hi Polymer 0.5 Mm 2 Tubos", "000044695": "Mina De Repuesto Pentel Polymer 0.5 Mm Rojo 12 Minas", "100080001": "Lápices De Gráfito Triangular Jumbo Office Depot 3 Piezas", "000091484": "Lápices Dixon Ticonderoga Grado 2 Más Sacapuntas 6 Piezas", "000061070": "Berol Lápiz Grafito Hexagonal 10 P", "100232618": "Portaminas Zebra 0.5MM NG 2PZ", "000048871": "Lápices De Grafito Paper Mate Mirado N°3 12", "000039350": "Pluma De Gel Retráctil Pentel Energel Rtx Deluxe · Punto Fino · Tinta Roja · 1 Pieza", "000065154": "Plumas De Gel Retráctiles Pentel Energel · Punto Fino · Tinta Negra Azul · 2 Piezas", "100088581": "Corrector Aqua Kores 20ML", "100037337": "Plumas Azor Big Point 3 Piezas", "000020632": "Plumas Pilot Pen Easytouch · Punto Mediano · Tinta Negra Roja Azul · 3 Piezas", "100082779": "Plumas Azor Big Point Negro 3 Piezas", "100061118": "Bolig Kilometrico B.2 NG", "100050283": "Plumas Paper Mate Kilométrico Inkjoy · Punto Fino · Tinta Negra · 2 Piezas", "100207965": "Cinta Correc Pentel Wezeer PZ", "000087610": "Bolig GEL Neon Y Glitter", "100208010": "REP P/correct Pentel XZTT805 PZ"};
+function plDesc(s){var r=IDX[s];return r?r[1]:(PLNOM[s]||"Sin Descripción En El Catálogo")}
 function plPos(pl,s){for(var i=0;i<pl.ch.length;i++)for(var j=0;j<pl.ch[i].length;j++)if(pl.ch[i][j][0]===s)return {c:i,j:j};return null}
 function plCharola(pl,i){return (pl.c0||1)+i}
 function plMini(s){var src=plSrc(s);return src?'<img class="fx" alt="" src="'+src+'">':'<span class="ph"></span>'}
