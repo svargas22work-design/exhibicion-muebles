@@ -1218,7 +1218,7 @@ th .sm{display:none}
   <div id="fin-inv" class="subir-fin"><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Archivo De Inventario<small>Sube El Excel Con SKU, Stock Y Precio</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="inv-subir">Subir Excel De Inventario</button><input type="file" id="inv-file" class="oculto" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div>
  </div>
 </div>
-<footer class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 10/12 · 10:32</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></footer>
+<footer class="pie"><div class="pie-in"><div class="resp"><b>Responsable:</b> Santiago Vargas Almeida<small class="ver">Versión 10/12 · 10:34</small></div><div><span class="tema-et" id="tema-et">Apariencia</span><div class="tema" id="tema" role="radiogroup" aria-labelledby="tema-et" data-sel="auto"><i class="pildora" aria-hidden="true"></i><button type="button" role="radio" data-t="light" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>Claro</button><button type="button" role="radio" data-t="dark" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Oscuro</button><button type="button" role="radio" data-t="auto" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Sistema</button></div></div></div></footer>
 <button type="button" class="info-btn fab" id="info-btn" aria-label="Cómo Usar La Página" title="Cómo Usar La Página"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
 <div class="calc capa" id="calc" role="dialog" aria-modal="true" aria-labelledby="calc-tit" hidden>
  <div class="calc-wrap">
@@ -9438,7 +9438,7 @@ var PLANOS=[
   [["000055479",1,100],["000030049",2,200],["000092099",1,100],["000056569",1,100],["000085579",1,100],["100098113",1,100],["000087501",1,100],["000083459",1,100]],
   [["000070308",1,100],["100147093",1,100],["000041260",1,100],["000000185",5,500],["000053464",4,400]]
  ]},
- {p:4,t:"Marcadores Lado A",f:"28/04/2026",img:"img/plano/marcadores-lado-a.jpg",ch:[
+ {p:4,t:"Marcadores Lado A",f:"28/04/2026",st:[[3,0]],img:"img/plano/marcadores-lado-a.jpg",ch:[
   [["100194404",1,100],["000062211",2,200],["000058245",4,400]],
   [["100194375",1,100],["000062211",2,200],["000061016",3,300],["000058243",3,300]],
   [["100194341",1,100],["000030540",4,400],["000040068",3,300],["000030539",3,300]],
@@ -9620,13 +9620,19 @@ function plCajas(pl,filas,foto){
     while(nIt<40&&mal(res)){s*=1.05;nIt++;res=lay(s)}
     B=res.B;R=res.R;W=res.W;H=res.H;
     R.sort(function(p,q){return p.n-q.n})}
-  else{var y=PL_OY,mx=1,CW,rf=function(fi){var t=0;fi.ch.forEach(function(a){t+=a[1]||1});return t};
+  else{var y=PL_OY,mx=1,CW,rf=function(fi){var t=0;fi.ch.forEach(function(a){t+=a[1]||1});if(!fi.l)(pl.st||[]).forEach(function(q){if(q[0]===fi.n-(pl.c0||1)&&fi.ch[q[1]+1])t-=fi.ch[q[1]+1][1]||1});return t};
     filas.forEach(function(fi){mx=Math.max(mx,rf(fi))});CW=Math.max(PL_CMIN,Math.min(PL_CW,Math.round(2300/mx)));
     filas.forEach(function(fi){
       if(pl.prov&&pl.prov[fi.n]&&!fi.l){P.push({x:PL_OX-34,y:y-8,t:pl.prov[fi.n]});y+=26}
       /* Todas Las Filas Se Estiran Al Mismo Ancho (El De La Fila Más Larga): Terminan Alineadas En El Borde Derecho */
       var x=PL_OX,t=y,FW=mx*CW/rf(fi),lb=fi.ch.some(function(a){return (a[1]||1)*FW<66})?PL_L2:PL_L1,hh=Math.min(FW,CW*1.35)+lb;
-      fi.ch.forEach(function(a){var w=(a[1]||1)*FW;B.push({a:a,x:x,y:t,w:w,h:hh,cw:FW,lb:lb,k:"b",q0:Q0.get(a)});x+=w});
+      var stk=fi.l?[]:(pl.st||[]).filter(function(q){return q[0]===fi.n-(pl.c0||1)}).map(function(q){return q[1]});
+      /* Productos Que En El Plano Van Uno Sobre Otro (Misma Columna): Se Apilan Y Comparten La Altura De La Fila */
+      var skp=-1;fi.ch.forEach(function(a,i){var w=(a[1]||1)*FW;
+        if(stk.indexOf(i)>=0&&fi.ch[i+1]){var b2=fi.ch[i+1],w2=(b2[1]||1)*FW,hm=Math.max(60,Math.round(hh/2));
+          B.push({a:a,x:x,y:t,w:w,h:hm,cw:FW,lb:lb,k:"b",q0:Q0.get(a)});B.push({a:b2,x:x,y:t+hh-hm,w:w2,h:hm,cw:FW,lb:lb,k:"b",q0:Q0.get(b2)});x+=Math.max(w,w2);skp=i+1;return}
+        if(skp===i)return;
+        B.push({a:a,x:x,y:t,w:w,h:hh,cw:FW,lb:lb,k:"b",q0:Q0.get(a)});x+=w});
       W=Math.max(W,x);R.push({k:"b",x:PL_OX,w:x-PL_OX,y:t+hh,n:fi.n,l:fi.l});
       H=Math.max(H,t+hh+16);y=t+hh+16+26})}
   var h="";
