@@ -331,7 +331,7 @@ body:has(.scn:not([hidden])) .nav106{display:none}
 .av-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:brillo 1.4s .8s var(--curva)}
 .avance.ok .av-bar i{background:var(--marino)}
 .avance.ok .av-p{color:var(--marino)}
-/* Artículos Totales (nota) */
+/* Muebles Tienda (nota) */
 .p-tot{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:9px 12px;border-radius:12px;background:var(--fondo);color:var(--gris);font:400 12.5px/1.45 var(--sans)}
 .p-tot::before{content:"";flex:none;width:16px;height:16px;margin-top:1px;background:currentColor;-webkit-mask:var(--ic-info) center/contain no-repeat;mask:var(--ic-info) center/contain no-repeat}
 .p-tot:empty{display:none}
@@ -9131,7 +9131,7 @@ th .sm{display:none}
 var CATS=["Archiveros","Gabinetes Y Lockers","Libreros Y Estantes","Credenzas","Escritorios","Mesas","Mamparas","Restiradores","Sillas","Sillones","Bancos","Ventiladores","Calefactores","Lámparas","Escritura","Arte Y Dibujo","Básicos De Papelería","Cintas Y Adhesivos","Accesorios De Oficina","Pizarrones Y Planificación","Folders Y Sobres","Papel Para Impresión","Cuadernos Y Blocks","Etiquetas","Reglas Y Escuadras","Contabilidad","Pilas Y Herramientas","Registradores Y Carpetas","Letreros Y Señalización","Papel Para Manualidades","Cafetería, Dulces Y Limpieza","Calculadoras","Cintas Para Etiquetadora","Rollos De Papel","Accesorios De Cómputo","Artículos Escolares","Tintas Y Tóners","Sin Clasificar","Libros Y Agendas","Mochilas Y Maletines","Encuadernación Y Plastificado","Marcos Y Álbumes","Empaque Y Embalaje","Regalos Y Fiestas","Hogar Y Personal","Computadoras Y Celulares","Audio Y Bocinas","Pantallas Y Proyectores","Software Y Tarjetas Digitales","Smart Home Y Cámaras","Impresoras Y Multifuncionales","Cargadores Y Energía","Almacenamiento","Juguetes Y Juegos"];
 var DEPTOS=["Muebles","Papelería","Tecnología","Sin Clasificar"],CDEP=CATS.map(function(c,i){return i===37?3:i>37?(i>=45&&i<=52?2:1):i<14?0:(i<31||i===35)?1:2}),subSel=-1,depSel=-1,INICIO=true;
 /* Datos (Bloque «datos»): Cada Fila = [SKU, Descripción, Cantidad, Categoría, Descontinuado, Foto, Precio De Venta, UPC]. FOTOS Se Arma Aquí Con La Columna Foto.
-   Precio Y UPC Vienen Del PDF De Artículos Totales; Al Subir Uno Nuevo En La Página Se Actualizan Solos */
+   Precio Y UPC Vienen Del PDF De Muebles Tienda; Al Subir Uno Nuevo En La Página Se Actualizan Solos */
 var D=JSON.parse(document.getElementById("datos").textContent),FOTOS={};
 for(var _i=0;_i<D.length;_i++)if(D[_i][5])FOTOS[D[_i][0]]=1;
 /* Limpieza De Datos Viejos (Realizar Pedido Ya No Existe; El UPC Ahora Viene En Los Datos) */
@@ -9491,7 +9491,7 @@ function pintarInicio(){var el=document.getElementById("inicio"),i=0,h='<p class
   h+=tarjeta('ini-todo','data-d="-1"','todo','Ver Todo',fmtN(D.length)+' Artículos','Toda La Tienda En Una Lista','',i++)+'</div>'+tarjetaTot();
   el.innerHTML=h;pintarTot();pintarTMsg()}
 var TMSG=null;
-function tarjetaTot(){return '<div class="ini-tot"><span class="ini-tot-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><div class="ini-tot-tx"><b>Artículos Totales</b><p class="p-tot" data-tot-et="1"></p></div><div class="ini-tot-b"><button type="button" class="p-btn pri" id="t-subir">Subir Artículos Totales</button></div><p class="p-msg" id="t-msg" role="status" aria-live="polite" hidden></p></div>'}
+function tarjetaTot(){return '<div class="ini-tot"><span class="ini-tot-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><div class="ini-tot-tx"><b>Muebles Tienda</b><p class="p-tot" data-tot-et="1"></p></div><div class="ini-tot-b"><button type="button" class="p-btn pri" id="t-subir">Subir Muebles Tienda</button></div><p class="p-msg" id="t-msg" role="status" aria-live="polite" hidden></p></div>'}
 function pintarTMsg(){msj("t-msg","p-msg",TMSG?TMSG.h:"",TMSG&&TMSG.t)}
 function irInicio(){PROMO=false;PREC=false;PLANO=false;INICIO=true;depSel=-1;subSel=-1;pintar(true);window.scrollTo(0,0)}
 document.getElementById("inicio").addEventListener("click",function(e){if(e.target.closest("#t-subir")){var tf=$id("t-file");tf.value="";tf.click();return}if(e.target.closest(".ini-aviso")){abrirPromo();return}var b=e.target.closest(".ini-card");if(!b)return;if(b.hasAttribute("data-calc")){abrirCalc();return}if(b.hasAttribute("data-plano")){abrirPlano();return}if(b.hasAttribute("data-promo")){abrirPromo();return}if(b.hasAttribute("data-prec")){abrirPrec();return}if(b.hasAttribute("data-inv")){abrirInv();return}if(b.hasAttribute("data-etq")){abrirEtq();return}INICIO=false;depSel=+b.getAttribute("data-d");subSel=-1;pintar(true);
@@ -9499,7 +9499,7 @@ document.getElementById("inicio").addEventListener("click",function(e){if(e.targ
 /* ===== Finalización De Promociones Del Día ===== */
 var PRK="precios-vigentes",PRM={},PERM={},PRT="";
 var PROMO=false,PREC=false,PD=null,PKEY="promos-dia",PQ="",XLSX_URL="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",IDX={};
-D.forEach(function(r){IDX[r[0]]=r});
+DALL.forEach(function(r){IDX[r[0]]=r});
 function esDeHoy(iso){if(!iso)return false;var d=new Date(iso),h=new Date(),tz="America/Mexico_City";return d.toLocaleDateString("en-CA",{timeZone:tz})===h.toLocaleDateString("en-CA",{timeZone:tz})}
 try{PD=JSON.parse(localStorage.getItem(PKEY)||"null");if(!PD||!PD.i||!esDeHoy(PD.t))PD=null}catch(e){PD=null}
 /* Librerías Externas: Se Descargan Solo La Primera Vez Que Se Necesitan */
@@ -9635,7 +9635,7 @@ async function subirPromo(file){
     try{localStorage.setItem(PKEY,JSON.stringify(PD))}catch(e){}
     PQ="";$id("p-q").value="";pintarPromo();
     var fu=fueraTot(r.items.map(function(x){return x[0]}));
-    var pb="Listo: "+r.items.length+" Artículos Leídos · "+pItems().length+" En Artículos Totales · "+conFoto()+" Con Imagen."+avisoTot(fu);
+    var pb="Listo: "+r.items.length+" Artículos Leídos · "+pItems().length+" En Muebles Tienda · "+conFoto()+" Con Imagen."+avisoTot(fu);
     pmsg(pb+" Publicando Para Todos…","ok");
     if(fbAuth.currentUser){try{await fbSet("promos",{f:PD.f,a:PD.a,t:PD.t,i:PD.i});pmsg(pb+" Publicado: Se Ve Al Instante En Todos Los Dispositivos.","ok")}catch(e2){pmsg(pb+textoPublicar(e2),"err")}}
     else{pmsg(pb+" Solo En Este Dispositivo: Toca «Entrar» (Arriba) Con Tu Cuenta De Google Y Vuelve A Subirlo Para Publicarlo.","ok")}
@@ -9862,7 +9862,7 @@ async function subirPrec(file){
     CQ="";CENT=false;CPCT=null;$id("c-q").value="";pintarPrec();
     var np=r.items.filter(function(x){return x.n!=null||x.a!=null||x.p!=null}).length;
     var fu=fueraTot(r.items.map(function(x){return x.s}));
-    var pb="Listo: "+r.items.length+" Artículos Leídos · "+cItems().length+" En Artículos Totales · "+cConFoto()+" Con Imagen · "+cRes()+" Con Descuento Entero Resaltado. Precios: "+ap.perm+" Permanentes Aplicados · "+ap.promo+" Promocionales Con Vigencia"+(ap.vencidas?" · "+ap.vencidas+" Ya Vencidos Sin Aplicar":"")+"."+avisoTot(fu)+(np<r.items.length?" "+(r.items.length-np)+" Sin Precio Leído (Si Faltan Precios, Mándale El PDF A Claude).":"");
+    var pb="Listo: "+r.items.length+" Artículos Leídos · "+cItems().length+" En Muebles Tienda · "+cConFoto()+" Con Imagen · "+cRes()+" Con Descuento Entero Resaltado. Precios: "+ap.perm+" Permanentes Aplicados · "+ap.promo+" Promocionales Con Vigencia"+(ap.vencidas?" · "+ap.vencidas+" Ya Vencidos Sin Aplicar":"")+"."+avisoTot(fu)+(np<r.items.length?" "+(r.items.length-np)+" Sin Precio Leído (Si Faltan Precios, Mándale El PDF A Claude).":"");
     cmsg(pb+" Publicando Para Todos…","ok");
     if(fbAuth.currentUser){try{await fbSet("precios",{f:PC.f,a:PC.a,t:PC.t,i:PC.i});await fbSet("vigentes",{t:PRT,p:PRM,m:PERM});cmsg(pb+" Publicado: Se Ve Al Instante En Todos Los Dispositivos.","ok")}catch(e2){cmsg(pb+textoPublicar(e2),"err")}}
     else{cmsg(pb+" Solo En Este Dispositivo: Toca «Entrar» (Arriba) Con Tu Cuenta De Google Y Vuelve A Subirlo Para Publicarlo.","ok")}
@@ -9882,9 +9882,10 @@ $id("c-filas").addEventListener("change",function(e){var t=e.target;if(!t.classL
   if(OJO.c&&t.checked)ojoQuita(pintarPrec);
   cSub()});
 zonaArrastre("precios","fin-c",subirPrec);
-/* ===== Artículos Totales (Solo Se Muestran SKU Que Estén Aquí) ===== */
+/* ===== Muebles Tienda (Solo Se Muestran SKU Que Estén Aquí) ===== */
 var TT=null,TOT=null,TQ=null,TKEY="articulos-totales";
-function aplicarOcultos(){D.length=0;DALL.forEach(function(r){if(!OCU||!OCU[r[0]]||CDEP[r[3]]===0)D.push(r)});DVER++}
+function aplicarOcultos(){D.length=0;var solo=!!(TT&&TT.m&&TOT);
+  DALL.forEach(function(r){if(solo?(TOT[r[0]]&&!(OCU&&OCU[r[0]])):(!OCU||!OCU[r[0]]||CDEP[r[3]]===0))D.push(r)});DVER++}
 /* Precio Y UPC Del Informe: Se Aplican A Cada SKU Que Venga Con Dato (Lo Demás Se Queda Como Está) */
 function ponerPrecUPC(o){if(!o||!(o.p||o.u))return;var ks=String(o.s).split(","),ps=o.p?String(o.p).split(","):[],us=o.u?String(o.u).split(","):[],n=0;
   for(var i=0;i<ks.length;i++){var r=filaDeSku(ks[i]);if(!r)continue;
@@ -9918,27 +9919,52 @@ function aplicarReporte(items){var hoy=hoyMX(),np=0,nm=0,nv=0;
   guardaPrecios();aplicarPrecios();armarPD();
   return {perm:np,promo:nm,vencidas:nv}}
 cargaPrecios();
-function ponerTot(o){if(!o||!o.s)return;TT=o;TOT={};OCU=null;ponerPrecUPC(o);if(o.x){OCU={};String(o.x).split(",").forEach(function(k){if(k)OCU[k]=1})}aplicarOcultos();var qs=o.q?String(o.q).split(","):null;TQ=qs?{}:null;
-  String(o.s).split(",").forEach(function(s,i){if(!s)return;TOT[s]=1;if(qs&&qs[i]!=="")TQ[s]=+qs[i]});pintarTot()}
+function ponerTot(o){if(!o||!o.s)return;TT=o;TOT={};OCU=null;
+  /* SKU Nuevos Del Archivo: Se Agregan A La Página (Ninguno Se Elimina) */
+  if(o.n&&o.n.length){var add=0;o.n.forEach(function(x){if(!filaDeSku(x[0])){var f=[x[0],x[1],null,x[2],x[3]?1:0,0,x[4]>0?x[4]:null,null];DALL.push(f);IDX[x[0]]=f;add++}});if(add){_SKI=null;DVER++}}
+  ponerPrecUPC(o);if(o.x){OCU={};String(o.x).split(",").forEach(function(k){if(k)OCU[k]=1})}
+  var qs=o.q?String(o.q).split(","):null;TQ=qs?{}:null;
+  String(o.s).split(",").forEach(function(s,i){if(!s)return;TOT[s]=1;if(qs&&qs[i]!=="")TQ[s]=+qs[i]});
+  aplicarOcultos();pintarTot()}
 try{ponerTot(JSON.parse(localStorage.getItem(TKEY)||"null"))}catch(e){}
 try{aplicarPrecios();armarPD()}catch(e){}
 function enTot(s){return !TOT||!!TOT[s]}
 function pItems(){return PD?PD.i.filter(function(x){return enTot(x[0])}):[]}
 function cItems(){return PC?PC.i.filter(function(x){return enTot(x.s)}):[]}
 function fueraTot(skus){return TOT?skus.filter(function(s){return !TOT[s]}).length:-1}
-function avisoTot(n){return n<0?" Aún No Hay Artículos Totales: Se Muestran Todos (Toca «Subir Artículos Totales»).":(n?" "+n+" No Están En Artículos Totales Y No Se Muestran.":"")}
+function avisoTot(n){return n<0?" Aún No Hay Muebles Tienda: Se Muestran Todos (Toca «Subir Muebles Tienda»).":(n?" "+n+" No Están En Muebles Tienda Y No Se Muestran.":"")}
 function pintarTot(){document.querySelectorAll("[data-tot-et]").forEach(function(e){e.classList.toggle("falta",!TT);
-  if(TT)e.innerHTML="Artículos Totales: <b>"+Object.keys(TOT).length.toLocaleString("es-MX")+" SKU</b>"+(TT.f?" · Del "+esc(TT.f):"")+" · Solo Se Muestran Los Que Estén Ahí.";
-  else e.textContent="Falta Subir Artículos Totales (Botón En El Inicio): Por Ahora Se Muestran Todos Los SKU."});
+  if(TT)e.innerHTML="Muebles Tienda: <b>"+Object.keys(TOT).length.toLocaleString("es-MX")+" SKU</b>"+(TT.f?" · Del "+esc(TT.f):"")+" · Solo Se Muestran Los Que Estén Ahí.";
+  else e.textContent="Falta Subir Muebles Tienda (Botón En El Inicio): Por Ahora Se Muestran Todos Los SKU."});
 }
-/* Avisos De Artículos Totales: Se Ven En Su Tarjeta Del Inicio (Y Como Aviso Flotante Si Estás En Otra Sección) */
+/* Avisos De Muebles Tienda: Se Ven En Su Tarjeta Del Inicio (Y Como Aviso Flotante Si Estás En Otra Sección) */
 function tmsg(h,t){TMSG=h?{h:h,t:t}:null;pintarTMsg();if(h&&t&&!(INICIO&&!PROMO&&!PREC&&!PLANO&&!q))toast(h.replace(/<[^>]+>/g,""),4200)}
 /* Estatus: "D" = Descontinuado, "A" = Activo (solo celdas que sean exactamente esa palabra) */
 function estTot(cells){var r="";cells.forEach(function(c){var z=normT(c);if(/^(descontinuad[oa]|discontinued|discountinued|discontinuado)$/.test(z))r="D";else if(!r&&/^(activ[eo]|active)$/.test(z))r="A"});return r}
+/* Reporte «Muebles Tienda» (Reporte Para Revisar Muebles Exhibidos): SKU · Descripción · Status · Stock · Exhibición · Remate · Precio */
+async function leerPDFMue(P,buf){
+  var doc=await P.getDocument({data:new Uint8Array(buf)}).promise,s={},q={},st={},pr={},de={},n=0,fecha="",p;
+  for(p=1;p<=doc.numPages;p++){
+    if(p%10===1)tmsg("Leyendo Muebles Tienda… Página "+p+" De "+doc.numPages);
+    var tc=await (await doc.getPage(p)).getTextContent(),lines={},ult=null;
+    tc.items.forEach(function(it){var z=String(it.str||"").trim();if(!z)return;var y=Math.round(it.transform[5]/3);(lines[y]=lines[y]||[]).push({s:z,x:it.transform[4]})});
+    Object.keys(lines).sort(function(a,b){return b-a}).forEach(function(k){var t=lines[k].sort(function(a,b){return a.x-b.x}),tx=t.map(function(z){return z.s}).join(" ");
+      if(!fecha){var mf=/printed:?\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i.exec(tx);if(mf)fecha=("0"+mf[2]).slice(-2)+"/"+("0"+mf[1]).slice(-2)+"/"+mf[3]}
+      var m=/^(\d{4,9})$/.exec(t[0].s),iS=-1,j;
+      for(j=0;j<t.length;j++)if(/^(active|discontinued|discountinued|inactive)$/i.test(t[j].s)){iS=j;break}
+      if(m&&iS>0){var k9=("000000000"+m[1]).slice(-9);ult=null;if(s[k9])return;s[k9]=1;n++;
+        de[k9]=t.slice(1,iS).map(function(z){return z.s}).join(" ");
+        st[k9]=/^disc/i.test(t[iS].s)?"D":"A";
+        var sv=t[iS+1]&&/^-?\d+$/.test(t[iS+1].s)?parseInt(t[iS+1].s,10):null;if(sv!=null)q[k9]=Math.max(0,sv);
+        for(j=iS+1;j<t.length;j++)if(/^\$\s*[\d.,]+$/.test(t[j].s)){var pv=numMX(t[j].s);if(pv>0)pr[k9]=pv}
+        ult=k9;return}
+      if(ult&&!/printed|page number|reporte|tienda|sku/i.test(tx)&&t.every(function(z){return !/^\$|^-?\d+$/.test(z.s)}))de[ult]=(de[ult]+" "+tx).replace(/\s+/g," ").trim();
+      else ult=null})}
+  return {s:s,q:q,st:st,n:n,fecha:fecha,p:pr,u:{},de:de}}
 async function leerPDFTot(P,buf){
   var doc=await P.getDocument({data:new Uint8Array(buf)}).promise,s={},q={},st={},pr={},up={},n=0,fecha="",hs=null,ho=null,p;
   for(p=1;p<=doc.numPages;p++){
-    if(p%10===1)tmsg("Leyendo Artículos Totales… Página "+p+" De "+doc.numPages);
+    if(p%10===1)tmsg("Leyendo Muebles Tienda… Página "+p+" De "+doc.numPages);
     var tc=await (await doc.getPage(p)).getTextContent(),lines={};
     tc.items.forEach(function(it){var z=String(it.str||"").trim();if(!z)return;var y=Math.round(it.transform[5]/3);(lines[y]=lines[y]||[]).push({s:z,x:it.transform[4],c:it.transform[4]+(it.width||0)/2})});
     Object.keys(lines).sort(function(a,b){return b-a}).forEach(function(k){var t=lines[k].sort(function(a,b){return a.x-b.x});
@@ -9968,12 +9994,13 @@ function leerLibroTot(X,buf){
   return {s:s,q:q,st:st,n:n,fecha:"",p:pr,u:up}}
 async function subirTot(file){
   var esPdf=/\.pdf$/i.test(file.name||"")||file.type==="application/pdf";
-  tmsg("Leyendo Artículos Totales…");
+  tmsg("Leyendo Muebles Tienda…");
   try{
     var buf=await file.arrayBuffer(),r;
-    if(esPdf){var P=await cargarPDF();r=await leerPDFTot(P,buf)}else{var X=await cargarXLSX();r=leerLibroTot(X,buf)}
-    if(r.n<50){tmsg("No Parece El Informe De Artículos Totales (Solo Encontré "+r.n+" SKU). Revisa El Archivo.","err");return}
-    var ks=Object.keys(r.s).sort(),o={f:r.fecha||new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Mexico_City"}),a:file.name,t:new Date().toISOString(),s:ks.join(","),q:ks.map(function(k){return r.q[k]==null?"":r.q[k]}).join(",")};
+    if(esPdf){var P=await cargarPDF();r=await leerPDFMue(P,buf);if(r.n<50)r=await leerPDFTot(P,buf)}else{var X=await cargarXLSX();r=leerLibroTot(X,buf)}
+    if(r.n<50){tmsg("No Parece El Informe De Muebles Tienda (Solo Encontré "+r.n+" SKU). Revisa El Archivo.","err");return}
+    var ks=Object.keys(r.s).sort(),o={f:r.fecha||new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Mexico_City"}),a:file.name,t:new Date().toISOString(),s:ks.join(","),q:ks.map(function(k){return r.q[k]==null?"":r.q[k]}).join(","),m:r.de?1:0};
+    var nN=0;if(r.de){o.n=[];ks.forEach(function(k){if(!filaDeSku(k)){var ds=titulo(r.de[k]||"Sin Descripción"),c=catDe(null,ds);o.n.push([k,ds,c<0?37:c,r.st[k]==="D"?1:0,r.p&&r.p[k]>0?r.p[k]:0]);nN++}})}
     var nP=r.p?Object.keys(r.p).length:0,nU=r.u?Object.keys(r.u).length:0;
     if(nP)o.p=ks.map(function(k){return r.p[k]==null?"":r.p[k]}).join(",");
     if(nU)o.u=ks.map(function(k){return r.u[k]||""}).join(",");
@@ -9984,11 +10011,11 @@ async function subirTot(file){
     if(xs.length){o.x=xs.join(",");o.nd=nD;o.na=nA}
     ponerTot(o);try{localStorage.setItem(TKEY,JSON.stringify(o))}catch(e){}
     pintar(false);
-    var pb="Listo: "+r.n.toLocaleString("es-MX")+" SKU En Artículos Totales"+(nP||nU?" · Precio En "+nP.toLocaleString("es-MX")+" Y UPC En "+nU.toLocaleString("es-MX"):"")+(xs.length?" · "+nD+" Descontinuados Con Existencia 0 Eliminados · "+nA+" Activos Con Existencia 0 Ocultos":"")+". Finalización Y Cambio De Precios Ya Solo Muestran Los SKU Que Estén Aquí."+avEst;
+    var pb="Listo: "+r.n.toLocaleString("es-MX")+" SKU En Muebles Tienda"+(r.de?" · "+nN+" Nuevos Agregados · "+(DALL.length-D.length)+" Fuera Del Archivo (Ocultos, No Eliminados)":"")+(nP||nU?" · Precio En "+nP.toLocaleString("es-MX")+" Y UPC En "+nU.toLocaleString("es-MX"):"")+(xs.length?" · "+nD+" Descontinuados Con Existencia 0 Eliminados · "+nA+" Activos Con Existencia 0 Ocultos":"")+". Finalización Y Cambio De Precios Ya Solo Muestran Los SKU Que Estén Aquí."+avEst;
     tmsg(pb+" Publicando Para Todos…","ok");
     if(fbAuth.currentUser){try{await fbSet("totales",o);tmsg(pb+" Publicado: Se Ve Al Instante En Todos Los Dispositivos.","ok")}catch(e2){tmsg(pb+textoPublicar(e2),"err")}}
     else tmsg(pb+" Solo En Este Dispositivo: Toca «Entrar» (Arriba) Con Tu Cuenta De Google Y Vuelve A Subirlo Para Publicarlo.","ok")
-  }catch(err){var em=err&&err.message;tmsg(em==="xl"||em==="pdf"?"No Se Pudo Cargar El Lector. Revisa Tu Conexión A Internet.":"No Se Pudo Leer El Archivo. Revisa Que Sea El PDF De Artículos Totales.","err")}}
+  }catch(err){var em=err&&err.message;tmsg(em==="xl"||em==="pdf"?"No Se Pudo Cargar El Lector. Revisa Tu Conexión A Internet.":"No Se Pudo Leer El Archivo. Revisa Que Sea El PDF De Muebles Tienda.","err")}}
 $id("t-file").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(f)subirTot(f)});
 pintarTot();
 /* ===== Firebase (Para Que Se Vea En Todos Los Dispositivos) ===== */
@@ -10802,7 +10829,7 @@ function aInicio(){try{$("#inv").hidden=true;var _e=$("#etq");if(_e)_e.hidden=tr
 function aMuebles(){try{$("#inv").hidden=true;var _e=$("#etq");if(_e)_e.hidden=true;var _c=$("#calc");if(_c)_c.hidden=true}catch(_e){}if(INICIO||PROMO||PREC||PLANO||depSel!==0||subSel!==-1){PROMO=false;PREC=false;PLANO=false;INICIO=false;depSel=0;subSel=-1;pintar(false);return true}return false}
 var P=[
  {v:aInicio,t:function(){return $(".cabeza")},c:'var(--rojo)',i:'info',tit:'Bienvenido A Tienda 106',x:'<p>Artículos de la <b>Tienda Querétaro 106</b> con foto y SKU, reportes del día, planogramas y herramientas.</p>'},
- {v:aInicio,t:function(){return $("#cta")},c:'var(--marino)',i:'persona',tit:'Tu Cuenta De Google',x:'<p>Toca <b>Entrar</b> para iniciar sesión con Google: así lo que subas (reportes, Artículos Totales e inventario) se <b>publica para todos</b>. Con sesión verás tu nombre; tócalo para salir.</p>'},
+ {v:aInicio,t:function(){return $("#cta")},c:'var(--marino)',i:'persona',tit:'Tu Cuenta De Google',x:'<p>Toca <b>Entrar</b> para iniciar sesión con Google: así lo que subas (reportes, Muebles Tienda e inventario) se <b>publica para todos</b>. Con sesión verás tu nombre; tócalo para salir.</p>'},
  {v:aInicio,t:function(){return $("#caja")},c:'var(--azul)',i:'tabla',tit:'Artículos Por Área',x:'<p>Cuántos artículos hay y cómo se reparten entre <b>Muebles</b>, <b>Papelería</b> y <b>Tecnología</b>. Al buscar, muestra cuántos resultados hay en cada área.</p>'},
  {v:aInicio,t:function(){return $("#busca")},c:'var(--naranja)',i:'busca',tit:'Busca Un Artículo',x:'<p>Busca por <b>SKU</b>, por <b>UPC</b> (código de barras) o por palabras, como «plumas bic» o «silla negra». Lo más parecido sale primero.</p>'},
  {v:aInicio,t:function(){return $("#b-scn")},c:'var(--marino)',i:'escanea',tit:'Escanea El Código De Barras',x:'<p>Toca este botón (o <b>Escanear</b> en la barra de abajo) y apunta la cámara al <b>UPC</b> del artículo: lo encuentra solo y te muestra su <b>SKU</b> y <b>precio</b>.</p><p>Si la cámara no abre, toca <b>Usar Foto</b>.</p>'},
@@ -11663,7 +11690,7 @@ function lugares(){var L=[
   L.push({id:"etq",g:"Herramientas",t:"Sacar Etiquetas",s:etqPend()?fmtN(etqPend())+" Pendientes":"Escanea Y Arma La Lista",c:"var(--naranja)",ic:"etq",k:"etiquetas sacar etiqueta escanear codigo barras upc pendientes",go:function(){cerrarCapas();abrirEtq()}});
   L.push({id:"inv",g:"Herramientas",t:"Inventario",s:"Stock, Precio Y Pérdidas",c:"var(--marino)",ic:"lista",k:"inventario conteo perdida faltantes",go:irInv});
   L.push({id:"plano",g:"La Tienda",t:"Planogramas",s:estPlano(),c:"var(--naranja)",ic:"plano",k:"planogramas pasillo charolas",go:function(){irPlano()}});
-  L.push({id:"tot",g:"Herramientas",t:"Subir Artículos Totales",s:"PDF De Oracle BI (Día 10)",c:"var(--gris)",ic:"subir",k:"articulos totales pdf subir mensual",go:function(){irInicio2();var f=G("t-file");if(f){f.value="";f.click()}}});
+  L.push({id:"tot",g:"Herramientas",t:"Subir Muebles Tienda",s:"Reporte Para Revisar Muebles Exhibidos",c:"var(--gris)",ic:"subir",k:"articulos totales pdf subir mensual",go:function(){irInicio2();var f=G("t-file");if(f){f.value="";f.click()}}});
   L.push({id:"ayuda",g:"Herramientas",t:"Cómo Usar La Página",s:"Recorrido Guiado",c:"var(--gris)",ic:"info",k:"ayuda tutorial recorrido",go:function(){var b=G("info-btn");if(b)b.click()}});
   return L}
 function extras(){var L=[];
