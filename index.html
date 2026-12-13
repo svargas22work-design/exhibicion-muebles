@@ -264,6 +264,14 @@ body:has(.scn:not([hidden])) .nav106{display:none}
 .etq-vacio{padding:26px 16px;text-align:center;color:var(--gris);font:500 14px/1.5 var(--sans)}
 @media (max-width:420px){.etq-it{grid-template-columns:auto 52px minmax(0,1fr) auto;gap:9px;padding:9px}.etq-it .th,.etq-it .ph{width:52px;height:52px}}
 
+/* ---------- Precio Promocional Y Aviso De Finalización ---------- */
+.pr.pr-nuevo{color:var(--rojo-texto)}
+.pr-reg{color:var(--gris);font:500 12px var(--sans);text-decoration:line-through}
+.chip-promo{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--naranja);color:var(--sobre-naranja,#fff);font:700 10.5px var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.ini-aviso{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:12px 0 4px;padding:14px 18px;border:0;border-radius:16px;background:var(--rojo);color:#fff;font:700 15px var(--sans);text-align:left;cursor:pointer;touch-action:manipulation}
+.ini-aviso b{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:#fff;color:var(--rojo);font:800 15px var(--sans)}
+.ini-aviso:active{filter:brightness(.92)}
+
 /* ---------- Mensajes ---------- */
 .scan-msg,.p-msg,.ex-msg,.calc-aviso{margin:0 0 12px;padding:10px 14px;border-left:4px solid var(--rojo);border-radius:12px;background:var(--fondo);color:var(--tinta);font:400 14px/1.45 var(--sans);animation:aviso .35s var(--curva)}
 .scan-msg.ok,.p-msg.ok,.ex-msg.ok,.calc-aviso.ok{border-left-color:var(--marino)}
@@ -1184,7 +1192,7 @@ th .sm{display:none}
         <tbody id="p-filas"></tbody>
       </table>
     </div>
-    <div id="fin-p" class="subir-fin"><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Reporte De Finalización<small>Sube El PDF Del Día O Arrástralo Aquí</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="p-subir">Subir PDF</button><input type="file" id="p-file" class="oculto" accept=".pdf,application/pdf,.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div>
+    <div id="fin-p" class="subir-fin" hidden><p class="sf-t"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span>Reporte De Finalización<small>Sube El PDF Del Día O Arrástralo Aquí</small></span></p><div class="sf-b"><button type="button" class="p-btn pri" id="p-subir">Subir PDF</button><input type="file" id="p-file" class="oculto" accept=".pdf,application/pdf,.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div>
   </div>
   <div class="prec" id="precios">
     <div class="sec-top">
@@ -9134,7 +9142,8 @@ function ojoTog(k,f){OJO[k]=!OJO[k];try{localStorage.setItem("ojo",JSON.stringif
 function ojoQuita(f){setTimeout(f,380)}
 var DALL=D.slice(),OCU=null;
 /* ===== Precio Y UPC Por SKU ===== */
-var FMTP=null;function fmtP(n){try{if(!FMTP)FMTP=new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"});return FMTP.format(n)}catch(e){return "$"+Number(n).toFixed(2)}}
+var FMTP=null;function precHTML(r){return r[8]!=null&&r[8]!==r[6]?'<b class="pr pr-nuevo">'+fmtP(r[6])+'</b><s class="pr-reg">'+fmtP(r[8])+'</s><span class="chip-promo">Promo</span>':'<b class="pr">'+fmtP(r[6])+'</b>'}
+function fmtP(n){try{if(!FMTP)FMTP=new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"});return FMTP.format(n)}catch(e){return "$"+Number(n).toFixed(2)}}
 function soloDig(t){return String(t==null?"":t).replace(/\D/g,"")}
 /* ¿El Dígito Verificador Cuadra? (EAN-8, UPC-A, EAN-13, GTIN-14) */
 function gtinOk(c){if(!/^\d{8,14}$/.test(c))return false;var s=0,n=c.length,i,w=3;for(i=n-2;i>=0;i--){s+=(+c[i])*w;w=4-w}return (10-s%10)%10===+c[n-1]}
@@ -9201,7 +9210,7 @@ function filaArt(r,di,nn,a){var s=r[0],ll=LLAVES[s]; /* Muebles igual que Papele
   return '<tr data-s="'+s+'" class="fila'+a+'>'
    +'<td class="num-fila">'+nn+'</td>'
    +'<td class="td-foto">'+(ll?'<i class="llave" role="img" aria-label="Llave '+ll[0]+'" title="Llave '+ll[0]+'" style="background:'+ll[1]+'"></i>':'')+(FOTOS[s]?'<img class="th" data-g="1" alt="Foto '+s+'" loading="lazy" decoding="async" width="60" height="60" onerror="this.remove()" src="img/'+s+'.jpg">':'')+'<span class="sku">'+s+'</span></td>'
-   +'<td class="d"><span class="t">'+r[1]+'</span>'+(r[6]!=null||r[7]?'<span class="meta">'+(r[6]!=null?'<b class="pr">'+fmtP(r[6])+'</b>':'')+(r[7]?'<span class="upc">UPC '+r[7]+'</span>':'')+'</span>':'')+(r[4]?'<span class="disc">Descontinuado</span>':'')+'</td></tr>'}
+   +'<td class="d"><span class="t">'+r[1]+'</span>'+(r[6]!=null||r[7]?'<span class="meta">'+(r[6]!=null?precHTML(r):'')+(r[7]?'<span class="upc">UPC '+r[7]+'</span>':'')+'</span>':'')+(r[4]?'<span class="disc">Descontinuado</span>':'')+'</td></tr>'}
 /* an = true: Filas Que Se Ven Al Dibujar (Con Su Retraso De Entrada); false: Filas Que Se Agregan Más Abajo Al Bajar (Misma Clase, Sin Retraso) */
 /* Las Filas Aparecen Todas Juntas, Ya En Su Lugar (Sin Escalonar) */
 function entradaHtml(e){var a=LISTA.cas?' ent"':' ent2"';
@@ -9305,7 +9314,7 @@ function foto(img){if(document.querySelector(".zoom"))return;
   var g=new Image();g.className="zoom-img";g.alt=img.alt;g.src=src0;z.appendChild(g);
   var gu=src0.replace(/img\/(?:m\/)?([^\/?#]+\.jpg)/,"img/g/$1");
   if(gu!==g.src){var gr=new Image();gr.onload=function(){g.src=gu};gr.src=gu}
-  if(sku){var c=document.createElement("div"),ra=filaDeSku(sku);c.className="zoom-pie";c.innerHTML='<span class="sku">'+sku+'</span>'+(des?esc(des.textContent):"")+(ra&&(ra[6]!=null||ra[7])?'<span class="z-meta">'+(ra[6]!=null?'<b>'+fmtP(ra[6])+'</b>':'')+(ra[7]?'<span>UPC '+esc(ra[7])+'</span>':'')+'</span>':'');z.appendChild(c)}
+  if(sku){var c=document.createElement("div"),ra=filaDeSku(sku);c.className="zoom-pie";c.innerHTML='<span class="sku">'+sku+'</span>'+(des?esc(des.textContent):"")+(ra&&(ra[6]!=null||ra[7])?'<span class="z-meta">'+(ra[6]!=null?(ra[8]!=null&&ra[8]!==ra[6]?'<b>'+fmtP(ra[6])+'</b><s class="pr-reg">'+fmtP(ra[8])+'</s><span class="chip-promo">Promo</span>':'<b>'+fmtP(ra[6])+'</b>'):'')+(ra[7]?'<span>UPC '+esc(ra[7])+'</span>':'')+'</span>':'');z.appendChild(c)}
   var listo=g.decode?g.decode().catch(function(){}):Promise.resolve();
   listo.then(function(){document.body.appendChild(z);
     function desde(){var r=img.getBoundingClientRect(),f=g.getBoundingClientRect();if(!f.width||!r.width)return "none";
@@ -9351,7 +9360,7 @@ var SCN=(function(){
   function mostrar(t0){var r=interpretar(t0),qv=$id("q"),otro='<br><button type="button" class="scn-otro" data-scn="1">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>Escanear Otro</button>';
     PROMO=false;PREC=false;PLANO=false;["inv","calc","etq"].forEach(function(k){var c=$id(k);if(c&&!c.hidden)c.hidden=true});q="";
     if(r.filas.length===1){var f=D[r.filas[0]];qv.value=f[0];buscar();
-      aviso((r.por==="upc"?"UPC <b>"+esc(r.cod)+"</b> → SKU <b>"+f[0]+"</b>":"SKU <b>"+f[0]+"</b>")+" · "+esc(f[1])+(f[6]!=null?" · <b>"+fmtP(f[6])+"</b>":"")+otro,"ok")}
+      aviso((r.por==="upc"?"UPC <b>"+esc(r.cod)+"</b> → SKU <b>"+f[0]+"</b>":"SKU <b>"+f[0]+"</b>")+" · "+esc(f[1])+(f[6]!=null?" · <b>"+fmtP(f[6])+"</b>"+(f[8]!=null&&f[8]!==f[6]?" (Promo · Regular "+fmtP(f[8])+")":""):"")+otro,"ok")}
     else if(r.filas.length>1){qv.value=r.cod;buscar();aviso("El Código <b>"+esc(r.cod)+"</b> Es De "+r.filas.length+" Artículos: "+r.filas.map(function(i){return "<b>"+D[i][0]+"</b>"}).join(", ")+"."+otro,"ok")}
     else{qv.value=r.cod;buscar();aviso("Código Leído: <b>"+esc(r.cod)+"</b>. No Está En La Lista De La Tienda (Ni Como UPC Ni Como SKU)."+otro,"err")}
     $id("b-limpiar").hidden=!qv.value;window.scrollTo(0,0);
@@ -9471,6 +9480,7 @@ function miniAv(n,t){if(!t)return '';var p=Math.round(n*100/t);return '<span cla
 function pintarInicio(){var el=document.getElementById("inicio"),i=0,h='<p class="ini-txt">Busca Por SKU, UPC O Palabras Clave (Ej. «Silla Negra», «Cuaderno Prof Raya»), Escanea El Código De Barras, O Elige Una Opción:</p>'
     /* Tareas Del Día Juntas Y Arriba: Los Dos Reportes, Planogramas Y Las Utilidades */
     +'<h2 class="ini-sec"><span class="ini-sec-ic ini-sec-h" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></span><span>Tareas Del Día<small>Reportes, Planogramas Y Utilidades</small></span></h2>'
+    +(pendFin()?'<button type="button" class="ini-aviso" data-aviso="1"><span>Tienes Finalización Pendiente</span><b>'+fmtN(pItems().length-pMarcados())+'</b></button>':'')
     +'<div class="ini-grid ini-herr">'+tarjetaPromo(i++)+tarjetaPrec(i++)+tarjetaPlano(i++)+tarjetaCalc(i++)+tarjetaInv(i++)+tarjetaEtq(i++)+'</div>'
     +'<h2 class="ini-sec"><span class="ini-sec-ic ini-sec-t" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 5 4h14l2 5.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-5h4v5"/></svg></span><span>La Tienda<small>Áreas Y Artículos</small></span></h2>'
     +'<div class="ini-grid ini-tienda">';
@@ -9484,9 +9494,10 @@ var TMSG=null;
 function tarjetaTot(){return '<div class="ini-tot"><span class="ini-tot-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><div class="ini-tot-tx"><b>Artículos Totales</b><p class="p-tot" data-tot-et="1"></p></div><div class="ini-tot-b"><button type="button" class="p-btn pri" id="t-subir">Subir Artículos Totales</button></div><p class="p-msg" id="t-msg" role="status" aria-live="polite" hidden></p></div>'}
 function pintarTMsg(){msj("t-msg","p-msg",TMSG?TMSG.h:"",TMSG&&TMSG.t)}
 function irInicio(){PROMO=false;PREC=false;PLANO=false;INICIO=true;depSel=-1;subSel=-1;pintar(true);window.scrollTo(0,0)}
-document.getElementById("inicio").addEventListener("click",function(e){if(e.target.closest("#t-subir")){var tf=$id("t-file");tf.value="";tf.click();return}var b=e.target.closest(".ini-card");if(!b)return;if(b.hasAttribute("data-calc")){abrirCalc();return}if(b.hasAttribute("data-plano")){abrirPlano();return}if(b.hasAttribute("data-promo")){abrirPromo();return}if(b.hasAttribute("data-prec")){abrirPrec();return}if(b.hasAttribute("data-inv")){abrirInv();return}if(b.hasAttribute("data-etq")){abrirEtq();return}INICIO=false;depSel=+b.getAttribute("data-d");subSel=-1;pintar(true);
+document.getElementById("inicio").addEventListener("click",function(e){if(e.target.closest("#t-subir")){var tf=$id("t-file");tf.value="";tf.click();return}if(e.target.closest(".ini-aviso")){abrirPromo();return}var b=e.target.closest(".ini-card");if(!b)return;if(b.hasAttribute("data-calc")){abrirCalc();return}if(b.hasAttribute("data-plano")){abrirPlano();return}if(b.hasAttribute("data-promo")){abrirPromo();return}if(b.hasAttribute("data-prec")){abrirPrec();return}if(b.hasAttribute("data-inv")){abrirInv();return}if(b.hasAttribute("data-etq")){abrirEtq();return}INICIO=false;depSel=+b.getAttribute("data-d");subSel=-1;pintar(true);
   var t=document.getElementById("subs");if(t)t.scrollIntoView({block:"start"})});
 /* ===== Finalización De Promociones Del Día ===== */
+var PRK="precios-vigentes",PRM={},PERM={},PRT="";
 var PROMO=false,PREC=false,PD=null,PKEY="promos-dia",PQ="",XLSX_URL="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",IDX={};
 D.forEach(function(r){IDX[r[0]]=r});
 function esDeHoy(iso){if(!iso)return false;var d=new Date(iso),h=new Date(),tz="America/Mexico_City";return d.toLocaleDateString("en-CA",{timeZone:tz})===h.toLocaleDateString("en-CA",{timeZone:tz})}
@@ -9577,10 +9588,10 @@ function marcarFila(t,soloPend){var tr=t.closest("tr");if(tr){tr.classList.toggl
 function pmsg(html,tipo){msj("p-msg","p-msg",html,tipo)}
 function conFoto(){return PD?pItems().filter(function(x){return FOTOS[x[0]]}).length:0}
 function pMarcados(){var HH=(PD&&PD.h)||{};return pItems().filter(function(x){return HH[x[0]]}).length}
-function estPromo(){return PD?fmtN(pItems().length)+' Artículos · '+conFoto()+' Con Imagen':'Sin Reporte Cargado'}
+function estPromo(){return PD?fmtN(pItems().length)+' Artículos · '+conFoto()+' Con Imagen':'Nada Por Finalizar Hoy'}
 function tarjetaPromo(i){
   return tarjeta('ini-promo','data-promo="1"','tag','Finalización De Promociones Del Día',estPromo(),
-    PD?(PD.f?'Reporte Del '+esc(PD.f):'Reporte Cargado'):'Sube El PDF Del Día',PD?miniAv(pMarcados(),pItems().length):'',i)}
+    PD?(pendFin()?'Tienes Finalización Pendiente':'Todo Finalizado'):'Se Arma Sola Con La Vigencia De Los Precios',PD?miniAv(pMarcados(),pItems().length):'',i)}
 /* Subtítulo Y Barra De Avance De Finalización */
 function subPromo(){var its=pItems();
   $id("p-sub").textContent=PD?((PD.f?"Reporte Del "+PD.f+" · ":"")+fmtN(its.length)+" Artículos · "+conFoto()+" Con Imagen"):"";
@@ -9608,7 +9619,7 @@ function pintarPromo(){
         +(FOTOS[sku]?'<img class="th" data-g="1" alt="Foto '+sku+'" loading="lazy" decoding="async" width="72" height="72" src="img/'+sku+'.jpg">':'<div class="th sin" role="img" aria-label="Sin Imagen">Sin Imagen</div>')
         +'<span class="sku">'+sku+'</span></td><td class="d"><span class="t">'+esc(z[1])+'</span></td>'
         +'<td class="q"><input class="chk" type="checkbox" data-s="'+sku+'" aria-label="Marcar '+sku+'"'+(HH[sku]?" checked":"")+'></td></tr>'})});
-  if(!n)h='<tr class="vacia"><td colspan="4">'+(PD&&OJO.p&&!PQ?'Ya No Hay Pendientes. Toca El Ojito Para Mostrar Todos.':PD?'Sin Resultados Para «'+esc(PQ)+'».':'Aún No Hay Reporte. Toca «Subir PDF» Y Elige El Archivo De Finalización De Promociones.')+'</td></tr>';
+  if(!n)h='<tr class="vacia"><td colspan="4">'+(PD&&OJO.p&&!PQ?'Ya No Hay Pendientes. Toca El Ojito Para Mostrar Todos.':PD?'Sin Resultados Para «'+esc(PQ)+'».':'Hoy No Termina Ninguna Promoción. La Lista Se Arma Sola Al Subir El Reporte De Cambio De Precios.')+'</td></tr>';
   $id("p-filas").innerHTML=h}
 function abrirPromo(){PROMO=true;PREC=false;PLANO=false;INICIO=false;pintar(true);window.scrollTo(0,0)}
 async function subirPromo(file){
@@ -9670,7 +9681,7 @@ function completar(o){
   if(o.p!=null&&o.p>0&&o.p<1&&!o.pp)o.p=o.p*100;
   if(o.p==null&&o.a>0&&o.n!=null&&o.n<o.a)o.p=(o.a-o.n)/o.a*100;
   if(o.p!=null)o.p=Math.round(o.p*100)/100;
-  var r={s:o.s,d:o.d||""};if(o.a!=null)r.a=o.a;if(o.n!=null)r.n=o.n;if(o.p!=null)r.p=o.p;if(o.e)r.e=o.e;return r}
+  var r={s:o.s,d:o.d||""};if(o.a!=null)r.a=o.a;if(o.n!=null)r.n=o.n;if(o.p!=null)r.p=o.p;if(o.e)r.e=o.e;if(o.ff)r.ff=o.ff;if(o.tp)r.tp=o.tp;return r}
 async function leerPDFPrec(P,buf){
   var doc=await P.getDocument({data:new Uint8Array(buf)}).promise,items=[],seen={},fecha="",hx={},p;
   for(p=1;p<=doc.numPages;p++){
@@ -9704,6 +9715,11 @@ async function leerPDFPrec(P,buf){
         var s=z.s;
         if(j===si)s=s.replace(/^\d{4,9}\s*/,"");else if(j<si)return;
         if(!s)return;
+        var mfi=/\b(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})\b/.exec(s);
+        if(mfi){o.ff=mfi[1]+"-"+("0"+mfi[2]).slice(-2)+"-"+("0"+mfi[3]).slice(-2);s=s.replace(mfi[0],"").trim()}
+        var mtp=/\b(promocional|permanente)\b/i.exec(s);
+        if(mtp){o.tp=mtp[1].toLowerCase();s=s.replace(mtp[0],"").trim()}
+        if(!s)return;
         var partes=s.split(/\s+(?=\$|\d)/);
         if(partes.length>1&&partes.every(function(q){return esDinero(q)||esPct(q)})){partes.forEach(function(q){num(q,z.x)});return}
         if(esDinero(s)||esPct(s)){num(s,z.x);return}
@@ -9727,6 +9743,8 @@ async function leerPDFPrec(P,buf){
   }
   return {items:items,fecha:fecha};
 }
+function aISO(v){if(v instanceof Date&&!isNaN(v))return v.toLocaleDateString("en-CA");var t=String(v==null?"":v).trim(),m=/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})/.exec(t);
+  if(m)return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(t);return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):""}
 function leerLibroPrec(X,buf){
   var wb=X.read(buf,{type:"array",cellDates:true,raw:true}),items=[],seen={},fecha="";
   wb.SheetNames.forEach(function(nm){
@@ -9743,7 +9761,9 @@ function leerLibroPrec(X,buf){
       var pc=ci.pc!=null?r[ci.pc]:null;
       items.push(completar({s:s,d:ci.d!=null?String(r[ci.d]==null?"":r[ci.d]).replace(/\s+/g," ").trim():"",
         a:ci.pa!=null?aNum(r[ci.pa]):null,n:ci.pn!=null?aNum(r[ci.pn]):null,p:pc!=null?aNum(pc):null,pp:/%/.test(String(pc)),
-        e:ci.et!=null?String(r[ci.et]==null?"":r[ci.et]).trim():""}))}});
+        e:ci.et!=null?String(r[ci.et]==null?"":r[ci.et]).trim():"",
+        tp:ci.et!=null&&/perman|promo/i.test(String(r[ci.et]))?(/perman/i.test(String(r[ci.et]))?"permanente":"promocional"):"",
+        ff:ci.f!=null?aISO(r[ci.f]):""}))}});
   return {items:items,fecha:fecha}}
 var RE_MUEB=/\b(silla|sillon|escritorio|archivero|librero|estante|anaquel|gabinete|locker|credenza|mampara|restirador|banco|mesa|calefactor|lampara)/;
 function aplicaEnt(x){
@@ -9838,12 +9858,13 @@ async function subirPrec(file){
     var hv={};if(PC&&PC.h&&PC.f&&PC.f===r.fecha){r.items.forEach(function(x){if(PC.h[x.s])hv[x.s]=1})}
     PC={f:r.fecha,a:file.name,t:new Date().toISOString(),i:r.items,h:hv};
     try{localStorage.setItem(CKEY,JSON.stringify(PC))}catch(e){}
+    var ap=aplicarReporte(r.items);
     CQ="";CENT=false;CPCT=null;$id("c-q").value="";pintarPrec();
     var np=r.items.filter(function(x){return x.n!=null||x.a!=null||x.p!=null}).length;
     var fu=fueraTot(r.items.map(function(x){return x.s}));
-    var pb="Listo: "+r.items.length+" Artículos Leídos · "+cItems().length+" En Artículos Totales · "+cConFoto()+" Con Imagen · "+cRes()+" Con Descuento Entero Resaltado."+avisoTot(fu)+(np<r.items.length?" "+(r.items.length-np)+" Sin Precio Leído (Si Faltan Precios, Mándale El PDF A Claude).":"");
+    var pb="Listo: "+r.items.length+" Artículos Leídos · "+cItems().length+" En Artículos Totales · "+cConFoto()+" Con Imagen · "+cRes()+" Con Descuento Entero Resaltado. Precios: "+ap.perm+" Permanentes Aplicados · "+ap.promo+" Promocionales Con Vigencia"+(ap.vencidas?" · "+ap.vencidas+" Ya Vencidos Sin Aplicar":"")+"."+avisoTot(fu)+(np<r.items.length?" "+(r.items.length-np)+" Sin Precio Leído (Si Faltan Precios, Mándale El PDF A Claude).":"");
     cmsg(pb+" Publicando Para Todos…","ok");
-    if(fbAuth.currentUser){try{await fbSet("precios",{f:PC.f,a:PC.a,t:PC.t,i:PC.i});cmsg(pb+" Publicado: Se Ve Al Instante En Todos Los Dispositivos.","ok")}catch(e2){cmsg(pb+textoPublicar(e2),"err")}}
+    if(fbAuth.currentUser){try{await fbSet("precios",{f:PC.f,a:PC.a,t:PC.t,i:PC.i});await fbSet("vigentes",{t:PRT,p:PRM,m:PERM});cmsg(pb+" Publicado: Se Ve Al Instante En Todos Los Dispositivos.","ok")}catch(e2){cmsg(pb+textoPublicar(e2),"err")}}
     else{cmsg(pb+" Solo En Este Dispositivo: Toca «Entrar» (Arriba) Con Tu Cuenta De Google Y Vuelve A Subirlo Para Publicarlo.","ok")}
   }catch(err){var em=err&&err.message;cmsg(em==="xl"||em==="pdf"?"No Se Pudo Cargar El Lector. Revisa Tu Conexión A Internet.":"No Se Pudo Leer El Archivo. Revisa Que Sea Un PDF (O Excel).","err")}
 }
@@ -9867,12 +9888,40 @@ function aplicarOcultos(){D.length=0;DALL.forEach(function(r){if(!OCU||!OCU[r[0]
 /* Precio Y UPC Del Informe: Se Aplican A Cada SKU Que Venga Con Dato (Lo Demás Se Queda Como Está) */
 function ponerPrecUPC(o){if(!o||!(o.p||o.u))return;var ks=String(o.s).split(","),ps=o.p?String(o.p).split(","):[],us=o.u?String(o.u).split(","):[],n=0;
   for(var i=0;i<ks.length;i++){var r=filaDeSku(ks[i]);if(!r)continue;
-    if(ps[i]){var v=parseFloat(ps[i]);if(v>0&&r[6]!==v){r[6]=v;n++}}
+    if(ps[i]){var v=parseFloat(ps[i]);
+      if(v>0){var pr=PRM[ks[i]];if(pr&&pr.f>=hoyMX()){if(pr.a!==v){pr.a=v;n++}}else{if(r[6]!==v){r[6]=v;n++}delete PERM[ks[i]]}}}
     if(us[i]&&r[7]!==us[i]){r[7]=us[i];n++}}
-  if(n){UVER++;DVER++}}
+  if(n){UVER++;DVER++;try{aplicarPrecios()}catch(e){}}}
+/* ===== Precios Automáticos: Permanentes Se Quedan; Promocionales Valen Hasta Su Fecha Final (Vuelven A Precio Lleno A Las 00:00 Del Día Siguiente) ===== */
+function cargaPrecios(){try{var o=JSON.parse(localStorage.getItem(PRK)||"null");PRM=(o&&o.p)||{};PERM=(o&&o.m)||{};PRT=(o&&o.t)||""}catch(e){PRM={};PERM={};PRT=""}}
+function guardaPrecios(){PRT=new Date().toISOString();try{localStorage.setItem(PRK,JSON.stringify({t:PRT,p:PRM,m:PERM}))}catch(e){}}
+function aplicarPrecios(){var hoy=hoyMX(),ch=false,k,r,p;
+  for(k in PERM){r=filaDeSku(k);if(r&&r[6]!==PERM[k]){r[6]=PERM[k];ch=true}}
+  for(k in PRM){p=PRM[k];r=filaDeSku(k);
+    if(p.f>=hoy){if(r&&(r[6]!==p.n||r[8]!==p.a)){r[6]=p.n;r[8]=p.a;ch=true}}
+    else{if(r&&r[8]!=null){r[6]=PERM[k]!=null?PERM[k]:p.a;r[8]=null;ch=true}delete PRM[k];ch=true}}
+  if(ch){UVER++;DVER++;guardaPrecios()}return ch}
+/* Finalización: Sola, Con Los SKU Promocionales Cuya Fecha Final Es Hoy */
+function armarPD(){var hoy=hoyMX(),its=[],k,hv=(PD&&PD.h)||{};
+  for(k in PRM)if(PRM[k].f===hoy)its.push([k,PRM[k].d||""]);
+  var pf=hoy.split("-");
+  PD=its.length?{f:pf[2]+"/"+pf[1]+"/"+pf[0],a:"Automático",t:new Date().toISOString(),i:its,h:hv}:null;
+  try{if(PD)localStorage.setItem(PKEY,JSON.stringify(PD));else localStorage.removeItem(PKEY)}catch(e){}}
+function pendFin(){return !!PD&&pItems().length>pMarcados()}
+/* Aplica Un Reporte De Cambio De Precios: Permanentes Cambian Ya; Promocionales Quedan Con Su Vigencia */
+function aplicarReporte(items){var hoy=hoyMX(),np=0,nm=0,nv=0;
+  items.forEach(function(x){if(x.n==null||!(x.n>0))return;
+    var tp=x.tp||(x.ff?"promocional":"permanente"),r=filaDeSku(x.s);
+    if(/perman/.test(tp)){PERM[x.s]=x.n;delete PRM[x.s];np++;if(r&&r[8]!=null)r[8]=null}
+    else{var f=x.ff||hoy;if(f<hoy){nv++;return}
+      PRM[x.s]={n:x.n,a:x.a!=null?x.a:(r&&r[8]!=null?r[8]:(r?r[6]:null)),f:f,d:x.d||(r?r[1]:"")};nm++}});
+  guardaPrecios();aplicarPrecios();armarPD();
+  return {perm:np,promo:nm,vencidas:nv}}
+cargaPrecios();
 function ponerTot(o){if(!o||!o.s)return;TT=o;TOT={};OCU=null;ponerPrecUPC(o);if(o.x){OCU={};String(o.x).split(",").forEach(function(k){if(k)OCU[k]=1})}aplicarOcultos();var qs=o.q?String(o.q).split(","):null;TQ=qs?{}:null;
   String(o.s).split(",").forEach(function(s,i){if(!s)return;TOT[s]=1;if(qs&&qs[i]!=="")TQ[s]=+qs[i]});pintarTot()}
 try{ponerTot(JSON.parse(localStorage.getItem(TKEY)||"null"))}catch(e){}
+try{aplicarPrecios();armarPD()}catch(e){}
 function enTot(s){return !TOT||!!TOT[s]}
 function pItems(){return PD?PD.i.filter(function(x){return enTot(x[0])}):[]}
 function cItems(){return PC?PC.i.filter(function(x){return enTot(x.s)}):[]}
@@ -9973,11 +10022,13 @@ var EKEY="existencias-local";
    Se Piden Todos A La Vez Y La Vista Se Vuelve A Dibujar Una Sola Vez Al Final */
 (async function(){
   var loc=null;try{loc=JSON.parse(localStorage.getItem(EKEY)||"null")}catch(e){}
-  var r=await Promise.all(["existencias","promos","totales","precios"].map(function(k){return fbGet(k)}));
-  var nube=r[0],pn=r[1],tn=r[2],cn=r[3],mejor=loc,cambio=false;
+  var r=await Promise.all(["existencias","promos","totales","precios","vigentes"].map(function(k){return fbGet(k)}));
+  var nube=r[0],pn=r[1],tn=r[2],cn=r[3],vn=r[4],mejor=loc,cambio=false;
   if(nube&&nube.cant&&(!mejor||String(nube.fecha)>String(mejor.fecha)))mejor=nube;
   if(mejor&&mejor.cant&&String(mejor.fecha)>FECHA_BASE&&aplicarCant(mejor.cant,mejor.fecha,mejor.desc,true))cambio=true;
-  if(pn&&pn.i&&esDeHoy(pn.t)&&(!PD||String(pn.t)>String(PD.t||""))){
+  if(vn&&vn.t&&String(vn.t)>String(PRT)){PRM=vn.p||{};PERM=vn.m||{};PRT=vn.t;try{localStorage.setItem(PRK,JSON.stringify({t:PRT,p:PRM,m:PERM}))}catch(e){}cambio=true}
+  try{if(aplicarPrecios())cambio=true;armarPD();cambio=true}catch(e){}
+  if(false&&pn&&pn.i&&esDeHoy(pn.t)&&(!PD||String(pn.t)>String(PD.t||""))){
     var hv={};if(PD&&PD.h&&PD.f===pn.f)hv=PD.h;
     PD={f:pn.f,a:pn.a,t:pn.t,i:pn.i,h:hv};try{localStorage.setItem(PKEY,JSON.stringify(PD))}catch(e){}cambio=true}
   if(tn&&tn.s&&(!TT||String(tn.t)>String(TT.t||""))){ponerTot(tn);try{localStorage.setItem(TKEY,JSON.stringify(tn))}catch(e){}cambio=true}
@@ -10048,7 +10099,7 @@ function etqPinta(destaca){
     var nv=destaca&&destaca.indexOf(x.s)>-1;
     h+='<li class="etq-it'+(x.h?' hecha':'')+(nv?' nuevo':'')+'" data-s="'+x.s+'"><input class="chk" type="checkbox" data-s="'+x.s+'" aria-label="Etiqueta Lista '+x.s+'"'+(x.h?' checked':'')+'>'
      +(FOTOS[x.s]?'<img class="th" data-g="1" alt="Foto '+x.s+'" loading="lazy" decoding="async" width="60" height="60" onerror="this.remove()" src="img/'+x.s+'.jpg">':'<span class="ph"></span>')
-     +'<span class="t"><span class="sku">'+x.s+'</span> '+esc(r[1])+'<span class="m">'+(r[6]!=null?'<b class="pr">'+fmtP(r[6])+'</b>':'')+(r[7]?'<span class="upc">UPC '+esc(r[7])+'</span>':'')+'<span class="upc">Etiquetas: <b>'+(x.n||1)+'</b></span></span></span>'
+     +'<span class="t"><span class="sku">'+x.s+'</span> '+esc(r[1])+'<span class="m">'+(r[6]!=null?precHTML(r):'')+(r[7]?'<span class="upc">UPC '+esc(r[7])+'</span>':'')+'<span class="upc">Etiquetas: <b>'+(x.n||1)+'</b></span></span></span>'
      +'<button type="button" class="etq-x" data-q="'+x.s+'" aria-label="Quitar '+x.s+' De La Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></li>'});
   ul.innerHTML=h||'<li class="etq-vacio">'+(tot?"No Hay Pendientes. Toca el ojito Para Ver Todas.":"Todavía No Hay Artículos. Escanea El Código De Barras O Escribe El SKU.")+'</li>'}
 function abrirEtq(){["inv","calc"].forEach(function(k){var c=$id(k);if(c&&!c.hidden)c.hidden=true});
@@ -10720,6 +10771,7 @@ var DIA=hoyMX();
 function revisarDia(){var h=hoyMX();if(h===DIA)return;DIA=h;pintarHoy();
   PD=null;PC=null;CPCT=null;PQ="";CQ="";
   try{localStorage.removeItem(PKEY);localStorage.removeItem(CKEY)}catch(e){}
+  try{aplicarPrecios();armarPD()}catch(e){}
   ["p-q","c-q"].forEach(function(k){var e=$id(k);if(e)e.value=""});
   pmsg("");cmsg("");
   pintar(false)}
@@ -10756,7 +10808,7 @@ var P=[
  {v:aInicio,t:function(){return $("#b-scn")},c:'var(--marino)',i:'escanea',tit:'Escanea El Código De Barras',x:'<p>Toca este botón (o <b>Escanear</b> en la barra de abajo) y apunta la cámara al <b>UPC</b> del artículo: lo encuentra solo y te muestra su <b>SKU</b> y <b>precio</b>.</p><p>Si la cámara no abre, toca <b>Usar Foto</b>.</p>'},
  {v:aInicio,t:function(){return $("#nav106")},arriba:true,c:'var(--rojo)',i:'chips',tit:'Barra De Abajo',x:'<p><b>Inicio</b>, <b>Buscar</b>, <b>Escanear</b> e <b>Ir A…</b> para saltar a cualquier sección.</p>'},
  {v:aInicio,t:function(){return $(".ini-herr")},c:'var(--marino)',i:'revisa',tit:'Herramientas',x:'<p>Reportes del día y utilidades.</p>'},
- {v:aInicio,t:function(){return $(".ini-promo")},c:'var(--rojo)',i:'promo',tit:'Promociones Del Día',x:'<p>Sube el PDF de <b>Finalización De Promociones</b> y marca cada artículo al terminarlo.</p>'},
+ {v:aInicio,t:function(){return $(".ini-promo")},c:'var(--rojo)',i:'promo',tit:'Promociones Del Día',x:'<p>Se arma <b>sola</b> con las promociones cuya vigencia termina hoy (la toma del reporte de Cambio De Precios). Marca cada artículo al terminarlo.</p>'},
  {v:aInicio,t:function(){return $(".ini-prec")},c:'var(--marino)',i:'etiqueta',tit:'Cambio De Precios',x:'<p>Sube el PDF de <b>Cambio De Precios</b> y marca cada etiqueta cambiada. Los descuentos enteros salen <span class="tour-et" style="background:var(--naranja);color:var(--sobre-naranja)">Resaltados</span>.</p>'},
  {v:aInicio,t:function(){return $(".ini-calc")},c:'var(--azul)',i:'tabla',tit:'Calculadora De Extracobertura',x:'<p>Escribe el precio del producto y ve el precio de la <b>Extracobertura</b> de 1 y 2 años.</p>'},
  {v:aInicio,t:function(){return $(".ini-inv")},c:'var(--marino)',i:'tabla',tit:'Inventario',x:'<p>Sube el Excel del inventario y anota lo que encuentras en <b>Bodega (0)</b> y <b>Piso (1)</b>; la suma y las <b>pérdidas</b> se calculan solas. «Hacer Resumen» descarga un Excel con dos hojas: <b>Diferencias De $500 O Más</b> (la que abre primero; faltantes y sobrantes) y <b>Otras Diferencias</b> (todo lo demás, con el resumen general).</p><p>El <b>ojito</b> de cada columna la oculta.</p><p><b>Contador De Inventario</b> (como el escáner): primero la <b>ubicación</b> (0603 → 0603-0); luego el <b>SKU</b>, que se revisa solo contra el inventario (si ya no puede ser otro, pasa solo a Cantidad); al final la <b>cantidad</b> y <b>Enter</b> guarda, sin doble confirmación. Elige <b>Bodega (0)</b> o <b>Piso (1)</b> (la ubicación queda como 0603-0 o 0603-1) y la cantidad se suma ahí; si un SKU está en varias ubicaciones, se juntan en su casilla. En celular el teclado queda abajo; en computadora también sirve tu teclado (o un escáner).</p>'},
