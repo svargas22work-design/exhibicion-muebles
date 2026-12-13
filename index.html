@@ -806,6 +806,7 @@ tr.hecho .etq,tr.hecho .ent-tag{opacity:.45}
   .esc-tec{gap:6px}
   .esc-tec button{min-height:48px}
   .inv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--nav-h) + var(--esc-h,0px) + 20px)}
+  .etqc{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--nav-h) + var(--esc-h,0px) + 20px)}
   #inv .p-bus{top:env(safe-area-inset-top,0px)}
   #inv.escribe .esc{display:none}
 }
@@ -1330,11 +1331,24 @@ th .sm{display:none}
   <div class="etq-esc">
     <button type="button" class="p-btn grande" id="etq-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 9v6M10 9v6M13 9v6M17 9v6"/></svg>Escanear Con La Cámara</button>
   </div>
-  <form class="etq-man" id="etq-form" autocomplete="off">
-    <input id="etq-q" type="text" inputmode="numeric" enterkeyhint="done" placeholder="SKU O UPC (O Pasa El Escáner)" aria-label="SKU O UPC">
-    <button type="submit" class="p-btn">Agregar</button>
-  </form>
-  <p class="etq-msg" id="etq-msg" role="status" aria-live="polite" hidden></p>
+  <section class="esc" id="etq-esc" data-p="s" aria-label="Captura De Etiquetas">
+   <div class="esc-pant">
+    <ol class="esc-pasos" aria-label="Pasos"><li data-p="s"><b>1</b><span>SKU O UPC</span></li><li data-p="c"><b>2</b><span>Etiquetas</span></li></ol>
+    <div class="esc-ctx" id="etq-ctx"></div>
+    <div class="esc-campo"><span class="esc-et" id="etq-et">SKU O UPC</span><output class="esc-val" id="etq-val"></output></div>
+    <p class="esc-est" id="etq-est" role="status" aria-live="polite"></p>
+   </div>
+   <div class="esc-tec" id="etq-tec" role="group" aria-label="Teclado Numérico">
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+    <button type="button" class="f" data-k="b" aria-label="Borrar Un Dígito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10.5A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H9l-6-7z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/></svg></button>
+    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+    <button type="button" class="f" data-k="c">Limpiar</button>
+    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+    <button type="button" class="f" data-k="a">Atrás</button>
+    <button type="button" class="cero" data-k="0">0</button>
+    <button type="button" class="ent" data-k="e">Enter<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v7a3 3 0 0 1-3 3H6"/><path d="m10 11-4 4 4 4"/></svg></button>
+   </div>
+  </section>
   <div class="etq-cont">
     <span class="n" id="etq-n"></span>
     <button type="button" class="p-btn chico ojo" id="etq-ojo" aria-pressed="false" title="Cambia Entre Mostrar Todos Y Mostrar Pendientes"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ojo-a"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><g class="ojo-c"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></g></svg><span class="ojo-t">Mostrar Todos</span></button>
@@ -9993,18 +10007,34 @@ function etqGuarda(){ETQ.f=hoyMX();try{localStorage.setItem("etq-lista",JSON.str
 etqCarga();
 function etqPend(){if(ETQ.f!==hoyMX())etqCarga();return ETQ.l.filter(function(x){return !x.h}).length}
 var ETQMSG="";
-function etqMsg(t,tp){var m=$id("etq-msg");if(!m)return;m.textContent=t||"";m.className="etq-msg"+(tp?" "+tp:"");m.hidden=!t}
-/* Lo Escrito, Pasado Por Escáner O Leído Por La Cámara → Artículos De La Tienda. Devuelve El Texto Del Resultado */
-function etqAgrega(t){if(t==null||t==="")return "";if(ETQ.f!==hoyMX())etqCarga();
-  var r=SCN.interpretar(t);
-  if(!r.filas.length){var tx="✗ El Código "+r.cod+" No Está En La Tienda";etqMsg(tx,"err");return tx}
-  var nuevos=[],ya=[];
-  r.filas.forEach(function(i){var sk=D[i][0];if(ETQ.l.some(function(x){return x.s===sk}))ya.push(sk);else nuevos.push(sk)});
-  nuevos.forEach(function(sk){ETQ.l.unshift({s:sk,h:0,n:1})});
-  var r0=D[r.filas[0]],tx2;
-  if(nuevos.length){etqGuarda();etqPinta(nuevos);tx2="✓ "+(nuevos.length>1?nuevos.length+" Artículos Con Ese Código · ":"")+r0[0]+" · "+r0[1];etqMsg(tx2,"ok");try{HOOK_INI&&HOOK_INI()}catch(e){}}
-  else{tx2="Ya Estaba En La Lista · "+r0[0]+" · "+r0[1];etqMsg(tx2,"");etqPinta([ya[0]])}
-  return tx2}
+/* Captura Con Teclado En Pantalla (Mismo Diseño Del Inventario): 1) SKU O UPC  2) Cantidad De Etiquetas (Por Defecto 1) */
+var ET={p:"s",v:"",fs:[],pre:false};
+function etqMsg(t,tp){var m=$id("etq-est");if(!m)return;m.textContent=t||"";m.className="esc-est"+(tp?" "+tp:"")}
+function etqPantalla(){var c=$id("etq-esc");if(!c)return;c.setAttribute("data-p",ET.p);
+  Array.prototype.forEach.call(c.querySelectorAll(".esc-pasos li"),function(li){var p=li.getAttribute("data-p");li.className=p===ET.p?"ahora":(ET.p==="c"&&p==="s"?"hecho":"")});
+  $id("etq-et").textContent=ET.p==="s"?"SKU O UPC":"Etiquetas";
+  var v=$id("etq-val");v.textContent=ET.v;v.classList.toggle("pre",!!ET.pre);
+  var cx=$id("etq-ctx");if(ET.p==="c"&&ET.fs.length){var r=filaDeSku(ET.fs[0]);cx.innerHTML='<span class="esc-sk"><b>'+ET.fs[0]+'</b>'+esc(r?r[1]:"")+(ET.fs.length>1?'<em>+'+(ET.fs.length-1)+' Artículos Con Ese UPC</em>':'')+'</span>'}
+  else cx.textContent="Escanea O Escribe El Código Y Dale Enter."}
+function etqPaso(p){ET.p=p;if(p==="s"){ET.v="";ET.pre=false;ET.fs=[]}else{ET.v="1";ET.pre=true}etqPantalla()}
+function etqElige(r){ET.fs=r.filas.map(function(i){return D[i][0]});etqMsg("");etqPaso("c")}
+function etqEnter(){
+  if(ET.p==="s"){var v=ET.v.trim();if(!v){etqMsg("Escribe O Escanea El SKU O UPC.","err");return}
+    var r=SCN.interpretar(v);if(!r.filas.length){etqMsg("✗ El Código "+r.cod+" No Está En La Tienda","err");ET.v="";etqPantalla();return}
+    etqElige(r);return}
+  if(ETQ.f!==hoyMX())etqCarga();
+  var n=Math.max(1,parseInt(ET.v,10)||1),nuevos=[],sumados=[];
+  ET.fs.forEach(function(sk){var x=ETQ.l.filter(function(y){return y.s===sk})[0];
+    if(x){x.n=(x.n||1)+n;x.h=0;sumados.push(sk)}else{ETQ.l.unshift({s:sk,h:0,n:n});nuevos.push(sk)}});
+  etqGuarda();var r0=filaDeSku(ET.fs[0]);
+  etqMsg("✓ "+n+(n===1?" Etiqueta":" Etiquetas")+" · "+ET.fs[0]+" · "+(r0?r0[1]:"")+(sumados.length&&!nuevos.length?" (Se Sumó A La Lista)":""),"ok");
+  etqPinta(nuevos.concat(sumados));etqPaso("s");try{HOOK_INI&&HOOK_INI()}catch(e){}}
+function etqTecla(k){var max=ET.p==="s"?14:3;
+  if(/^\d$/.test(k)){if(ET.pre){ET.v="";ET.pre=false}if(ET.v.length>=max)return;ET.v+=k;etqMsg("");etqPantalla();return}
+  if(k==="b"){if(ET.pre){ET.v="";ET.pre=false}else ET.v=ET.v.slice(0,-1);etqPantalla();return}
+  if(k==="c"){ET.v="";ET.pre=false;etqPantalla();return}
+  if(k==="a"){if(ET.p==="c")etqPaso("s");return}
+  if(k==="e")etqEnter()}
 function etqPinta(destaca){
   if(ETQ.f!==hoyMX())etqCarga();
   var ul=$id("etq-lista");if(!ul)return;
@@ -10016,16 +10046,17 @@ function etqPinta(destaca){
     var nv=destaca&&destaca.indexOf(x.s)>-1;
     h+='<li class="etq-it'+(x.h?' hecha':'')+(nv?' nuevo':'')+'" data-s="'+x.s+'"><input class="chk" type="checkbox" data-s="'+x.s+'" aria-label="Etiqueta Lista '+x.s+'"'+(x.h?' checked':'')+'>'
      +(FOTOS[x.s]?'<img class="th" data-g="1" alt="Foto '+x.s+'" loading="lazy" decoding="async" width="60" height="60" onerror="this.remove()" src="img/'+x.s+'.jpg">':'<span class="ph"></span>')
-     +'<span class="t"><span class="sku">'+x.s+'</span> '+esc(r[1])+'<span class="m">'+(r[6]!=null?'<b class="pr">'+fmtP(r[6])+'</b>':'')+(r[7]?'<span class="upc">UPC '+esc(r[7])+'</span>':'')+'</span></span>'
+     +'<span class="t"><span class="sku">'+x.s+'</span> '+esc(r[1])+'<span class="m">'+(r[6]!=null?'<b class="pr">'+fmtP(r[6])+'</b>':'')+(r[7]?'<span class="upc">UPC '+esc(r[7])+'</span>':'')+'<span class="upc">Etiquetas: <b>'+(x.n||1)+'</b></span></span></span>'
      +'<button type="button" class="etq-x" data-q="'+x.s+'" aria-label="Quitar '+x.s+' De La Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></li>'});
   ul.innerHTML=h||'<li class="etq-vacio">'+(tot?"No Hay Pendientes. Toca el ojito Para Ver Todas.":"Todavía No Hay Artículos. Escanea El Código De Barras O Escribe El SKU.")+'</li>'}
 function abrirEtq(){["inv","calc"].forEach(function(k){var c=$id(k);if(c&&!c.hidden)c.hidden=true});
-  var c=$id("etq");etqCarga();c.hidden=false;c.scrollTop=0;etqMsg("");ojoPoner("etq");etqPinta();
-  if(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches)setTimeout(function(){var i=$id("etq-q");if(i)i.focus({preventScroll:true})},60)}
-function etqCamara(){SCN.abrir(function(t){if(t==null)return;return etqAgrega(t)},true)}
+  var c=$id("etq");etqCarga();c.hidden=false;c.scrollTop=0;etqMsg("");ojoPoner("etq");etqPinta();etqPaso("s")}
+function etqCamara(){SCN.abrir(function(t){if(t==null)return;var r=SCN.interpretar(t);if(!r.filas.length){etqMsg("✗ El Código "+r.cod+" No Está En La Tienda","err");return}etqElige(r)})}
 $id("etq-cam").addEventListener("click",etqCamara);
 $id("etq-volver").addEventListener("click",function(){$id("etq").hidden=true});
-$id("etq-form").addEventListener("submit",function(e){e.preventDefault();var i=$id("etq-q"),v=i.value.trim();if(!v)return;etqAgrega(v);i.value="";i.focus({preventScroll:true})});
+try{var _pe=$id("etq-esc");new ResizeObserver(function(){$id("etq").style.setProperty("--esc-h",_pe.offsetHeight+"px")}).observe(_pe)}catch(e){}
+$id("etq-esc").addEventListener("mousedown",function(e){if(e.target.closest("button[data-k]"))e.preventDefault()});
+$id("etq-esc").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(b)etqTecla(b.getAttribute("data-k"))});
 $id("etq-ojo").addEventListener("click",function(){ojoTog("etq",function(){etqPinta()})});
 $id("etq-borrar").addEventListener("click",function(){if(!ETQ.l.length)return;if(!confirm("¿Borrar Toda La Lista De Etiquetas?"))return;ETQ.l=[];etqGuarda();etqMsg("");etqPinta();try{HOOK_INI&&HOOK_INI()}catch(e){}});
 $id("etq-lista").addEventListener("change",function(e){var c=e.target.closest&&e.target.closest("input.chk");if(!c)return;var sk=c.getAttribute("data-s");
@@ -10034,11 +10065,11 @@ $id("etq-lista").addEventListener("change",function(e){var c=e.target.closest&&e
   if(OJO.etq&&c.checked)ojoQuita(function(){etqPinta()});try{HOOK_INI&&HOOK_INI()}catch(x){}});
 $id("etq-lista").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-q]");if(!b)return;var sk=b.getAttribute("data-q");
   ETQ.l=ETQ.l.filter(function(x){return x.s!==sk});etqGuarda();etqPinta();try{HOOK_INI&&HOOK_INI()}catch(x){}});
-/* Escáner De Mano O Teclado: Cualquier Número Que Se Escriba Cae En La Casilla; El Enter Del Escáner La Manda */
+/* Escáner De Mano O Teclado De La Computadora: Números, Enter, Retroceso Y Suprimir */
 document.addEventListener("keydown",function(e){var c=$id("etq");if(!c||c.hidden||e.ctrlKey||e.metaKey||e.altKey||!$id("scn").hidden)return;
   var t=e.target,tg=t&&t.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
   var h=document.getElementById("hoja");if((h&&!h.hidden)||document.querySelector(".zoom,.tour-globo"))return;
-  if(/^\d$/.test(e.key)){var i=$id("etq-q");if(i)i.focus({preventScroll:true})}});
+  var k=e.key,m=/^\d$/.test(k)?k:k==="Enter"?"e":k==="Backspace"?"b":k==="Delete"?"c":null;if(!m)return;e.preventDefault();etqTecla(m)});
 /* ===== Planogramas (Pasillos 2, 4, 6 Y 8) =====
    Cada planograma: charolas de arriba hacia abajo; cada artículo [SKU, piezas que muestra el planograma], en el mismo orden (izquierda a derecha) */
 var PLANO=false,PLSEL=-1,PLPAS=6,PLH={};try{PLH=JSON.parse(localStorage.getItem("plano-hechos")||"{}")||{}}catch(e){PLH={}}
