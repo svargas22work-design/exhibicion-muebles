@@ -9919,9 +9919,10 @@ function aplicarReporte(items){var hoy=hoyMX(),np=0,nm=0,nv=0;
   guardaPrecios();aplicarPrecios();armarPD();
   return {perm:np,promo:nm,vencidas:nv}}
 cargaPrecios();
+var NFOT=["000051352", "000056236", "000093057", "100000036", "100017264", "100042996", "100048036", "100104211", "100124414", "100130267", "100138429", "100161717", "100161741", "100161936", "100176548", "100179677", "100187520", "100187706", "100187896", "100196012", "100196901", "100198317", "100211041", "100215308", "100216124", "100221020", "100222671", "100230903", "100275749", "100277154", "100278413", "100278421", "100279424", "100281153", "100281989", "100281997", "100285699", "100286448", "100286763", "100289817", "100290009", "100290957", "100293197", "100295715", "100309460"];
 function ponerTot(o){if(!o||!o.s)return;TT=o;TOT={};OCU=null;
   /* SKU Nuevos Del Archivo: Se Agregan A La Página (Ninguno Se Elimina) */
-  if(o.n&&o.n.length){var add=0;o.n.forEach(function(x){if(!filaDeSku(x[0])){var f=[x[0],x[1],null,x[2],x[3]?1:0,0,x[4]>0?x[4]:null,null];DALL.push(f);IDX[x[0]]=f;add++}});if(add){_SKI=null;DVER++}}
+  if(o.n&&o.n.length){var add=0;o.n.forEach(function(x){if(!filaDeSku(x[0])){var ft=NFOT.indexOf(x[0])>=0?1:0;var f=[x[0],x[1],null,x[2],x[3]?1:0,ft,x[4]>0?x[4]:null,null];if(ft)FOTOS[x[0]]=1;DALL.push(f);IDX[x[0]]=f;add++}});if(add){_SKI=null;DVER++}}
   ponerPrecUPC(o);if(o.x){OCU={};String(o.x).split(",").forEach(function(k){if(k)OCU[k]=1})}
   var qs=o.q?String(o.q).split(","):null;TQ=qs?{}:null;
   String(o.s).split(",").forEach(function(s,i){if(!s)return;TOT[s]=1;if(qs&&qs[i]!=="")TQ[s]=+qs[i]});
