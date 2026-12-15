@@ -10145,7 +10145,7 @@ var EKEY="existencias-local";
   if(mejor&&mejor.cant&&String(mejor.fecha)>FECHA_BASE&&aplicarCant(mejor.cant,mejor.fecha,mejor.desc,true))cambio=true;
   if(vn&&vn.t&&String(vn.t)>String(PRT)){PRM=vn.p||{};PERM=vn.m||{};PRT=vn.t;try{localStorage.setItem(PRK,JSON.stringify({t:PRT,p:PRM,m:PERM}))}catch(e){}cambio=true}
   try{if(aplicarPrecios())cambio=true;armarPD();cambio=true}catch(e){}
-  if(false&&pn&&pn.i&&esDeHoy(pn.t)&&(!PD||String(pn.t)>String(PD.t||""))){
+  if(pn&&pn.i&&esDeHoy(pn.t)&&(!PD||String(pn.t)>String(PD.t||""))){
     var hv={};if(PD&&PD.h&&PD.f===pn.f)hv=PD.h;
     PD={f:pn.f,a:pn.a,t:pn.t,i:pn.i,h:hv};try{localStorage.setItem(PKEY,JSON.stringify(PD))}catch(e){}cambio=true}
   if(tn&&tn.s&&(!TT||String(tn.t)>String(TT.t||""))){ponerTot(tn);try{localStorage.setItem(TKEY,JSON.stringify(tn))}catch(e){}cambio=true}
