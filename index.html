@@ -12012,34 +12012,57 @@ function popVista(){
 function abrirPop(){["inv","calc","etq"].forEach(function(k){var c=$id(k);if(c&&!c.hidden)c.hidden=true});
   $id("pop").hidden=false;$id("pop").scrollTop=0;msj("pop-msg","calc-aviso","",null);popVista()}
 function cerrarPop(){$id("pop").hidden=true}
+/* Fuentes: Poppins Del Propio Sitio (fonts/), Convertidas A TTF Para Incrustarlas En El PDF */
+var POP_FUENTES=[["PopRegular","fonts/Poppins-Regular.ttf"],["PopSemi","fonts/Poppins-SemiBold.ttf"],["PopBold","fonts/Poppins-Bold.ttf"]],POP_B64={};
+async function popFuentes(pdf){
+  for(var i=0;i<POP_FUENTES.length;i++){var nm=POP_FUENTES[i][0],url=POP_FUENTES[i][1];
+    if(!POP_B64[nm]){var r=await fetch(url);if(!r.ok)throw new Error("no se encontró "+url);
+      var b=new Uint8Array(await r.arrayBuffer()),bin="";for(var j=0;j<b.length;j+=8192)bin+=String.fromCharCode.apply(null,b.subarray(j,j+8192));
+      POP_B64[nm]=btoa(bin)}
+    pdf.addFileToVFS(nm+".ttf",POP_B64[nm]);pdf.addFont(nm+".ttf",nm,"normal")}}
+/* Tamaño De Letra Que Hace Que «texto» Mida «ancho» Puntos, Sin Pasar De «tope» Puntos */
+function popAjusta(pdf,texto,fuente,ancho){pdf.setFont(fuente,"normal");pdf.setFontSize(100);return 100*ancho/pdf.getTextWidth(texto)}
+function popTam(pdf,texto,fuente,ancho,tope){pdf.setFont(fuente,"normal");pdf.setFontSize(100);
+  var t=100*ancho/pdf.getTextWidth(texto);if(tope){var t2=100*tope/pdf.getTextWidth(texto);if(t2<t)t=t2}return t}
+/* Maqueta Tomada De La Foto De Referencia: Anchos Y Alturas Como Fracción De La Hoja (W = ancho, H = alto) */
 async function popDibuja(pdf,d,W,H){
-  var k=W/612,m=44*k,box={x:m,y:m,w:W-2*m,h:H*0.48},y;
-  if(d.foto){try{var im=await popImg(d.foto),r=Math.min(box.w/im.naturalWidth,box.h/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;
-    pdf.addImage(im,"JPEG",(W-iw)/2,box.y+(box.h-ih)/2,iw,ih)}catch(e){}}
-  y=box.y+box.h+24*k;
-  pdf.setFont("helvetica","bold");pdf.setTextColor(31,31,31);pdf.setFontSize(24*k);
-  var nl=pdf.splitTextToSize(d.nombre,W-4*m);
-  pdf.text(nl,W/2,y,{align:"center"});y+=nl.length*29*k+6*k;
-  pdf.setFont("helvetica","normal");pdf.setFontSize(11*k);pdf.setTextColor(110,110,110);
-  pdf.text("SKU "+d.s,W/2,y+10*k,{align:"center"});y+=28*k;
-  if(d.oferta!=null){
-    pdf.setFont("helvetica","bold");pdf.setFontSize(46*k);pdf.setTextColor(226,68,94);
-    pdf.text((d.anterior!=null?"A: ":"")+popMoneda(d.oferta),W/2,y+44*k,{align:"center"});y+=64*k}
-  if(d.anterior!=null){
-    pdf.setFont("helvetica","bold");pdf.setFontSize(26*k);pdf.setTextColor(31,31,31);
-    var pre="De: ",amt=popMoneda(d.anterior),wp=pdf.getTextWidth(pre),wa=pdf.getTextWidth(amt),x0=(W-wp-wa)/2,yy=y+26*k;
-    pdf.text(pre,x0,yy);pdf.text(amt,x0+wp,yy);
-    pdf.setLineWidth(1.8*k);pdf.line(x0+wp,yy-9*k,x0+wp+wa,yy-9*k);y=yy+20*k}
-  /* Leyenda De Abajo: Vigencia (Si La Hay) Y Condiciones Fijas */
-  var vig=popVigencia(d),cond="Promoción aplicable en tienda física, officedepot.com.mx. Hasta agotar existencia. No acumulable con otras promociones y/o descuentos.";
-  pdf.setFont("helvetica","bold");pdf.setFontSize(13*k);
-  var vl=vig?pdf.splitTextToSize(vig,W-4*m):[];
-  pdf.setFont("helvetica","normal");pdf.setFontSize(10.5*k);
-  var cl=pdf.splitTextToSize(cond,W-4*m);
-  var hLeg=vl.length*16*k+cl.length*14*k+10*k,yl=H-m-hLeg;
+  var M=W*0.92,tope=W*0.94,y;
+  /* Foto: Centrada Arriba, Ocupa ~53% Del Ancho Y ~28% Del Alto */
+  if(d.foto){try{var im=await popImg(d.foto),bw=W*0.53,bh=H*0.28,r=Math.min(bw/im.naturalWidth,bh/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;
+    pdf.addImage(im,"JPEG",(W-iw)/2,H*0.09+(bh-ih)/2,iw,ih)}catch(e){}}
   pdf.setTextColor(31,31,31);
-  if(vl.length){pdf.setFont("helvetica","bold");pdf.setFontSize(13*k);pdf.text(vl,W/2,yl+12*k,{align:"center"});yl+=vl.length*16*k+10*k}
-  pdf.setFont("helvetica","normal");pdf.setFontSize(10.5*k);pdf.text(cl,W/2,yl+10*k,{align:"center"});
+  /* Nombre: Referencia «Impresora Multifuncional HP» = 84% Del Ancho; Hasta 3 Líneas */
+  var fT=popTam(pdf,"Impresora Multifuncional HP","PopBold",W*0.84),nl;
+  do{pdf.setFont("PopBold","normal");pdf.setFontSize(fT);nl=pdf.splitTextToSize(d.nombre,W*0.84);if(nl.length>3)fT-=1}while(nl.length>3&&fT>10);
+  y=H*0.40;pdf.text(nl,W/2,y,{align:"center",lineHeightFactor:1.15});
+  y=y+(nl.length-1)*1.15*fT;
+  /* SKU: Pequeño, Gris, ~17% Del Ancho */
+  var fS=popTam(pdf,"SKU: 100244643","PopRegular",W*0.17);
+  pdf.setFont("PopRegular","normal");pdf.setFontSize(fS);pdf.setTextColor(90,90,90);
+  pdf.text("SKU: "+d.s,W/2,H*0.51,{align:"center"});
+  /* Precio Con Oferta: Referencia «A: $8,769.00 MXN» = 70% Del Ancho */
+  if(d.oferta!=null){
+    var txO=(d.anterior!=null?"A: ":"")+popMoneda(d.oferta),fO=Math.min(popTam(pdf,"A: $8,769.00 MXN","PopBold",W*0.70),popAjusta(pdf,txO,"PopBold",tope));
+    pdf.setFont("PopBold","normal");pdf.setFontSize(fO);pdf.setTextColor(226,68,94);
+    pdf.text(txO,W/2,H*0.59,{align:"center"})}
+  /* Precio Anterior Tachado: Referencia «De: $10,099.00 MXN» = 39% Del Ancho */
+  if(d.anterior!=null){
+    var fA=popTam(pdf,"De: $10,099.00 MXN","PopBold",W*0.39,tope),pre="De: ",amt=popMoneda(d.anterior);
+    pdf.setFont("PopBold","normal");pdf.setFontSize(fA);pdf.setTextColor(31,31,31);
+    var wp=pdf.getTextWidth(pre),wa=pdf.getTextWidth(amt),x0=(W-wp-wa)/2,yy=H*0.70;
+    pdf.text(pre,x0,yy);pdf.text(amt,x0+wp,yy);
+    pdf.setLineWidth(fA*0.07);pdf.line(x0+wp,yy-fA*0.3,x0+wp+wa,yy-fA*0.3)}
+  /* Leyenda: Vigencia (Semibold, 58% Del Ancho) Y Condiciones (84%, Hasta 2 Líneas) */
+  var vig=popVigencia(d);
+  pdf.setTextColor(31,31,31);
+  if(vig){var fV=popTam(pdf,"Válido del 07 al 11 de diciembre 2026.","PopSemi",W*0.58,tope);
+    pdf.setFont("PopSemi","normal");pdf.setFontSize(fV);pdf.text(vig,W/2,H*0.80,{align:"center"})}
+  /* Condiciones En Dos Renglones Como En La Foto: Primero La Promoción, Luego El Resto */
+  var c1="Promoción aplicable en tienda física, officedepot.com.mx.",c2="Hasta agotar existencia. No acumulable con otras promociones y/o descuentos.";
+  var fC=Math.min(popTam(pdf,c1,"PopSemi",W*0.84),popAjusta(pdf,c2,"PopSemi",W*0.92));
+  pdf.setFont("PopSemi","normal");pdf.setFontSize(fC);
+  pdf.text(c1,W/2,H*0.825,{align:"center"});
+  pdf.text(c2,W/2,H*0.825+1.35*fC,{align:"center"});
 }
 async function popPdf(tam){
   var s=popSku();
@@ -12050,6 +12073,7 @@ async function popPdf(tam){
   msj("pop-msg","calc-aviso","Generando PDF "+POP_TAM[tam][2]+"…",null);
   try{
     var JsPDF=await popLib(),z=POP_TAM[tam],pdf=new JsPDF({unit:"pt",format:[z[0],z[1]],orientation:"portrait"});
+    await popFuentes(pdf);
     await popDibuja(pdf,d,z[0],z[1]);
     pdf.save("Pop_"+d.s+"_"+tam+".pdf");
     msj("pop-msg","calc-aviso","PDF "+z[2]+" descargado.","ok");
