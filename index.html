@@ -11994,12 +11994,13 @@ function popDatos(s){
   else{d.oferta=r[6];d.anterior=(r[8]!=null&&r[8]!==r[6])?r[8]:null}
   return d}
 function popFecha(iso){var p=iso.split("-");return {d:p[2],m:Number(p[1])-1,y:p[0]}}
-function popVigencia(d){
+function popVigSegs(d){var S=function(t,n){return [t,n?"PopBold":"PopSemi"]};
   if(d.ini&&d.fin){var a=popFecha(d.ini),b=popFecha(d.fin);
-    if(a.y===b.y&&a.m===b.m)return "Válido del "+a.d+" al "+b.d+" de "+POP_MES[b.m]+" "+b.y+".";
-    return "Válido del "+a.d+" de "+POP_MES[a.m]+(a.y!==b.y?" "+a.y:"")+" al "+b.d+" de "+POP_MES[b.m]+" "+b.y+"."}
-  if(d.fin){var f=popFecha(d.fin);return "Válido hasta el "+f.d+" de "+POP_MES[f.m]+" "+f.y+"."}
-  return ""}
+    if(a.y===b.y&&a.m===b.m)return [S("Válido del "),S(a.d,1),S(" al "),S(b.d,1),S(" de "+POP_MES[b.m]+" "+b.y+".")];
+    return [S("Válido del "),S(a.d,1),S(" de "+POP_MES[a.m]+(a.y!==b.y?" "+a.y:"")+" al "),S(b.d,1),S(" de "+POP_MES[b.m]+" "+b.y+".")]}
+  if(d.fin){var f=popFecha(d.fin);return [S("Válido hasta el "),S(f.d,1),S(" de "+POP_MES[f.m]+" "+f.y+".")]}
+  return []}
+function popVigencia(d){return popVigSegs(d).map(function(x){return x[0]}).join("")}
 function popVista(){
   var s=popSku(),h="",d=s?popDatos(s):null;
   if(s&&!d)h="SKU "+esc(s)+" no encontrado en la tienda.";
@@ -12012,8 +12013,8 @@ function popVista(){
 function abrirPop(){["inv","calc","etq"].forEach(function(k){var c=$id(k);if(c&&!c.hidden)c.hidden=true});
   $id("pop").hidden=false;$id("pop").scrollTop=0;msj("pop-msg","calc-aviso","",null);popVista()}
 function cerrarPop(){$id("pop").hidden=true}
-/* Fuentes: Poppins Del Propio Sitio (fonts/), Convertidas A TTF Para Incrustarlas En El PDF */
-var POP_FUENTES=[["PopRegular","fonts/Poppins-Regular.ttf"],["PopSemi","fonts/Poppins-SemiBold.ttf"],["PopBold","fonts/Poppins-Bold.ttf"]],POP_B64={};
+/* Fuentes: Montserrat (La De La Referencia) En TTF, Subida A fonts/, Para Incrustarlas En El PDF */
+var POP_FUENTES=[["PopRegular","fonts/Montserrat-Regular.ttf"],["PopSemi","fonts/Montserrat-SemiBold.ttf"],["PopBold","fonts/Montserrat-Bold.ttf"],["PopBold","fonts/Montserrat-ExtraBold.ttf"]],POP_B64={};
 async function popFuentes(pdf){
   for(var i=0;i<POP_FUENTES.length;i++){var nm=POP_FUENTES[i][0],url=POP_FUENTES[i][1];
     if(!POP_B64[nm]){var r=await fetch(url);if(!r.ok)throw new Error("no se encontró "+url);
@@ -12024,45 +12025,55 @@ async function popFuentes(pdf){
 function popAjusta(pdf,texto,fuente,ancho){pdf.setFont(fuente,"normal");pdf.setFontSize(100);return 100*ancho/pdf.getTextWidth(texto)}
 function popTam(pdf,texto,fuente,ancho,tope){pdf.setFont(fuente,"normal");pdf.setFontSize(100);
   var t=100*ancho/pdf.getTextWidth(texto);if(tope){var t2=100*tope/pdf.getTextWidth(texto);if(t2<t)t=t2}return t}
-/* Maqueta Tomada De La Foto De Referencia: Anchos Y Alturas Como Fracción De La Hoja (W = ancho, H = alto) */
+/* Maqueta Tomada De La Foto De Referencia (Todo Centrado); Medidas Como Fracción De La Hoja (W = Ancho, H = Alto) */
+function popPartes(pdf,partes,x,y,al){/* partes: [[texto,fuente,tamaño],…] dibujadas en línea sobre la misma base */
+  var w=0,i;partes.forEach(function(p){pdf.setFont(p[1],"normal");pdf.setFontSize(p[2]);p.w=pdf.getTextWidth(p[0]);w+=p.w});
+  var x0=al==="c"?x-w/2:x;partes.forEach(function(p){pdf.setFont(p[1],"normal");pdf.setFontSize(p[2]);pdf.text(p[0],x0,y);x0+=p.w});return w}
 async function popDibuja(pdf,d,W,H){
-  var M=W*0.92,tope=W*0.94,y;
-  /* Foto: Centrada Arriba, Ocupa ~53% Del Ancho Y ~28% Del Alto */
-  if(d.foto){try{var im=await popImg(d.foto),bw=W*0.53,bh=H*0.28,r=Math.min(bw/im.naturalWidth,bh/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;
-    pdf.addImage(im,"JPEG",(W-iw)/2,H*0.09+(bh-ih)/2,iw,ih)}catch(e){}}
+  var y,K=0.001;
+  if(d.foto){try{var im=await popImg(d.foto),bw=W*0.56,bh=H*0.29,r=Math.min(bw/im.naturalWidth,bh/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;
+    pdf.addImage(im,"JPEG",(W-iw)/2,H*0.08+(bh-ih)/2,iw,ih)}catch(e){}}
   pdf.setTextColor(31,31,31);
-  /* Nombre: Referencia «Impresora Multifuncional HP» = 84% Del Ancho; Hasta 3 Líneas */
-  var fT=popTam(pdf,"Impresora Multifuncional HP","PopBold",W*0.84),nl;
-  do{pdf.setFont("PopBold","normal");pdf.setFontSize(fT);nl=pdf.splitTextToSize(d.nombre,W*0.84);if(nl.length>3)fT-=1}while(nl.length>3&&fT>10);
-  y=H*0.40;pdf.text(nl,W/2,y,{align:"center",lineHeightFactor:1.15});
-  y=y+(nl.length-1)*1.15*fT;
-  /* SKU: Pequeño, Gris, ~17% Del Ancho */
-  var fS=popTam(pdf,"SKU: 100244643","PopRegular",W*0.17);
-  pdf.setFont("PopRegular","normal");pdf.setFontSize(fS);pdf.setTextColor(90,90,90);
-  pdf.text("SKU: "+d.s,W/2,H*0.51,{align:"center"});
-  /* Precio Con Oferta: Referencia «A: $8,769.00 MXN» = 70% Del Ancho */
+  /* Nombre: Montserrat Bold; «Impresora Multifuncional HP» Ocupa ~82% Del Ancho */
+  var fT=popAjusta(pdf,"Impresora Multifuncional HP","PopBold",W*0.82),nl;
+  do{pdf.setFont("PopBold","normal");pdf.setFontSize(fT);nl=pdf.splitTextToSize(d.nombre,W*0.86);if(nl.length>3)fT-=1}while(nl.length>3&&fT>10);
+  pdf.text(nl,W/2,H*0.425,{align:"center",lineHeightFactor:1.2});
+  /* SKU */
+  var fS=popAjusta(pdf,"SKU: 100244643","PopRegular",W*0.17);
+  pdf.setFont("PopRegular","normal");pdf.setFontSize(fS);pdf.setTextColor(60,60,60);
+  pdf.text("SKU: "+d.s,W/2,H*0.515,{align:"center"});
+  /* Precio Con Oferta: «A:$8,769» Grande + «.00» Y «MXN» Chicos A La Derecha (ExtraBold, Rosa) */
   if(d.oferta!=null){
-    var txO=(d.anterior!=null?"A: ":"")+popMoneda(d.oferta),fO=Math.min(popTam(pdf,"A: $8,769.00 MXN","PopBold",W*0.70),popAjusta(pdf,txO,"PopBold",tope));
-    pdf.setFont("PopBold","normal");pdf.setFontSize(fO);pdf.setTextColor(226,68,94);
-    pdf.text(txO,W/2,H*0.59,{align:"center"})}
-  /* Precio Anterior Tachado: Referencia «De: $10,099.00 MXN» = 39% Del Ancho */
+    var v=Number(d.oferta).toFixed(2).split("."),ent=Number(v[0]).toLocaleString("es-MX"),tx=(d.anterior!=null?"A:":"")+"$"+ent,col=[226,68,94];
+    var fRef=popAjusta(pdf,"A:$8,769","PopBold",1),fm=1;
+    /* Ancho Total Objetivo ~84%: Principal + Bloque De Decimales (.00 / MXN a 38% del tamaño) */
+    var f=100;pdf.setFont("PopBold","normal");
+    function anchoTot(f){pdf.setFont("PopBold","normal");pdf.setFontSize(f);var a=pdf.getTextWidth(tx);pdf.setFontSize(f*0.4);var b=Math.max(pdf.getTextWidth("."+v[1]),pdf.getTextWidth("MXN"));return a+b+f*0.03}
+    f=100*W*0.72/anchoTot(100);
+    pdf.setFontSize(f);var wA=pdf.getTextWidth(tx);pdf.setFontSize(f*0.4);var wB=Math.max(pdf.getTextWidth("."+v[1]),pdf.getTextWidth("MXN"));
+    var xi=(W-(wA+wB+f*0.03))/2,yb=H*0.625;
+    pdf.setTextColor(col[0],col[1],col[2]);
+    pdf.setFont("PopBold","normal");pdf.setFontSize(f);pdf.text(tx,xi,yb);
+    pdf.setFontSize(f*0.4);pdf.text("."+v[1],xi+wA+f*0.03,yb-f*0.43);pdf.text("MXN",xi+wA+f*0.03,yb-f*0.43+f*0.36);
+  }
+  /* Precio Anterior: «De: $10,099» + «.00 MXN» Más Chico, Todo Tachado (Bold) */
   if(d.anterior!=null){
-    var fA=popTam(pdf,"De: $10,099.00 MXN","PopBold",W*0.39,tope),pre="De: ",amt=popMoneda(d.anterior);
-    pdf.setFont("PopBold","normal");pdf.setFontSize(fA);pdf.setTextColor(31,31,31);
-    var wp=pdf.getTextWidth(pre),wa=pdf.getTextWidth(amt),x0=(W-wp-wa)/2,yy=H*0.70;
-    pdf.text(pre,x0,yy);pdf.text(amt,x0+wp,yy);
-    pdf.setLineWidth(fA*0.07);pdf.line(x0+wp,yy-fA*0.3,x0+wp+wa,yy-fA*0.3)}
-  /* Leyenda: Vigencia (Semibold, 58% Del Ancho) Y Condiciones (84%, Hasta 2 Líneas) */
-  var vig=popVigencia(d);
+    var u=Number(d.anterior).toFixed(2).split("."),en2=Number(u[0]).toLocaleString("es-MX");
+    var g=popAjusta(pdf,"De: $10,099.00 MXN","PopBold",W*0.40),cola=".00 MXN".replace(".00","."+u[1]);
+    pdf.setTextColor(31,31,31);var P2=[["De: ","PopBold",g],["$"+en2,"PopBold",g],[cola,"PopBold",g*0.6]],yy=H*0.70;
+    var wt=popPartes(pdf,P2,W/2,yy,"c"),x0=W/2-wt/2;
+    pdf.setFont("PopBold","normal");pdf.setFontSize(g);var wp=pdf.getTextWidth("De: ");
+    pdf.setLineWidth(g*0.07);pdf.setDrawColor(31,31,31);pdf.line(x0+wp,yy-g*0.3,x0+wt,yy-g*0.3)}
+  /* Leyenda: Vigencia Con Fechas En Negritas Y Dos Renglones De Condiciones */
   pdf.setTextColor(31,31,31);
-  if(vig){var fV=popTam(pdf,"Válido del 07 al 11 de diciembre 2026.","PopSemi",W*0.58,tope);
-    pdf.setFont("PopSemi","normal");pdf.setFontSize(fV);pdf.text(vig,W/2,H*0.80,{align:"center"})}
-  /* Condiciones En Dos Renglones Como En La Foto: Primero La Promoción, Luego El Resto */
+  var vs=popVigSegs(d);
+  if(vs.length){var fV=popAjusta(pdf,"Válido del 07 al 11 de diciembre 2026.","PopSemi",W*0.45);
+    popPartes(pdf,vs.map(function(p){return [p[0],p[1],fV]}),W/2,H*0.80,"c")}
   var c1="Promoción aplicable en tienda física, officedepot.com.mx.",c2="Hasta agotar existencia. No acumulable con otras promociones y/o descuentos.";
-  var fC=Math.min(popTam(pdf,c1,"PopSemi",W*0.84),popAjusta(pdf,c2,"PopSemi",W*0.92));
+  var fC=Math.min(popAjusta(pdf,c1,"PopSemi",W*0.62),popAjusta(pdf,c2,"PopSemi",W*0.88));
   pdf.setFont("PopSemi","normal");pdf.setFontSize(fC);
-  pdf.text(c1,W/2,H*0.825,{align:"center"});
-  pdf.text(c2,W/2,H*0.825+1.35*fC,{align:"center"});
+  pdf.text(c1,W/2,H*0.823,{align:"center"});
+  pdf.text(c2,W/2,H*0.823+1.4*fC,{align:"center"});
 }
 async function popPdf(tam){
   var s=popSku();
