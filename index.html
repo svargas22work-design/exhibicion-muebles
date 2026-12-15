@@ -12030,50 +12030,53 @@ function popPartes(pdf,partes,x,y,al){/* partes: [[texto,fuente,tamaño],…] di
   var w=0,i;partes.forEach(function(p){pdf.setFont(p[1],"normal");pdf.setFontSize(p[2]);p.w=pdf.getTextWidth(p[0]);w+=p.w});
   var x0=al==="c"?x-w/2:x;partes.forEach(function(p){pdf.setFont(p[1],"normal");pdf.setFontSize(p[2]);pdf.text(p[0],x0,y);x0+=p.w});return w}
 async function popDibuja(pdf,d,W,H){
-  var y,K=0.001;
-  if(d.foto){try{var im=await popImg(d.foto),bw=W*0.66,bh=H*0.36,r=Math.min(bw/im.naturalWidth,bh/im.naturalHeight),iw=im.naturalWidth*r,ih=im.naturalHeight*r;
-    pdf.addImage(im,"JPEG",(W-iw)/2,H*0.045+(bh-ih)/2,iw,ih)}catch(e){}}
-  pdf.setTextColor(31,31,31);
-  /* Nombre: Montserrat Bold; «Impresora Multifuncional HP» Ocupa ~82% Del Ancho */
+  /* Todos Los Bloques (Foto, Nombre, SKU, Precio, Precio Anterior Y Leyenda) Llevan El MISMO Espacio Entre Sí; La Leyenda Queda Al Final */
+  var CAP=0.72,top=H*0.045,bot=H*0.965,ih=0,iw=0,im=null;
+  if(d.foto){try{im=await popImg(d.foto);var bw=W*0.66,bh=H*0.36,r=Math.min(bw/im.naturalWidth,bh/im.naturalHeight);iw=im.naturalWidth*r;ih=im.naturalHeight*r}catch(e){im=null}}
+  if(!im){ih=H*0.2}
+  /* Tamaños */
   var fT=popAjusta(pdf,"Impresora Multifuncional HP","PopBold",W*0.82),nl;
   do{pdf.setFont("PopBold","normal");pdf.setFontSize(fT);nl=pdf.splitTextToSize(d.nombre,W*0.86);if(nl.length>3)fT-=1}while(nl.length>3&&fT>10);
-  pdf.text(nl,W/2,H*0.50,{align:"center",lineHeightFactor:1.2});
-  /* SKU */
-  var fS=popAjusta(pdf,"SKU: 100244643","PopRegular",W*0.17);
-  pdf.setFont("PopRegular","normal");pdf.setFontSize(fS);pdf.setTextColor(60,60,60);
-  pdf.text("SKU: "+d.s,W/2,H*0.595,{align:"center"});
-  /* Precio Con Oferta: «A:$8,769» Grande + «.00» Y «MXN» Chicos A La Derecha (ExtraBold, Rosa) */
-  if(d.oferta!=null){
-    var v=Number(d.oferta).toFixed(2).split("."),ent=Number(v[0]).toLocaleString("es-MX"),tx=(d.anterior!=null?"A:":"")+"$"+ent,col=[226,68,94];
-    var fRef=popAjusta(pdf,"A:$8,769","PopBold",1),fm=1;
-    /* Ancho Total Objetivo ~84%: Principal + Bloque De Decimales (.00 / MXN a 38% del tamaño) */
-    var f=100;pdf.setFont("PopBold","normal");
-    function anchoTot(f){pdf.setFont("PopBold","normal");pdf.setFontSize(f);var a=pdf.getTextWidth(tx);pdf.setFontSize(f*0.4);var b=Math.max(pdf.getTextWidth("."+v[1]),pdf.getTextWidth("MXN"));return a+b+f*0.03}
-    f=100*W*0.72/anchoTot(100);
-    pdf.setFontSize(f);var wA=pdf.getTextWidth(tx);pdf.setFontSize(f*0.4);var wB=Math.max(pdf.getTextWidth("."+v[1]),pdf.getTextWidth("MXN"));
-    var xi=(W-(wA+wB+f*0.03))/2,yb=H*0.705;
-    pdf.setTextColor(col[0],col[1],col[2]);
-    pdf.setFont("PopBold","normal");pdf.setFontSize(f);pdf.text(tx,xi,yb);
-    pdf.setFontSize(f*0.4);pdf.text("."+v[1],xi+wA+f*0.03,yb-f*0.43);pdf.text("MXN",xi+wA+f*0.03,yb-f*0.43+f*0.36);
-  }
-  /* Precio Anterior: «De: $10,099» + «.00 MXN» Más Chico, Todo Tachado (Bold) */
-  if(d.anterior!=null){
-    var u=Number(d.anterior).toFixed(2).split("."),en2=Number(u[0]).toLocaleString("es-MX");
-    var g=popAjusta(pdf,"De: $10,099.00 MXN","PopBold",W*0.40),cola=".00 MXN".replace(".00","."+u[1]);
-    pdf.setTextColor(31,31,31);var P2=[["De: ","PopBold",g],["$"+en2,"PopBold",g],[cola,"PopBold",g*0.6]],yy=H*0.785;
-    var wt=popPartes(pdf,P2,W/2,yy,"c"),x0=W/2-wt/2;
-    pdf.setFont("PopBold","normal");pdf.setFontSize(g);var wp=pdf.getTextWidth("De: ");
-    pdf.setLineWidth(g*0.07);pdf.setDrawColor(31,31,31);pdf.line(x0+wp,yy-g*0.3,x0+wt,yy-g*0.3)}
-  /* Leyenda: Vigencia Con Fechas En Negritas Y Dos Renglones De Condiciones */
-  pdf.setTextColor(31,31,31);
-  var vs=popVigSegs(d);
-  if(vs.length){var fV=popAjusta(pdf,"Válido del 07 al 11 de diciembre 2026.","PopSemi",W*0.45);
-    popPartes(pdf,vs.map(function(p){return [p[0],p[1],fV]}),W/2,H*0.905,"c")}
+  var LH=1.2,hN=CAP*fT+(nl.length-1)*LH*fT+0.2*fT;
+  var fS=popAjusta(pdf,"SKU: 100244643","PopRegular",W*0.17),hS=CAP*fS;
+  var v=d.oferta!=null?Number(d.oferta).toFixed(2).split("."):null,tx=v?(d.anterior!=null?"A:":"")+"$"+Number(v[0]).toLocaleString("es-MX"):"",fP=0,hP=0;
+  function anchoTot(f){pdf.setFont("PopBold","normal");pdf.setFontSize(f);var a=pdf.getTextWidth(tx);pdf.setFontSize(f*0.4);return a+Math.max(pdf.getTextWidth("."+v[1]),pdf.getTextWidth("MXN"))+f*0.03}
+  if(v){fP=100*W*0.72/anchoTot(100);hP=CAP*fP}
+  var g=0,hA=0;if(d.anterior!=null){g=popAjusta(pdf,"De: $10,099.00 MXN","PopBold",W*0.40);hA=CAP*g}
+  var vs=popVigSegs(d),fV=vs.length?popAjusta(pdf,"Válido del 07 al 11 de diciembre 2026.","PopSemi",W*0.45):0;
   var c1="Promoción aplicable en tienda física, officedepot.com.mx.",c2="Hasta agotar existencia. No acumulable con otras promociones y/o descuentos.";
   var fC=Math.min(popAjusta(pdf,c1,"PopSemi",W*0.62),popAjusta(pdf,c2,"PopSemi",W*0.88));
+  var dV=vs.length?1.5*fV:0,hL=(vs.length?CAP*fV+dV-fV*0:0)+(vs.length?0:CAP*fC)+1.4*fC;
+  if(vs.length)hL=CAP*fV+1.45*fC+1.4*fC;
+  /* Espacio Igual: Lo Que Sobra Entre La Foto Y El Final, Repartido En Partes Iguales */
+  var bloques=[ih,hN,hS,hP,hA,hL].filter(function(x){return x>0}),suma=bloques.reduce(function(a,b){return a+b},0);
+  var G=Math.max(8,(bot-top-suma)/(bloques.length-1)),y=top;
+  /* Foto */
+  if(im)pdf.addImage(im,"JPEG",(W-iw)/2,y,iw,ih);
+  y+=ih+G;
+  /* Nombre */
+  pdf.setTextColor(31,31,31);pdf.setFont("PopBold","normal");pdf.setFontSize(fT);
+  pdf.text(nl,W/2,y+CAP*fT,{align:"center",lineHeightFactor:LH});y+=hN+G;
+  /* SKU */
+  pdf.setFont("PopRegular","normal");pdf.setFontSize(fS);pdf.setTextColor(60,60,60);
+  pdf.text("SKU: "+d.s,W/2,y+hS,{align:"center"});y+=hS+G;
+  /* Precio Con Oferta */
+  if(v){pdf.setFont("PopBold","normal");pdf.setFontSize(fP);var wA=pdf.getTextWidth(tx);pdf.setFontSize(fP*0.4);var wB=Math.max(pdf.getTextWidth("."+v[1]),pdf.getTextWidth("MXN"));
+    var xi=(W-(wA+wB+fP*0.03))/2,yb=y+hP;pdf.setTextColor(226,68,94);
+    pdf.setFont("PopBold","normal");pdf.setFontSize(fP);pdf.text(tx,xi,yb);
+    pdf.setFontSize(fP*0.4);pdf.text("."+v[1],xi+wA+fP*0.03,yb-fP*0.43);pdf.text("MXN",xi+wA+fP*0.03,yb-fP*0.43+fP*0.36);y+=hP+G}
+  /* Precio Anterior Tachado */
+  if(d.anterior!=null){var u=Number(d.anterior).toFixed(2).split("."),en2=Number(u[0]).toLocaleString("es-MX");pdf.setTextColor(31,31,31);
+    var P2=[["De: ","PopBold",g],["$"+en2,"PopBold",g],["."+u[1]+" MXN","PopBold",g*0.6]],yy=y+hA,wt=popPartes(pdf,P2,W/2,yy,"c"),x0=W/2-wt/2;
+    pdf.setFont("PopBold","normal");pdf.setFontSize(g);var wp=pdf.getTextWidth("De: ");
+    pdf.setLineWidth(g*0.07);pdf.setDrawColor(31,31,31);pdf.line(x0+wp,yy-g*0.3,x0+wt,yy-g*0.3);y+=hA+G}
+  /* Leyenda Al Final */
+  pdf.setTextColor(31,31,31);var yl=y;
+  if(vs.length){popPartes(pdf,vs.map(function(p){return [p[0],p[1],fV]}),W/2,yl+CAP*fV,"c");yl+=CAP*fV}
+  else yl+=CAP*fC-1.45*fC+1.45*fC;
   pdf.setFont("PopSemi","normal");pdf.setFontSize(fC);
-  pdf.text(c1,W/2,H*0.932,{align:"center"});
-  pdf.text(c2,W/2,H*0.932+1.4*fC,{align:"center"});
+  var b1=vs.length?yl+1.45*fC:y+CAP*fC;
+  pdf.text(c1,W/2,b1,{align:"center"});pdf.text(c2,W/2,b1+1.4*fC,{align:"center"});
 }
 async function popPdf(tam){
   var s=popSku();
