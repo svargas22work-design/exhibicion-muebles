@@ -12101,22 +12101,32 @@ document.querySelectorAll("#pop [data-tam]").forEach(function(b){b.addEventListe
 </script>
 <script>
 /* ===== Imprimir Etiquetas: Hoja Carta Horizontal Con El Mismo Formato Que Oracle (Regular Y Promoción; Sin Línea Negra) ===== */
-var ETQ_L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],
-  ETQ_G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],
-  ETQ_R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"],
-  ETQ_PAR=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"],
   ETQ_MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
-  ETQ_GRID={x0:106,dx:218,y0:38,dy:94.36,cols:3,porHoja:18};
-/* Patrón De Barras EAN-13 (UPC-A se trata como EAN-13 con 0 al frente); null si el código no es de 12 o 13 dígitos */
+  ETQ_GRID={x0:106,dx:218,y0:38,dy:94.36,cols:3,porHoja:18},
+  /* Solo Se Abrevian Marca, Medidas Y Colores (Lo Demás Va Completo) */
+  ETQ_ABR={"BROTHER":"BTR","OFFICE DEPOT":"OD","NEGRO":"NG","NEGRA":"NG","BLANCO":"BN","BLANCA":"BN","AZUL":"AZ","ROJO":"RJ","ROJA":"RJ","VERDE":"VD","AMARILLO":"AM","GRIS":"GR","CAFÉ":"CF","CAFE":"CF","NARANJA":"NJ","MORADO":"MOR","ROSA":"RS","PLATA":"PLT","PLATEADO":"PLT","DORADO":"DOR","TAMAÑO":"TAM","CARTA":"CART","OFICIO":"OFIC","PULGADAS":"PULG","MILILITROS":"ML","LITROS":"LT","KILOGRAMOS":"KG","GRAMOS":"G","CENTIMETROS":"CM","MILIMETROS":"MM"},
+  ETQ_UNI=["MM","CM","M","G","KG","ML","LT","PULG"];
+/* Nombre Abreviado: Marca, Medidas Y Colores; Las Medidas Quedan Pegadas Al Número (12 MM → 12MM) */
+function etqAbrev(nombre){
+  var t=String(nombre||"").toUpperCase().split(/\s+/).filter(Boolean),out=[],i=0;
+  while(i<t.length){
+    var dos=t[i]+" "+(t[i+1]||"");
+    if(t[i+1]&&ETQ_ABR[dos]!=null){out.push(ETQ_ABR[dos]);i+=2;continue}
+    if(ETQ_ABR[t[i]]!=null){out.push(ETQ_ABR[t[i]]);i++;continue}
+    if(/^\d+$/.test(t[i])&&ETQ_UNI.indexOf(t[i+1])>-1){out.push(t[i]+t[i+1]);i+=2;continue}
+    out.push(t[i]);i++}
+  return out.join(" ")}
+/* Código De Barras Code 128 (Igual Que La Hoja De Oracle): Pares De Dígitos Con Set C; Si La Cantidad De Dígitos Es Impar, Set B */
+var ETQ_C128=["11011001100", "11001101100", "11001100110", "10010011000", "10010001100", "10001001100", "10011001000", "10011000100", "10001100100", "11001001000", "11001000100", "11000100100", "10110011100", "10011011100", "10011001110", "10111001100", "10011101100", "10011100110", "11001110010", "11001011100", "11001001110", "11011100100", "11001110100", "11101101110", "11101001100", "11100101100", "11100100110", "11101100100", "11100110100", "11100110010", "11011011000", "11011000110", "11000110110", "10100011000", "10001011000", "10001000110", "10110001000", "10001101000", "10001100010", "11010001000", "11000101000", "11000100010", "10110111000", "10110001110", "10001101110", "10111011000", "10111000110", "10001110110", "11101110110", "11010001110", "11000101110", "11011101000", "11011100010", "11011101110", "11101011000", "11101000110", "11100010110", "11101101000", "11101100010", "11100011010", "11101111010", "11001000010", "11110001010", "10100110000", "10100001100", "10010110000", "10010000110", "10000101100", "10000100110", "10110010000", "10110000100", "10011010000", "10011000010", "10000110100", "10000110010", "11000010010", "11001010000", "11110111010", "11000010100", "10001111010", "10100111100", "10010111100", "10010011110", "10111100100", "10011110100", "10011110010", "11110100100", "11110010100", "11110010010", "11011011110", "11011110110", "11110110110", "10101111000", "10100011110", "10001011110", "10111101000", "10111100010", "11110101000", "11110100010", "10111011110", "10111101110", "11101011110", "11110101110", "11010000100", "11010010000", "11010011100"],ETQ_C128_STOP="1100011101011";
 function etqBits(cod){
-  var c=String(cod==null?"":cod).replace(/\D/g,"");
-  if(c.length===12)c="0"+c;
-  if(c.length!==13)return null;
-  var par=ETQ_PAR[+c.charAt(0)],b="101",i;
-  for(i=1;i<=6;i++)b+=(par.charAt(i-1)==="L"?ETQ_L:ETQ_G)[+c.charAt(i)];
-  b+="01010";
-  for(i=7;i<=12;i++)b+=ETQ_R[+c.charAt(i)];
-  return b+"101"}
+  var c=String(cod==null?"":cod).replace(/\D/g,""),v=[],i,b="";
+  if(!c.length)return null;
+  if(c.length%2===0){v.push(105);for(i=0;i<c.length;i+=2)v.push(+c.substr(i,2))}
+  else{v.push(104);for(i=0;i<c.length;i++)v.push(c.charCodeAt(i)-32)}
+  var suma=v[0];for(i=1;i<v.length;i++)suma+=i*v[i];
+  v.push(suma%103);
+  v.forEach(function(q){b+=ETQ_C128[q]});
+  return b+ETQ_C128_STOP}
 function etqMon(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
 /* Vigencia Como En El Reporte: «Vigencia del 14 al 24 de Diciembre del 2026» */
 function etqVig(ini,fin){
@@ -12126,33 +12136,39 @@ function etqVig(ini,fin){
   if(y1===y2&&m1===m2)return "Vigencia del "+d1+" al "+d2+" de "+ETQ_MES[m2]+" del "+y2;
   if(y1===y2)return "Vigencia del "+d1+" de "+ETQ_MES[m1]+" al "+d2+" de "+ETQ_MES[m2]+" del "+y2;
   return "Vigencia del "+d1+" de "+ETQ_MES[m1]+" del "+y1+" al "+d2+" de "+ETQ_MES[m2]+" del "+y2}
+/* Texto Con Tamaño Y Espaciado Entre Letras Medidos Contra La Hoja De Oracle */
+function etqT(doc,t,x,y,size,style,cs,opt){
+  doc.setFont("helvetica",style);doc.setFontSize(size);doc.setCharSpace(cs||0);
+  doc.text(t,x,y,opt||{});doc.setCharSpace(0)}
+/* Precio: El "$" Va Más Chico Que Los Dígitos, Como En La Hoja De Oracle */
+function etqPrecio(doc,x,n,xDol,yDol,yDig){
+  var dig=etqMon(n).slice(1);
+  etqT(doc,"$",x+xDol,yDol,14.5,"bold",0);
+  etqT(doc,dig,x+xDol+8.3,yDig,20,"bold",-1.05)}
 /* Dibuja Una Etiqueta Con Esquina Superior Izquierda En (x,y), en puntos */
 function etqDibuja(doc,x,y,L){
   var W=218,bits=etqBits(L.upc),s=8,m,i;
   doc.setTextColor(0,0,0);
   doc.setFont("helvetica","bold");doc.setFontSize(s);
   while(s>4.5&&doc.getTextWidth(L.nombre)>W-6){s-=0.25;doc.setFontSize(s)}
-  doc.text(L.nombre,x,y+7);
-  doc.setFont("helvetica","normal");doc.setFontSize(8);
-  doc.text(L.sku,x+174,y+17,{align:"right"});
-  doc.text(String(L.upc||""),x,y+38);
+  etqT(doc,L.nombre,x,y+7.2,s,"bold",0);
+  etqT(doc,L.sku,x+173.7,y+17,8,"normal",0,{align:"right"});
+  etqT(doc,String(L.upc||""),x,y+38.8,8.5,"normal",0);
   if(bits){
-    m=74/95;doc.setFillColor(0,0,0);
-    for(i=0;i<bits.length;i++)if(bits.charAt(i)==="1")doc.rect(x+2+i*m,y+40,m+0.02,11,"F")}
+    m=71.3/101;doc.setFillColor(0,0,0);
+    for(i=0;i<bits.length;i++)if(bits.charAt(i)==="1"){
+      var j=i;while(j<bits.length&&bits.charAt(j)==="1")j++;
+      doc.rect(x+2+i*m,y+41,(j-i)*m,9,"F");i=j-1}}
   if(L.promo){
-    doc.setFont("helvetica","normal");doc.setFontSize(6);
-    doc.splitTextToSize(L.vig,84).slice(0,2).forEach(function(ln,k){doc.text(ln,x,y+56+k*6)});
-    doc.setFont("helvetica","bold");doc.setFontSize(9);
-    doc.text("de: "+etqMon(L.de),x+89,y+38);
-    doc.setFontSize(12);doc.text("a:",x+84,y+60);
-    doc.setFontSize(18);doc.text(etqMon(L.a),x+95,y+60);
-    doc.setFont("helvetica","normal");doc.setFontSize(6);doc.text("Precio Contado",x+89,y+69)}
+    doc.setFont("helvetica","normal");doc.setFontSize(5);
+    doc.splitTextToSize(L.vig,80).slice(0,2).forEach(function(ln,k){etqT(doc,ln,x,y+55.8+k*5.8,5,"normal",0)});
+    etqT(doc,"de:",x+89.9,y+38.3,8,"bold",0);
+    etqT(doc,etqMon(L.de),x+103.9,y+38,9.3,"bold",0);
+    etqT(doc,"a:",x+84.2,y+58.8,9,"bold",0);
+    etqPrecio(doc,x,L.a,94.7,y+59.45,y+59.55);
+    etqT(doc,"Precio Contado",x+89.9,y+69.5,6,"normal",0)}
   else{
-    doc.setFont("helvetica","bold");doc.setFontSize(18);
-    var t=etqMon(L.precio),ancho=doc.getTextWidth(t);
-    doc.text(t,x+90,y+54);
-    doc.setFont("helvetica","normal");doc.setFontSize(6);
-    doc.text("EA",x+90+ancho/2,y+64,{align:"center"})}}
+    etqPrecio(doc,x,L.precio,89.9,y+54.15,y+54.25)}}
 /* Arma El PDF: Una Hoja Por Cada 18 Etiquetas; Los Lugares Sobrantes Quedan En Blanco */
 function etqHoja(JS,items){
   var doc=new JS({orientation:"landscape",unit:"pt",format:"letter"}),g=ETQ_GRID;
@@ -12168,7 +12184,7 @@ function etqFilas(){
     if(x.h)return;
     var r=filaDeSku(x.s);if(!r)return;
     var p=PRM[x.s]&&PRM[x.s].f>=hoy?PRM[x.s]:null,
-      it={sku:x.s,nombre:String(r[1]||"").toUpperCase(),upc:r[7]||"",promo:!!p};
+      it={sku:x.s,nombre:etqAbrev(r[1]),upc:r[7]||"",promo:!!p};
     if(p){it.de=p.a!=null?p.a:r[8];it.a=p.n;it.vig=etqVig(p.i,p.f)}
     else it.precio=r[6];
     for(var k=0;k<(x.n||1);k++)(p?pro:reg).push(it)});
