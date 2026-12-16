@@ -1384,6 +1384,7 @@ th .sm{display:none}
   <div class="etq-cont">
     <span class="n" id="etq-n"></span>
     <button type="button" class="p-btn chico ojo" id="etq-ojo" aria-pressed="false" title="Cambia Entre Mostrar Todos Y Mostrar Pendientes"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ojo-a"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><g class="ojo-c"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></g></svg><span class="ojo-t">Mostrar Todos</span></button>
+    <button type="button" class="p-btn chico" id="etq-imprimir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7"/></svg>Imprimir</button>
     <button type="button" class="p-btn chico" id="etq-borrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar Lista</button>
   </div>
   <ul class="etq-lista" id="etq-lista" aria-label="Artículos Por Etiquetar"></ul>
@@ -12097,5 +12098,92 @@ $id("pop-volver").onclick=cerrarPop;
 $id("pop-sku").addEventListener("input",popVista);
 $id("pop-sku").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();popVista()}});
 document.querySelectorAll("#pop [data-tam]").forEach(function(b){b.addEventListener("click",function(){popPdf(b.getAttribute("data-tam"))})});
+</script>
+<script>
+/* ===== Imprimir Etiquetas: Hoja Carta Horizontal Con El Mismo Formato Que Oracle (Regular Y Promoción; Sin Línea Negra) ===== */
+var ETQ_L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],
+  ETQ_G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],
+  ETQ_R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"],
+  ETQ_PAR=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"],
+  ETQ_MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
+  ETQ_GRID={x0:106,dx:218,y0:38,dy:94.36,cols:3,porHoja:18};
+/* Patrón De Barras EAN-13 (UPC-A se trata como EAN-13 con 0 al frente); null si el código no es de 12 o 13 dígitos */
+function etqBits(cod){
+  var c=String(cod==null?"":cod).replace(/\D/g,"");
+  if(c.length===12)c="0"+c;
+  if(c.length!==13)return null;
+  var par=ETQ_PAR[+c.charAt(0)],b="101",i;
+  for(i=1;i<=6;i++)b+=(par.charAt(i-1)==="L"?ETQ_L:ETQ_G)[+c.charAt(i)];
+  b+="01010";
+  for(i=7;i<=12;i++)b+=ETQ_R[+c.charAt(i)];
+  return b+"101"}
+function etqMon(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+/* Vigencia Como En El Reporte: «Vigencia del 14 al 24 de Diciembre del 2026» */
+function etqVig(ini,fin){
+  if(!fin)return "";
+  var a=String(ini||fin).split("-"),b=String(fin).split("-");
+  var d1=+a[2],m1=+a[1]-1,y1=+a[0],d2=+b[2],m2=+b[1]-1,y2=+b[0];
+  if(y1===y2&&m1===m2)return "Vigencia del "+d1+" al "+d2+" de "+ETQ_MES[m2]+" del "+y2;
+  if(y1===y2)return "Vigencia del "+d1+" de "+ETQ_MES[m1]+" al "+d2+" de "+ETQ_MES[m2]+" del "+y2;
+  return "Vigencia del "+d1+" de "+ETQ_MES[m1]+" del "+y1+" al "+d2+" de "+ETQ_MES[m2]+" del "+y2}
+/* Dibuja Una Etiqueta Con Esquina Superior Izquierda En (x,y), en puntos */
+function etqDibuja(doc,x,y,L){
+  var W=218,bits=etqBits(L.upc),s=8,m,i;
+  doc.setTextColor(0,0,0);
+  doc.setFont("helvetica","bold");doc.setFontSize(s);
+  while(s>4.5&&doc.getTextWidth(L.nombre)>W-6){s-=0.25;doc.setFontSize(s)}
+  doc.text(L.nombre,x,y+7);
+  doc.setFont("helvetica","normal");doc.setFontSize(8);
+  doc.text(L.sku,x+174,y+17,{align:"right"});
+  doc.text(String(L.upc||""),x,y+38);
+  if(bits){
+    m=74/95;doc.setFillColor(0,0,0);
+    for(i=0;i<bits.length;i++)if(bits.charAt(i)==="1")doc.rect(x+2+i*m,y+40,m+0.02,11,"F")}
+  if(L.promo){
+    doc.setFont("helvetica","normal");doc.setFontSize(6);
+    doc.splitTextToSize(L.vig,84).slice(0,2).forEach(function(ln,k){doc.text(ln,x,y+56+k*6)});
+    doc.setFont("helvetica","bold");doc.setFontSize(9);
+    doc.text("de: "+etqMon(L.de),x+89,y+38);
+    doc.setFontSize(12);doc.text("a:",x+84,y+60);
+    doc.setFontSize(18);doc.text(etqMon(L.a),x+95,y+60);
+    doc.setFont("helvetica","normal");doc.setFontSize(6);doc.text("Precio Contado",x+89,y+69)}
+  else{
+    doc.setFont("helvetica","bold");doc.setFontSize(18);
+    var t=etqMon(L.precio),ancho=doc.getTextWidth(t);
+    doc.text(t,x+90,y+54);
+    doc.setFont("helvetica","normal");doc.setFontSize(6);
+    doc.text("EA",x+90+ancho/2,y+64,{align:"center"})}}
+/* Arma El PDF: Una Hoja Por Cada 18 Etiquetas; Los Lugares Sobrantes Quedan En Blanco */
+function etqHoja(JS,items){
+  var doc=new JS({orientation:"landscape",unit:"pt",format:"letter"}),g=ETQ_GRID;
+  items.forEach(function(it,k){
+    var p=k%g.porHoja;
+    if(k>0&&p===0)doc.addPage("letter","landscape");
+    etqDibuja(doc,g.x0+(p%g.cols)*g.dx,g.y0+Math.floor(p/g.cols)*g.dy,it)});
+  return doc}
+/* Etiquetas Pendientes De La Lista De Hoy (Con Sus Copias), Separadas En Regulares Y De Promoción Activa */
+function etqFilas(){
+  var hoy=hoyMX(),reg=[],pro=[];
+  ETQ.l.forEach(function(x){
+    if(x.h)return;
+    var r=filaDeSku(x.s);if(!r)return;
+    var p=PRM[x.s]&&PRM[x.s].f>=hoy?PRM[x.s]:null,
+      it={sku:x.s,nombre:String(r[1]||"").toUpperCase(),upc:r[7]||"",promo:!!p};
+    if(p){it.de=p.a!=null?p.a:r[8];it.a=p.n;it.vig=etqVig(p.i,p.f)}
+    else it.precio=r[6];
+    for(var k=0;k<(x.n||1);k++)(p?pro:reg).push(it)});
+  return {reg:reg,pro:pro}}
+function etqImprimir(){
+  if(ETQ.f!==hoyMX())etqCarga();
+  var f=etqFilas();
+  if(!f.reg.length&&!f.pro.length){etqMsg("No Hay Etiquetas Pendientes Para Imprimir","err");return}
+  etqMsg("Preparando Las Etiquetas…");
+  popLib().then(function(JS){
+    var txt=[];
+    if(f.reg.length){etqHoja(JS,f.reg).save("etiquetas-regulares.pdf");txt.push(f.reg.length+" Regulares")}
+    if(f.pro.length){setTimeout(function(){etqHoja(JS,f.pro).save("etiquetas-promocion.pdf")},700);txt.push(f.pro.length+" De Promoción")}
+    etqMsg("✓ Listo: "+txt.join(" · "),"ok")
+  }).catch(function(e){etqMsg("✗ No Se Pudieron Generar Las Etiquetas: "+(e&&e.message||"error"),"err")})}
+$id("etq-imprimir").addEventListener("click",etqImprimir);
 </script>
 </body></html>
