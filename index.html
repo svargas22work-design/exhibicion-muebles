@@ -12155,7 +12155,7 @@ function etqDibuja(doc,x,y,L){
   etqT(doc,L.sku,x+173.7,y+17,8,"normal",0,{align:"right"});
   etqT(doc,String(L.upc||""),x,y+38.8,8.5,"normal",0);
   if(bits){
-    m=71.3/101;doc.setFillColor(0,0,0);
+    m=71.3/bits.length;doc.setFillColor(0,0,0);
     for(i=0;i<bits.length;i++)if(bits.charAt(i)==="1"){
       var j=i;while(j<bits.length&&bits.charAt(j)==="1")j++;
       doc.rect(x+2+i*m,y+41,(j-i)*m,9,"F");i=j-1}}
