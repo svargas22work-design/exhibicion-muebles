@@ -247,13 +247,19 @@ body:has(.scn:not([hidden])) .nav106{display:none}
 .etq-msg.ok{border-left-color:var(--azul)}
 .etq-msg.err{border-left-color:var(--rojo);background:var(--tinte-solido)}
 .etq-lista{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.etq-it{display:grid;grid-template-columns:auto 60px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linea);border-radius:16px;background:var(--blanco);transition:opacity var(--dur-medio),background var(--dur-medio)}
+.etq-it{display:grid;grid-template-columns:auto 60px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--linea);border-radius:16px;background:var(--blanco);transition:opacity var(--dur-medio),background var(--dur-medio)}
 .etq-it .th{margin:0}
 .etq-it .ph{width:60px;height:60px;border:1px dashed var(--linea);border-radius:14px}
 .etq-it .t{display:block;min-width:0;color:var(--tinta);font:500 14.5px/1.35 var(--sans)}
 .etq-it .m{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:4px}
 .etq-it .pr{font:700 15px var(--sans);font-variant-numeric:tabular-nums}
 .etq-it .upc{color:var(--gris);font:500 12px var(--sans);font-variant-numeric:tabular-nums}
+.etq-qty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;padding:7px 10px;border-radius:14px;background:var(--rojo);color:#fff;box-shadow:0 2px 8px rgba(213,44,51,.28)}
+.etq-qty small{font:700 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.etq-qty b{font:800 34px/1.05 var(--sans);font-variant-numeric:tabular-nums}
+.etq-qty.pulso{animation:etqPulso .9s var(--curva)}
+@keyframes etqPulso{0%{transform:scale(1)}25%{transform:scale(1.22)}55%{transform:scale(.95)}80%{transform:scale(1.06)}100%{transform:scale(1)}}
+.etq-it.hecha .etq-qty{background:var(--gris-cl);box-shadow:none}
 .etq-it.hecha{opacity:.55;background:var(--fondo)}
 .etq-it.hecha .t{text-decoration:line-through}
 .etq-it.nuevo{animation:etqNuevo 1.4s var(--curva)}
@@ -262,7 +268,7 @@ body:has(.scn:not([hidden])) .nav106{display:none}
 .etq-x:hover{background:var(--fondo);color:var(--rojo)}
 .etq-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .etq-vacio{padding:26px 16px;text-align:center;color:var(--gris);font:500 14px/1.5 var(--sans)}
-@media (max-width:420px){.etq-it{grid-template-columns:auto 52px minmax(0,1fr) auto;gap:9px;padding:9px}.etq-it .th,.etq-it .ph{width:52px;height:52px}}
+@media (max-width:420px){.etq-it{grid-template-columns:auto 52px minmax(0,1fr) auto auto;gap:9px;padding:9px}.etq-it .th,.etq-it .ph{width:52px;height:52px}}
 
 /* ---------- Precio Promocional Y Aviso De Finalización ---------- */
 .pr.pr-nuevo{color:var(--rojo-texto)}
@@ -465,6 +471,8 @@ tr.hecho td.d .t{background-size:100% 2px}
 /* Etiqueta de precio y descuentos enteros */
 .etq{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:fit-content;max-width:100%;margin-top:8px;padding:7px 11px;border:1.5px dashed var(--linea);border-radius:12px;background:var(--fondo)}
 .etq-n{color:var(--tinta);font:700 16px var(--sans);font-variant-numeric:tabular-nums}
+.etq-n .etq-total{display:inline-block;margin-left:6px;padding:4px 12px;border-radius:999px;background:var(--rojo);color:#fff;font:700 14px var(--sans)}
+.etq-n .etq-total b{color:#fff;font:800 20px var(--sans)}
 .etq-a{color:var(--gris);font-size:12px;text-decoration:line-through}
 .etq-p{padding:2px 8px;border:1px solid var(--linea);border-radius:99px;background:var(--blanco);color:var(--gris);font:700 12px var(--sans)}
 .etq-t{flex-basis:100%;color:var(--gris);font-size:11px;font-weight:600;letter-spacing:.02em}
@@ -10208,18 +10216,19 @@ function etqTecla(k){var max=ET.p==="s"?14:3;
   if(k==="c"){ET.v="";ET.pre=false;etqPantalla();return}
   if(k==="a"){if(ET.p==="c")etqPaso("s");return}
   if(k==="e")etqEnter()}
+function etqCab(pend,listas){var t=0;ETQ.l.forEach(function(x){if(!x.h)t+=(x.n||1)});$id("etq-n").innerHTML="<b>"+fmtN(pend)+"</b> "+(pend===1?"Pendiente":"Pendientes")+" · "+fmtN(listas)+" Listas · <span class=\"etq-total\"><b>"+fmtN(t)+"</b> Etiquetas Por Sacar</span>"}
 function etqPinta(destaca){
   if(ETQ.f!==hoyMX())etqCarga();
   var ul=$id("etq-lista");if(!ul)return;
   var pend=ETQ.l.filter(function(x){return !x.h}).length,tot=ETQ.l.length;
-  $id("etq-n").innerHTML="<b>"+fmtN(pend)+"</b> "+(pend===1?"Pendiente":"Pendientes")+" · "+fmtN(tot-pend)+" Listas";
+  etqCab(pend,tot-pend);
   var h="",k=0;
   ETQ.l.forEach(function(x){if(OJO.etq&&x.h)return;
     var r=filaDeSku(x.s);if(!r)return;k++;
     var nv=destaca&&destaca.indexOf(x.s)>-1;
     h+='<li class="etq-it'+(x.h?' hecha':'')+(nv?' nuevo':'')+'" data-s="'+x.s+'"><input class="chk" type="checkbox" data-s="'+x.s+'" aria-label="Etiqueta Lista '+x.s+'"'+(x.h?' checked':'')+'>'
      +(FOTOS[x.s]?'<img class="th" data-g="1" alt="Foto '+x.s+'" loading="lazy" decoding="async" width="60" height="60" onerror="this.remove()" src="img/'+x.s+'.jpg">':'<span class="ph"></span>')
-     +'<span class="t"><span class="sku">'+x.s+'</span> '+esc(r[1])+'<span class="m">'+(r[6]!=null?precHTML(r):'')+(r[7]?'<span class="upc">UPC '+esc(r[7])+'</span>':'')+'<span class="upc">Etiquetas: <b>'+(x.n||1)+'</b></span></span></span>'
+     +'<span class="t"><span class="sku">'+x.s+'</span> '+esc(r[1])+'<span class="m">'+(r[6]!=null?precHTML(r):'')+(r[7]?'<span class="upc">UPC '+esc(r[7])+'</span>':'')+'</span></span>'+'<span class="etq-qty'+(nv?' pulso':'')+'"><small>Etiquetas</small><b>'+(x.n||1)+'</b></span>'
      +'<button type="button" class="etq-x" data-q="'+x.s+'" aria-label="Quitar '+x.s+' De La Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></li>'});
   ul.innerHTML=h||'<li class="etq-vacio">'+(tot?"No Hay Pendientes. Toca el ojito Para Ver Todas.":"Todavía No Hay Artículos. Escanea El Código De Barras O Escribe El SKU.")+'</li>'}
 function abrirEtq(){["inv","calc"].forEach(function(k){var c=$id(k);if(c&&!c.hidden)c.hidden=true});
@@ -10234,7 +10243,7 @@ $id("etq-ojo").addEventListener("click",function(){ojoTog("etq",function(){etqPi
 $id("etq-borrar").addEventListener("click",function(){if(!ETQ.l.length)return;if(!confirm("¿Borrar Toda La Lista De Etiquetas?"))return;ETQ.l=[];etqGuarda();etqMsg("");etqPinta();try{HOOK_INI&&HOOK_INI()}catch(e){}});
 $id("etq-lista").addEventListener("change",function(e){var c=e.target.closest&&e.target.closest("input.chk");if(!c)return;var sk=c.getAttribute("data-s");
   ETQ.l.forEach(function(x){if(x.s===sk)x.h=c.checked?1:0});etqGuarda();var li=c.closest(".etq-it");if(li)li.classList.toggle("hecha",c.checked);
-  var pend=ETQ.l.filter(function(x){return !x.h}).length;$id("etq-n").innerHTML="<b>"+fmtN(pend)+"</b> "+(pend===1?"Pendiente":"Pendientes")+" · "+fmtN(ETQ.l.length-pend)+" Listas";
+  var pend=ETQ.l.filter(function(x){return !x.h}).length;etqCab(pend,ETQ.l.length-pend);
   if(OJO.etq&&c.checked)ojoQuita(function(){etqPinta()});try{HOOK_INI&&HOOK_INI()}catch(x){}});
 $id("etq-lista").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-q]");if(!b)return;var sk=b.getAttribute("data-q");
   ETQ.l=ETQ.l.filter(function(x){return x.s!==sk});etqGuarda();etqPinta();try{HOOK_INI&&HOOK_INI()}catch(x){}});
