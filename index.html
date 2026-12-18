@@ -10020,10 +10020,11 @@ function ponerTot(o){if(!o||!o.s)return;TT=o;TOT={};OCU=null;
 try{ponerTot(JSON.parse(localStorage.getItem(TKEY)||"null"))}catch(e){}
 try{aplicarPrecios();armarPD()}catch(e){}
 function enTot(s){return !TOT||!!TOT[s]}
-function pItems(){return PD?PD.i.filter(function(x){return enTot(x[0])}):[]}
-function cItems(){return PC?PC.i.filter(function(x){return enTot(x.s)}):[]}
+/* Los Reportes Muestran Todos Sus SKU (aunque no estén en Muebles Tienda) */
+function pItems(){return PD?PD.i:[]}
+function cItems(){return PC?PC.i:[]}
 function fueraTot(skus){return TOT?skus.filter(function(s){return !TOT[s]}).length:-1}
-function avisoTot(n){return n<0?" Aún No Hay Muebles Tienda: Se Muestran Todos (Toca «Subir Muebles Tienda»).":(n?" "+n+" No Están En Muebles Tienda Y No Se Muestran.":"")}
+function avisoTot(n){return n<0?" Aún No Hay Muebles Tienda: Se Muestran Todos (Toca «Subir Muebles Tienda»).":(n?" "+n+" No Están En Muebles Tienda: Aparecen Sin Imagen.":"")}
 function pintarTot(){document.querySelectorAll("[data-tot-et]").forEach(function(e){e.classList.toggle("falta",!TT);
   if(TT)e.innerHTML="Muebles Tienda: <b>"+Object.keys(TOT).length.toLocaleString("es-MX")+" SKU</b>"+(TT.f?" · Del "+esc(TT.f):"")+" · Solo Se Muestran Los Que Estén Ahí.";
   else e.textContent="Falta Subir Muebles Tienda (Botón En El Inicio): Por Ahora Se Muestran Todos Los SKU."});
