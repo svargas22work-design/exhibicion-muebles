@@ -273,6 +273,7 @@ body:has(.scn:not([hidden])) .nav106{display:none}
 /* ---------- Precio Promocional Y Aviso De Finalización ---------- */
 .pr.pr-nuevo{color:var(--rojo-texto)}
 .pr-reg{color:var(--gris);font:600 15px var(--sans);text-decoration:line-through}
+.vig{display:block;margin-top:4px;color:var(--tinta);font:600 13px/1.35 var(--sans)}
 .chip-promo{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--naranja);color:var(--sobre-naranja,#fff);font:700 12px var(--sans);letter-spacing:.04em;text-transform:uppercase}
 .ini-aviso{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:12px 0 4px;padding:14px 18px;border:0;border-radius:16px;background:var(--rojo);color:#fff;font:700 15px var(--sans);text-align:left;cursor:pointer;touch-action:manipulation}
 .ini-aviso b{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:99px;background:#fff;color:var(--rojo);font:800 15px var(--sans)}
@@ -9239,7 +9240,8 @@ function ojoTog(k,f){OJO[k]=!OJO[k];try{localStorage.setItem("ojo",JSON.stringif
 function ojoQuita(f){setTimeout(f,380)}
 var DALL=D.slice(),OCU=null;
 /* ===== Precio Y UPC Por SKU ===== */
-var FMTP=null;function precHTML(r){return r[8]!=null&&r[8]!==r[6]?'<b class="pr pr-nuevo">'+fmtP(r[6])+'</b><s class="pr-reg">'+fmtP(r[8])+'</s><span class="chip-promo">Promo</span>':'<b class="pr">'+fmtP(r[6])+'</b>'}
+var FMTP=null;function vigHTML(s){var t=popVigencia(popDatos(s)||{});return t?'<span class="vig">'+esc(t)+'</span>':''}
+function precHTML(r){return r[8]!=null&&r[8]!==r[6]?'<b class="pr pr-nuevo">'+fmtP(r[6])+'</b><s class="pr-reg">'+fmtP(r[8])+'</s><span class="chip-promo">Promo</span>'+vigHTML(r[0]):'<b class="pr">'+fmtP(r[6])+'</b>'}
 function fmtP(n){try{if(!FMTP)FMTP=new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"});return FMTP.format(n)}catch(e){return "$"+Number(n).toFixed(2)}}
 function soloDig(t){return String(t==null?"":t).replace(/\D/g,"")}
 /* ¿El Dígito Verificador Cuadra? (EAN-8, UPC-A, EAN-13, GTIN-14) */
@@ -9412,7 +9414,7 @@ function foto(img){if(document.querySelector(".zoom"))return;
   var g=new Image();g.className="zoom-img";g.alt=img.alt;g.src=src0;z.appendChild(g);
   var gu=src0.replace(/img\/(?:m\/)?([^\/?#]+\.jpg)/,"img/g/$1");
   if(gu!==g.src){var gr=new Image();gr.onload=function(){g.src=gu};gr.src=gu}
-  if(sku){var c=document.createElement("div"),ra=filaDeSku(sku);c.className="zoom-pie";c.innerHTML='<span class="sku">'+sku+'</span>'+(des?esc(des.textContent):"")+(ra&&(ra[6]!=null||ra[7])?'<span class="z-meta">'+(ra[6]!=null?(ra[8]!=null&&ra[8]!==ra[6]?'<b>'+fmtP(ra[6])+'</b><s class="pr-reg">'+fmtP(ra[8])+'</s><span class="chip-promo">Promo</span>':'<b>'+fmtP(ra[6])+'</b>'):'')+(ra[7]?'<span>UPC '+esc(ra[7])+'</span>':'')+'</span>':'');z.appendChild(c)}
+  if(sku){var c=document.createElement("div"),ra=filaDeSku(sku);c.className="zoom-pie";c.innerHTML='<span class="sku">'+sku+'</span>'+(des?esc(des.textContent):"")+(ra&&(ra[6]!=null||ra[7])?'<span class="z-meta">'+(ra[6]!=null?(ra[8]!=null&&ra[8]!==ra[6]?'<b>'+fmtP(ra[6])+'</b><s class="pr-reg">'+fmtP(ra[8])+'</s><span class="chip-promo">Promo</span>'+vigHTML(ra[0]):'<b>'+fmtP(ra[6])+'</b>'):'')+(ra[7]?'<span>UPC '+esc(ra[7])+'</span>':'')+'</span>':'');z.appendChild(c)}
   var listo=g.decode?g.decode().catch(function(){}):Promise.resolve();
   listo.then(function(){document.body.appendChild(z);
     function desde(){var r=img.getBoundingClientRect(),f=g.getBoundingClientRect();if(!f.width||!r.width)return "none";
