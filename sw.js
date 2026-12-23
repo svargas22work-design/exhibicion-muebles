@@ -1,7 +1,7 @@
 /* Service worker: la página se pide primero a la red (para ver cambios al instante); si la red tarda más de 3.5 s
    o no hay conexión, se abre la última copia guardada y la nueva se guarda en segundo plano para la siguiente vez.
    Miniaturas y fuentes se guardan al usarlas (la caché de fotos conserva su nombre para no volver a descargarlas). */
-const V="v12",PAG="pagina-"+V,FOT="fotos-v6",FUE="fuentes-v1",ESPERA=3500;
+const V="v13",PAG="pagina-"+V,FOT="fotos-v6",FUE="fuentes-v1",ESPERA=3500;
 const FUENTES=["400","500","600","700"].map(w=>"fonts/poppins-"+w+".woff2");
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(Promise.all([
   caches.open(PAG).then(c=>c.addAll(["./","icon-192.png"])).catch(()=>{}),
