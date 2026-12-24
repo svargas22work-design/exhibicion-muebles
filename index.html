@@ -669,6 +669,10 @@ tr.hecho .etq,tr.hecho .ent-tag{opacity:.45}
 .pg-gond.g .pg-it.fi .pg-fc .pg-mas,.pg-gond.g .pg-it.vt .pg-fc .pg-mas{right:50%;margin-right:-9px;bottom:3px;width:18px;height:18px;font-size:14px}
 .pg-gond.g .pg-it.fi .pg-fc .pg-mas svg{width:9px;height:9px}
 .pg-gond.g .pg-et{bottom:4px}
+/* Punto Rojo Con El Número De Frentes: Arriba A La Derecha; En Lugares Angostos, Debajo Del ✓ */
+.pg-nf{position:absolute;top:3px;right:3px;z-index:3;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rojo);color:#fff;font:700 12px/1 var(--sans);box-shadow:0 0 0 1.5px #fff,0 1px 4px rgba(0,0,0,.3);pointer-events:none}
+.pg-gond.g .pg-it.vt .pg-nf{top:24px;right:50%;margin-right:-9px;width:18px;height:18px;font-size:10.5px}
+.pg-gond.g .pg-it.hecho .pg-nf{opacity:.4}
 .pg-gond.g .pg-it.sm .pg-et{font-size:10px;padding:2px 2px}
 .pg-gond.g .pg-it.vt .pg-et{top:auto;bottom:4px;left:50%;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;padding:4px 2px;font-size:10.5px;max-height:calc(var(--lb) - 6px)}
 .pg-gond.g .pg-it.vt .pg-ck{left:50%;margin-left:-9px;width:18px;height:18px;top:3px}
@@ -691,7 +695,7 @@ tr.hecho .etq,tr.hecho .ent-tag{opacity:.45}
 .pll-it .tx{min-width:0}
 .pll-it .tx b{display:inline-block;padding:2px 7px;border:1px solid var(--linea);border-radius:7px;background:var(--sku-bg);color:var(--tinta);font:600 12.5px var(--mono)}
 .pll-it .tx span{display:block;margin-top:4px;color:var(--tinta);font-size:13.5px;line-height:1.3}
-.pll-it .qq{padding:3px 10px;border-radius:99px;background:var(--rojo);color:#fff;font:700 13px var(--sans);white-space:nowrap}
+.pll-it .qq{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rojo);color:#fff;font:700 13px var(--sans)}
 .pll-it .pg-ck{position:static;width:26px;height:26px;box-shadow:none}
 .pll-it.hecho .tx,.pll-it.hecho img,.pll-it.hecho .qq{opacity:.4}
 .pll-it.hecho .tx span{text-decoration:line-through}
@@ -10780,7 +10784,7 @@ function plCajaH(pl,b,foto){var a=b.a,sku=a[0],n=a[1]||1,k=plKey(pl,sku),hk=!!PL
     st="left:"+r1(b.x)+"px;top:"+r1(b.y)+"px;width:"+r1(b.w)+"px;height:"+r1(b.h)+"px;--lb:"+b.lb+"px";
   return '<div class="pg-it'+(hk?' hecho':'')+cl+'" data-s="'+sku+'"'+(sis.length?' data-si="'+sis.join(" ")+'"':'')+' data-k="'+esc(k)+'" style="'+st+'" title="'+esc((r?r[1]:(PLNOM[sku]||sku))+(n>1?" · "+n+" Frentes":""))+'"><div class="pg-st">'
     +(q0===0?'<input class="chk pg-ck" type="checkbox" data-k="'+esc(k)+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'>':'')
-    +'<div class="pg-fr" style="bottom:'+b.lb+'px">'+cel+'</div><span class="pg-et ch">'+sku+'</span></div></div>'}
+    +'<div class="pg-fr" style="bottom:'+b.lb+'px">'+cel+'</div><span class="pg-et ch">'+sku+'</span><span class="pg-nf" aria-label="'+n+(n===1?' Frente':' Frentes')+'">'+n+'</span></div></div>'}
 function plCajas(pl,filas,foto){
   var B=[],R=[],P=[],W=0,H=0,s,Q0=new Map(),qc={};
   /* Número De Frente De Cada Corrida (En Orden De Lectura): Así El Flex De Un Frente Siempre Es El Mismo */
@@ -10917,7 +10921,7 @@ function pintarPlano(anim){
         var imx=PLIM[plKey(pl,sku)];if(imx){h+=plImpFila(pl,sku,imx,x[1]);return}
         h+='<label class="pll-it pg-it'+(hk?' hecho':'')+'" data-s="'+sku+'" data-k="'+esc(plKey(pl,sku))+'">'+(src?'<img data-g="1" alt="Foto '+sku+'" loading="lazy" src="'+src+'">':'<span class="ph"></span>')
           +'<span class="tx"><b>'+sku+'</b>'+(fi.l?' <small style="color:var(--gris)">Nivel 2</small>':'')+'<span>'+plDesc(sku)+'</span>'+(plNFx(pl,sku)?'<small class="pll-de">'+plNFx(pl,sku)+' De '+plNFr(pl,sku)+' Frentes Con Flex O Implementación</small>':'')+'</span>'
-          +(x[1]?'<span class="qq">×'+x[1]+'</span>':'<span></span>')+'<input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'>'+plMas(pl,sku)+'</label>'})});
+          +'<span class="qq" aria-label="'+(x[1]||1)+((x[1]||1)===1?' Frente':' Frentes')+'">'+(x[1]||1)+'</span>'+'<input class="chk pg-ck" type="checkbox" data-k="'+esc(plKey(pl,sku))+'" aria-label="Marcar '+sku+'"'+(hk?' checked':'')+'>'+plMas(pl,sku)+'</label>'})});
     if(ult!==null)h+='</div>'}
   else{
     var C=plCajas(pl,filas,foto);
