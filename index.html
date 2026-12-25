@@ -919,8 +919,8 @@ tr.hecho .etq,tr.hecho .ent-tag{opacity:.45}
 @font-face{font-family:"PopPrev";font-weight:700;font-display:swap;src:url(fonts/Montserrat-Bold.ttf)}
 @font-face{font-family:"PopPrev";font-weight:800;font-display:swap;src:url(fonts/Montserrat-ExtraBold.ttf)}
 /* La Hoja Siempre Es Blanca Con Tinta Oscura, También En Modo Oscuro: Así Se Imprime */
-.p321-hoja{display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:min(100%,300px);aspect-ratio:612/792;margin:0 auto 4px;padding:14px 12px 10px;border-radius:8px;background:#fff;color:#1f1f1f;text-align:center;font-family:PopPrev,var(--sans);box-shadow:0 8px 24px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);container-type:inline-size}
-.p321-hoja .pz{font-size:max(9px,2.6cqw);font-weight:700}
+.p321-hoja{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:min(100%,300px);aspect-ratio:612/792;margin:0 auto 4px;padding:14px 12px 10px;border-radius:8px;background:#fff;color:#1f1f1f;text-align:center;font-family:PopPrev,var(--sans);box-shadow:0 8px 24px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);container-type:inline-size}
+.p321-hoja .pz{position:absolute;z-index:1;left:86.5%;top:13%;transform:translate(-50%,-50%);display:grid;place-content:center;width:16%;aspect-ratio:1;border-radius:50%;background:#e2445e;color:#fff;font-size:2.4cqw;font-weight:700;line-height:1.2}
 .p321-hoja img,.p321-hoja .sf{width:66%;height:36%;object-fit:contain}
 .p321-hoja .sf{display:grid;place-items:center;color:#999;font-size:12px}
 .p321-hoja .nom{font-size:5.6cqw;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1394,7 +1394,7 @@ th .sm{display:none}
     <div class="p321-pzs" role="group" aria-label="Piezas Que Quedan">
       <button type="button" data-pz="3" aria-pressed="false"><b>3</b><span>Tercera Pieza</span><em>50 %</em></button>
       <button type="button" data-pz="2" aria-pressed="false"><b>2</b><span>Segunda Pieza</span><em>60 %</em></button>
-      <button type="button" data-pz="1" aria-pressed="false"><b>1</b><span>Última Pieza</span><em>70 %</em></button>
+      <button type="button" data-pz="1" aria-pressed="false"><b>1</b><span>De Exhibición</span><em>70 %</em></button>
     </div>
     <div class="p321-campos">
       <div class="calc-campo"><label for="pop-desc">Descuento</label><div class="calc-in"><input id="pop-desc" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>%</span></div></div>
@@ -12257,7 +12257,7 @@ function popImg(src){return new Promise(function(res,rej){var im=new Image();im.
 function popSku(){var v=($id("pop-sku").value||"").replace(/\D/g,"");return v?("000000000"+v).slice(-9):null}
 function popMoneda(n){return "$"+Number(n).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+" MXN"}
 /* Datos Del SKU: Oferta Y Precio Anterior Salen De Cambio De Precios (PRM) Si Hay Vigencia; Si No, Del Precio Publicado */
-var POPMODO="oferta",POPPZ=0,POPSKU=null,POP_PZ={1:["Última Pieza",70],2:["Segunda Pieza",60],3:["Tercera Pieza",50]};
+var POPMODO="oferta",POPPZ=0,POPSKU=null,POP_PZ={1:["Artículo De Exhibición",70],2:["Segunda Pieza",60],3:["Tercera Pieza",50]};
 function popNum(id){var v=parseFloat(($id(id).value||"").replace(/[^0-9.]/g,""));return isFinite(v)?v:null}
 /* 3, 2, 1 (Descontinuados): Precio Antes = Precio Regular (Editable); Ahora = Antes Menos El Descuento; Vigencia = El Mes En Curso Completo */
 function popDatos321(s){
@@ -12270,7 +12270,7 @@ function popRegular(s){var r=s?filaDeSku(s):null,v=r?(r[8]!=null?r[8]:r[6]):null
 function popHoja321(d){
   if(!d)return "";
   var v=d.oferta!=null?d.oferta.toFixed(2).split("."):null,a=d.anterior!=null?d.anterior.toFixed(2).split("."):null;
-  return '<div class="p321-hoja" aria-label="Vista Previa Del Pop"><div class="pz">'+(d.pieza||"&nbsp;")+'</div>'
+  return '<div class="p321-hoja" aria-label="Vista Previa Del Pop">'+(d.pieza?'<div class="pz">'+(d.pieza==="Artículo De Exhibición"?"Artículo De<br>Exhibición":d.pieza.replace(" ","<br>"))+'</div>':'')
     +(d.foto?'<img alt="Foto '+d.s+'" src="'+d.foto+'">':'<div class="sf">Sin Foto</div>')
     +'<div class="nom">'+esc(d.nombre)+'</div><div class="sk">SKU: '+d.s+'</div>'
     +'<div class="ah">'+(v?'A:$'+Number(v[0]).toLocaleString("es-MX")+'<sup>.'+v[1]+'<br>MXN</sup>':'A:$—')+'</div>'
@@ -12354,9 +12354,13 @@ async function popDibuja(pdf,d,W,H){
   var bloques=[ih,hN,hS,hP,hA,hL].filter(function(x){return x>0}),suma=bloques.reduce(function(a,b){return a+b},0);
   var G=Math.max(8,(bot-top-suma)/(bloques.length-1)),y=top;
   /* 3, 2, 1: Qué Pieza Es, Muy Chiquito Hasta Arriba (Va En El Margen; No Mueve Lo Demás) */
-  if(d.pieza){pdf.setFont("PopBold","normal");pdf.setFontSize(10*W/612);pdf.setTextColor(31,31,31);pdf.text(d.pieza,W/2,H*0.034,{align:"center"})}
   /* Foto */
   if(im)pdf.addImage(im,"JPEG",(W-iw)/2,y,iw,ih);
+  /* 3, 2, 1: Circulito Del Mismo Rojo Del Precio, A La Derecha De La Foto (Encima De Ella; No Mueve Lo Demás) */
+  if(d.pieza){var cr=W*0.08,cx=W*0.865,cy=H*0.13,pal=d.pieza==="Artículo De Exhibición"?["Artículo De","Exhibición"]:d.pieza.split(" "),fc=cr*0.34;
+    pal.forEach(function(t){fc=Math.min(fc,popAjusta(pdf,t,"PopBold",cr*1.6))});
+    pdf.setFillColor(226,68,94);pdf.circle(cx,cy,cr,"F");pdf.setTextColor(255,255,255);pdf.setFont("PopBold","normal");pdf.setFontSize(fc);
+    pal.forEach(function(t,i){pdf.text(t,cx,cy+fc*(0.36+(i-(pal.length-1)/2)*1.2),{align:"center"})})}
   y+=ih+G;
   /* Nombre */
   pdf.setTextColor(31,31,31);pdf.setFont("PopBold","normal");pdf.setFontSize(fT);
