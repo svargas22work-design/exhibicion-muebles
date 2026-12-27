@@ -12323,10 +12323,7 @@ function popDatos(s){
   return d}
 function popFecha(iso){var p=iso.split("-");return {d:p[2],m:Number(p[1])-1,y:p[0]}}
 function popVigSegs(d){var S=function(t,n){return [t,n?"PopBold":"PopSemi"]};
-  if(d.ini&&d.fin){var a=popFecha(d.ini),b=popFecha(d.fin);
-    if(a.y===b.y&&a.m===b.m)return [S("Válido del "),S(a.d,1),S(" al "),S(b.d,1),S(" de "+POP_MES[b.m]+" "+b.y+".")];
-    return [S("Válido del "),S(a.d,1),S(" de "+POP_MES[a.m]+(a.y!==b.y?" "+a.y:"")+" al "),S(b.d,1),S(" de "+POP_MES[b.m]+" "+b.y+".")]}
-  if(d.fin){var f=popFecha(d.fin);return [S("Válido hasta el "),S(f.d,1),S(" de "+POP_MES[f.m]+" "+f.y+".")]}
+  if(d.fin){var f=popFecha(d.fin);return [S("Hasta el "),S(f.d,1),S(" de "+POP_MES[f.m]+" "+f.y+".")]} /* Solo La Fecha En Que Termina */
   return []}
 function popVigencia(d){return popVigSegs(d).map(function(x){return x[0]}).join("")}
 function popVista(){
