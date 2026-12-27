@@ -922,7 +922,12 @@ tr.hecho .etq,tr.hecho .ent-tag{opacity:.45}
 .p321-hoja{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:min(100%,300px);aspect-ratio:612/792;margin:0 auto 4px;padding:14px 12px 10px;border-radius:8px;background:#fff;color:#1f1f1f;text-align:center;font-family:PopPrev,var(--sans);box-shadow:0 8px 24px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);container-type:inline-size}
 .p321-hoja .pz{position:absolute;z-index:1;left:86.5%;top:13%;transform:translate(-50%,-50%);display:grid;place-content:center;width:16%;aspect-ratio:1;border-radius:50%;background:#e2445e;color:#fff;font-size:2.4cqw;font-weight:700;line-height:1.2}
 .p321-hoja img,.p321-hoja .sf{width:66%;height:36%;object-fit:contain}
-.p321-hoja .ec{text-align:center;font-size:3.6cqw;font-weight:600;line-height:1.35}.p321-hoja .ec b{font-size:4.6cqw;font-weight:700}
+.ec{display:flex;justify-content:center;gap:5%;width:100%;margin-top:8px}
+.ec span{display:flex;flex-direction:column;align-items:center;flex:0 1 46%;padding:6px 4px;border:2px solid #141414;border-radius:10px;background:#d62828;color:#fff;font-size:11px;font-weight:600;line-height:1.3;text-align:center}
+.ec span.ec2{border-color:#f2c400;background:#1c1c1c}
+.ec b{font-size:17px;font-weight:700;color:#fff}
+#pop-res .ec{grid-column:1/-1}
+.p321-hoja .ec{margin:0}.p321-hoja .ec span{flex-basis:38%;font-size:2.8cqw;padding:2.2cqw 1cqw}.p321-hoja .ec b{font-size:5cqw}
 .p321-hoja .sf{display:grid;place-items:center;color:#999;font-size:12px}
 .p321-hoja .nom{font-size:5.6cqw;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .p321-hoja .sk{font-size:3cqw;color:#3c3c3c}
@@ -12283,7 +12288,7 @@ function popHoja321(d){
     +'<div class="nom">'+esc(d.nombre)+'</div><div class="sk">SKU: '+d.s+'</div>'
     +'<div class="ah">'+(v?'A:$'+Number(v[0]).toLocaleString("es-MX")+'<sup>.'+v[1]+'<br>MXN</sup>':'A:$—')+'</div>'
     +'<div class="de">De: <s>'+(a?'$'+Number(a[0]).toLocaleString("es-MX")+'.'+a[1]+' MXN':'$—')+'</s></div>'
-    +(function(e){return e?'<div class="ec">Extracobertura<br><b>1 Año: '+ecMon(e.a1)+' · 2 Años: '+ecMon(e.a2)+'</b></div>':''})(popEC(d))
+    +popECCajas(popEC(d))
     +'<div class="ley">'+popVigSegs(d).map(function(x){return x[1]==="PopBold"?'<b>'+x[0]+'</b>':x[0]}).join("")+'<br>Promoción aplicable en tienda física, officedepot.com.mx.<br>Hasta agotar existencia. No acumulable con otras promociones y/o descuentos.</div></div>'}
 function popModo(m){POPMODO=m;var g=$id("pop-modo");g.style.setProperty("--k",m==="321"?1:0);
   [].forEach.call(g.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-modo")===m)});
@@ -12301,7 +12306,9 @@ function popLlevaEC(r){var c=r[3],n=String(r[1]||"").trim();
   if(c===45||c===46)return /^(aio|lap|laptop|tablet|galaxytab|ipad|iphone|apple iphone|macbook|moto|redmi|smsng galaxy [as]\d|2 en 1|cel)\b/i.test(n);
   return false}
 function popEC(d){var r=d?filaDeSku(d.s):null;if(!r||!popLlevaEC(r))return null;
-  var x=ecBuscar(d.anterior!=null?d.anterior:d.oferta);return x?{a1:x.a1.p,a2:x.a2.p}:null}
+  var x=ecBuscar(d.anterior!=null?d.anterior:d.oferta);/* Se Muestra En Cuánto Queda: Precio Que Se Paga (Con O Sin Descuento) Más La Cobertura */
+  return x&&d.oferta!=null?{t1:Number(d.oferta)+x.a1.p,t2:Number(d.oferta)+x.a2.p}:null}
+function popECCajas(e){return e?'<div class="ec"><span class="ec1">+1 Año De Cobertura<b>'+ecMon(e.t1,1)+'</b></span><span class="ec2">+2 Años De Cobertura<b>'+ecMon(e.t2,1)+'</b></span></div>':''}
 function popDatos(s){
   var r=filaDeSku(s);if(!r)return null;
   var p=PRM[s],vig=(p&&p.f>=hoyMX())?p:null;
@@ -12328,7 +12335,7 @@ function popVista(){
     (d.oferta!=null?'<b>'+(d.anterior!=null?'A: ':'')+popMoneda(d.oferta)+'</b>':'<span>Sin precio publicado</span>')+
     (d.anterior!=null?'<br><span>De: '+popMoneda(d.anterior)+'</span>':'')+
     (popVigencia(d)?'<br><span>'+esc(popVigencia(d))+'</span>':'')+
-    (function(e){return e?'<br><span>Extracobertura: 1 Año '+ecMon(e.a1)+' · 2 Años '+ecMon(e.a2)+'</span>':''})(popEC(d))+
+    popECCajas(popEC(d))+
     (d.foto?'':'<br><span>Sin foto: el PDF saldrá sin imagen.</span>')}
   $id("pop-res").innerHTML=h}
 function abrirPop(){["inv","calc","etq"].forEach(function(k){var c=$id(k);if(c&&!c.hidden)c.hidden=true});
@@ -12367,9 +12374,8 @@ async function popDibuja(pdf,d,W,H){
   var vs=popVigSegs(d),fV=vs.length?popAjusta(pdf,"Válido del 07 al 11 de diciembre 2026.","PopSemi",W*0.45):0;
   var c1="Promoción aplicable en tienda física, officedepot.com.mx.",c2="Hasta agotar existencia. No acumulable con otras promociones y/o descuentos.";
   var fC=Math.min(popAjusta(pdf,c1,"PopSemi",W*0.62),popAjusta(pdf,c2,"PopSemi",W*0.88));
-  /* Extracobertura: Dos Renglones Entre El Precio Anterior Y La Leyenda */
-  var ec=popEC(d),fE=0,fE2=0,hE=0,t2="";
-  if(ec){t2="1 Año: "+ecMon(ec.a1)+"   ·   2 Años: "+ecMon(ec.a2);fE=popAjusta(pdf,"Extracobertura","PopSemi",W*0.2);fE2=popTam(pdf,t2,"PopBold",W*0.74,W*0.62);hE=CAP*fE+1.45*fE2}
+  /* Extracobertura: Dos Recuadros (1 Año Rojo, 2 Años Negro) Con El Total A Pagar */
+  var ec=popEC(d),hE=ec?W*0.125:0;
   var dV=vs.length?1.5*fV:0,hL=(vs.length?CAP*fV+dV-fV*0:0)+(vs.length?0:CAP*fC)+1.4*fC;
   if(vs.length)hL=CAP*fV+1.45*fC+1.4*fC;
   /* Espacio Igual: Lo Que Sobra Entre La Foto Y El Final, Repartido En Partes Iguales */
@@ -12400,8 +12406,13 @@ async function popDibuja(pdf,d,W,H){
     var P2=[["De: ","PopBold",g],["$"+en2,"PopBold",g],["."+u[1]+" MXN","PopBold",g*0.6]],yy=y+hA,wt=popPartes(pdf,P2,W/2,yy,"c"),x0=W/2-wt/2;
     pdf.setFont("PopBold","normal");pdf.setFontSize(g);var wp=pdf.getTextWidth("De: ");
     pdf.setLineWidth(g*0.07);pdf.setDrawColor(31,31,31);pdf.line(x0+wp,yy-g*0.3,x0+wt,yy-g*0.3);y+=hA+G}
-  if(ec){pdf.setTextColor(60,60,60);pdf.setFont("PopSemi","normal");pdf.setFontSize(fE);pdf.text("Extracobertura",W/2,y+CAP*fE,{align:"center"});
-    pdf.setTextColor(31,31,31);pdf.setFont("PopBold","normal");pdf.setFontSize(fE2);pdf.text(t2,W/2,y+CAP*fE+1.45*fE2,{align:"center"});y+=hE+G}
+  if(ec){var bw2=W*0.38,sep=W*0.05,bx=(W-2*bw2-sep)/2,lw=W*0.006;
+    [["+1 Año De Cobertura",ec.t1,[214,40,40],[20,20,20]],["+2 Años De Cobertura",ec.t2,[28,28,28],[242,196,0]]].forEach(function(c,i){
+      var x=bx+i*(bw2+sep),t=ecMon(c[1],1),f1=popTam(pdf,c[0],"PopSemi",bw2*0.86,0),f2=popTam(pdf,t,"PopBold",bw2*0.8,bw2*0.68);
+      pdf.setFillColor(c[2][0],c[2][1],c[2][2]);pdf.setDrawColor(c[3][0],c[3][1],c[3][2]);pdf.setLineWidth(lw);pdf.roundedRect(x,y,bw2,hE,W*0.022,W*0.022,"FD");
+      pdf.setTextColor(255,255,255);pdf.setFont("PopSemi","normal");pdf.setFontSize(f1*0.9);pdf.text(c[0],x+bw2/2,y+hE*0.34,{align:"center"});
+      pdf.setFont("PopBold","normal");pdf.setFontSize(f2);pdf.text(t,x+bw2/2,y+hE*0.78,{align:"center"})});
+    y+=hE+G}
   /* Leyenda Al Final */
   pdf.setTextColor(31,31,31);var yl=y;
   if(vs.length){popPartes(pdf,vs.map(function(p){return [p[0],p[1],fV]}),W/2,yl+CAP*fV,"c");yl+=CAP*fV}
