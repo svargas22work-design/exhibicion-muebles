@@ -10493,7 +10493,7 @@ function etqPinta(destaca){
     var r=filaDeSku(x.s);if(!r)return;k++;
     var nv=destaca&&destaca.indexOf(x.s)>-1;
     h+='<li class="etq-it'+(x.h?' hecha':'')+(nv?' nuevo':'')+'" data-s="'+x.s+'"><input class="chk" type="checkbox" data-s="'+x.s+'" aria-label="Etiqueta Lista '+x.s+'"'+(x.h?' checked':'')+'>'
-     +(FOTOS[x.s]?'<img class="th" data-g="1" alt="Foto '+x.s+'" loading="lazy" decoding="async" width="60" height="60" onerror="this.remove()" src="img/'+x.s+'.jpg">':'<span class="ph"></span>')
+     +(FOTOS[x.s]?'<img class="th" data-g="1" data-si="'+x.s+'" alt="Foto '+x.s+'" loading="lazy" decoding="async" width="60" height="60" onerror="this.remove()" src="img/'+x.s+'.jpg">':'<span class="ph"></span>')
      +'<span class="t"><span class="sku">'+x.s+'</span> '+esc(r[1])+'<span class="m">'+(r[6]!=null?precHTML(r):'')+(r[7]?'<span class="upc">UPC '+esc(r[7])+'</span>':'')+'</span></span>'+'<span class="etq-qty'+(nv?' pulso':'')+'"><small>Etiquetas</small><b>'+(x.n||1)+'</b></span>'
      +'<button type="button" class="etq-x" data-q="'+x.s+'" aria-label="Quitar '+x.s+' De La Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></li>'});
   ul.innerHTML=h||'<li class="etq-vacio">'+(tot?"No Hay Pendientes. Toca el ojito Para Ver Todas.":"Todavía No Hay Artículos. Escanea El Código De Barras O Escribe El SKU.")+'</li>'}
@@ -10511,7 +10511,7 @@ $id("etq-lista").addEventListener("change",function(e){var c=e.target.closest&&e
   ETQ.l.forEach(function(x){if(x.s===sk)x.h=c.checked?1:0});etqGuarda();var li=c.closest(".etq-it");if(li)li.classList.toggle("hecha",c.checked);
   var pend=ETQ.l.filter(function(x){return !x.h}).length;etqCab(pend,ETQ.l.length-pend);
   if(OJO.etq&&c.checked)ojoQuita(function(){etqPinta()});try{HOOK_INI&&HOOK_INI()}catch(x){}});
-$id("etq-lista").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-q]");if(!b)return;var sk=b.getAttribute("data-q");
+$id("etq-lista").addEventListener("click",function(e){var t=e.target;if(t.getAttribute&&t.getAttribute("data-g")){foto(t);return}var b=e.target.closest&&e.target.closest("button[data-q]");if(!b)return;var sk=b.getAttribute("data-q");
   ETQ.l=ETQ.l.filter(function(x){return x.s!==sk});etqGuarda();etqPinta();try{HOOK_INI&&HOOK_INI()}catch(x){}});
 /* Escáner De Mano O Teclado De La Computadora: Números, Enter, Retroceso Y Suprimir */
 document.addEventListener("keydown",function(e){var c=$id("etq");if(!c||c.hidden||e.ctrlKey||e.metaKey||e.altKey||!$id("scn").hidden)return;
@@ -12362,7 +12362,7 @@ function popPartes(pdf,partes,x,y,al){/* partes: [[texto,fuente,tamaño],…] di
 async function popDibuja(pdf,d,W,H){
   /* Todos Los Bloques (Foto, Nombre, SKU, Precio, Precio Anterior Y Leyenda) Llevan El MISMO Espacio Entre Sí; La Leyenda Queda Al Final */
   var CAP=0.72,top=H*0.045,bot=H*0.965,ih=0,iw=0,im=null;
-  if(d.foto){try{im=await popImg(d.foto);var bw=W*0.66,bh=H*0.36,r=Math.min(bw/im.naturalWidth,bh/im.naturalHeight);iw=im.naturalWidth*r;ih=im.naturalHeight*r}catch(e){im=null}}
+  if(d.foto){try{im=await popImg(d.foto.replace("img/","img/g/")).catch(function(){return popImg(d.foto)});var bw=W*0.66,bh=H*0.36,r=Math.min(bw/im.naturalWidth,bh/im.naturalHeight);iw=im.naturalWidth*r;ih=im.naturalHeight*r}catch(e){im=null}}
   if(!im){ih=H*0.2}
   /* Tamaños */
   var fT=popAjusta(pdf,"Impresora Multifuncional HP","PopBold",W*0.82),nl;
