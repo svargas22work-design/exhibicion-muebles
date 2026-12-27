@@ -12411,7 +12411,7 @@ async function popDibuja(pdf,d,W,H){
   if(ec){var bw2=W*0.3,sep=W*0.035,bx=(W-2*bw2-sep)/2;
     [["+1 Año De Extracobertura",ec.p1,ec.t1,[214,40,40]],["+2 Años De Extracobertura",ec.p2,ec.t2,[28,28,28]]].forEach(function(c,i){
       var x=bx+i*(bw2+sep),cx=x+bw2/2,t=ecMon(c[2],1),
-        fc=popTam(pdf,"+2 Años De Extracobertura","PopSemi",bw2*0.72,0), /* Años Y Precio De La Cobertura: Pequeños */
+        fc=popTam(pdf,"+2 Años De Extracobertura","PopSemi",bw2*0.86,0), /* Años Y Precio De La Cobertura: Pequeños */
         ft=popTam(pdf,t,"PopBold",bw2*0.68,0); /* Total: Grande */
       pdf.setFillColor(c[3][0],c[3][1],c[3][2]);pdf.roundedRect(x,y,bw2,hE,W*0.016,W*0.016,"F");
       pdf.setTextColor(255,255,255);pdf.setFont("PopSemi","normal");pdf.setFontSize(fc);
