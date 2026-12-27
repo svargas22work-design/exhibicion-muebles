@@ -12313,7 +12313,7 @@ function popLlevaEC(r){var c=r[3],n=String(r[1]||"").trim();
 function popEC(d){var r=d?filaDeSku(d.s):null;if(!r||!popLlevaEC(r))return null;
   var x=ecBuscar(d.anterior!=null?d.anterior:d.oferta);/* Se Muestra En Cuánto Queda: Precio Que Se Paga (Con O Sin Descuento) Más La Cobertura */
   return x&&d.oferta!=null?{t1:Number(d.oferta)+x.a1.p,t2:Number(d.oferta)+x.a2.p,p1:x.a1.p,p2:x.a2.p}:null}
-function popECCajas(e){return e?'<div class="ec"><span class="ec1">+1 Año De Cobertura<i>Por '+ecMon(e.p1,1)+'</i><b>'+ecMon(e.t1,1)+'</b></span><span class="ec2">+2 Años De Cobertura<i>Por '+ecMon(e.p2,1)+'</i><b>'+ecMon(e.t2,1)+'</b></span></div>':''}
+function popECCajas(e){return e?'<div class="ec"><span class="ec1">+1 Año De Extracobertura<i>Por '+ecMon(e.p1,1)+'</i><b>'+ecMon(e.t1,1)+'</b></span><span class="ec2">+2 Años De Extracobertura<i>Por '+ecMon(e.p2,1)+'</i><b>'+ecMon(e.t2,1)+'</b></span></div>':''}
 function popDatos(s){
   var r=filaDeSku(s);if(!r)return null;
   var p=PRM[s],vig=(p&&p.f>=hoyMX())?p:null;
@@ -12409,9 +12409,9 @@ async function popDibuja(pdf,d,W,H){
     pdf.setFont("PopBold","normal");pdf.setFontSize(g);var wp=pdf.getTextWidth("De: ");
     pdf.setLineWidth(g*0.07);pdf.setDrawColor(31,31,31);pdf.line(x0+wp,yy-g*0.3,x0+wt,yy-g*0.3);y+=hA+G}
   if(ec){var bw2=W*0.3,sep=W*0.035,bx=(W-2*bw2-sep)/2;
-    [["+1 Año De Cobertura",ec.p1,ec.t1,[214,40,40]],["+2 Años De Cobertura",ec.p2,ec.t2,[28,28,28]]].forEach(function(c,i){
+    [["+1 Año De Extracobertura",ec.p1,ec.t1,[214,40,40]],["+2 Años De Extracobertura",ec.p2,ec.t2,[28,28,28]]].forEach(function(c,i){
       var x=bx+i*(bw2+sep),cx=x+bw2/2,t=ecMon(c[2],1),
-        fc=popTam(pdf,"+2 Años De Cobertura","PopSemi",bw2*0.72,0), /* Años Y Precio De La Cobertura: Pequeños */
+        fc=popTam(pdf,"+2 Años De Extracobertura","PopSemi",bw2*0.72,0), /* Años Y Precio De La Cobertura: Pequeños */
         ft=popTam(pdf,t,"PopBold",bw2*0.68,0); /* Total: Grande */
       pdf.setFillColor(c[3][0],c[3][1],c[3][2]);pdf.roundedRect(x,y,bw2,hE,W*0.016,W*0.016,"F");
       pdf.setTextColor(255,255,255);pdf.setFont("PopSemi","normal");pdf.setFontSize(fc);
