@@ -12298,9 +12298,14 @@ function popModo(m){POPMODO=m;var g=$id("pop-modo");g.style.setProperty("--k",m=
 function popPinta321(){
   var s=popSku(),d=s?popDatos321(s):null;
   $id("pop-hoja").innerHTML=popHoja321(d)}
-/* Extracobertura En El Pop: Solo Impresoras, Proyectores, Celulares, Tablets, Computadoras, Monitores, Pantallas (TV) Y Muebles. Se Calcula Sobre El Precio Original Sin Descuento */
+/* Extracobertura En El Pop: Solo Equipos, Electrónica, Electrodomésticos, Línea Blanca Y Muebles (Ver Las Reglas De Abajo). Se Calcula Sobre El Precio Original Sin Descuento */
 function popLlevaEC(r){var c=r[3],n=String(r[1]||"").trim();
-  if(c>=0&&c<=10)return true; /* Muebles: De Archiveros A Bancos (Sin Ventiladores, Calefactores Ni Lámparas) */
+  if(c===11||c===12||c===13)return true; /* Ventiladores, Calefactores Y Lámparas */
+  if(/^(no ?break|trituradora|teclado|(kit )?(mouse|teclado)(?! pad)|kit bocinas|aud[ií]|bocina|bafle|barra (de )?sonido|samsung galaxy buds|combo \w+ tecl|audio lineal|terminal|lector tarjetas clip|amazon echo|plotter cricut)/i.test(n))return true; /* No Break, Trituradoras, Teclados, Mouses, Audífonos, Bocinas, Terminales Bancarias, Alexa Y Cortadoras Cricut */
+  if((c===34||c===46)&&/^diadema/i.test(n))return true;
+  if((c===34||c===45||c===49)&&/^(cam |cám |c[aá]mara)/i.test(n))return true; /* Cámaras */
+  if(/^(cafetera|horno|aspiradora|hidrolavadora|enfriador|frigobar|refrigerador|dispensador agua|microondas|parrilla|hervidor|minisplit|lavadora|licuadora|freidora|calefactor)/i.test(n))return true; /* Electrodomésticos Y Línea Blanca */
+  if(c>=0&&c<=10)return true; /* Muebles: De Archiveros A Bancos */
   if(c===50)return /^(impresora|multifun)/i.test(n);
   if(c===47)return /^(tv|monitor|pantalla smart|proyector|proyect)\b/i.test(n);
   if(c===45||c===46)return /^(aio|lap|laptop|tablet|galaxytab|ipad|iphone|apple iphone|macbook|moto|redmi|smsng galaxy [as]\d|2 en 1|cel)\b/i.test(n);
