@@ -1338,7 +1338,8 @@ th .sm{display:none}
   </div>
   <div class="sec-acc">
     <button type="button" class="p-btn chico" id="inv-resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Hacer Resumen</button>
-    <button type="button" class="p-btn chico" id="inv-borrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar Conteo</button>
+    <button type="button" class="p-btn chico" id="inv-reiniciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6"/><path d="M4 5v6h6"/></svg>Reiniciar Contador</button>
+    <button type="button" class="p-btn chico" id="inv-borrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar Inventario</button>
   </div>
   <p class="ex-msg" id="inv-msg" role="status" aria-live="polite" hidden></p>
   <div class="inv-res">
@@ -11573,8 +11574,11 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
     if(LISTO)return;LISTO=true;
     CAT=leer(K_CAT);CNT=leer(K_CNT)||{t:"",c:{}};
     var rr=await Promise.all([fbGet(ID_CAT),fbGet(ID_CNT)]),nube=rr[0],nc=rr[1];
-    if(nube&&nube.items&&(!CAT||String(nube.fecha)>String(CAT.fecha))){CAT=nube;guardar(K_CAT,CAT)}
-    if(nc&&nc.c&&(!CNT.t||String(nc.t)>String(CNT.t))){CNT=nc;guardar(K_CNT,CNT)}
+    if(nube&&(nube.items||nube.borrado)&&(!CAT||String(nube.fecha)>String(CAT.fecha))){CAT=nube;guardar(K_CAT,CAT)}
+    if(CAT&&CAT.borrado)CAT=null;
+    /* Un Conteo Reiniciado Llega Sin «c» (La Nube No Guarda Vacíos) */
+    if(nc&&nc.t&&(!CNT.t||String(nc.t)>String(CNT.t))){CNT=nc;guardar(K_CNT,CNT)}
+    if(!CNT.c)CNT.c={};
     if(!CNT.d)CNT.d={};
     if(!CNT.u)CNT.u={};
     icNorm();
@@ -11839,9 +11843,23 @@ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("
   q("inv-volver").addEventListener("click",function(){q("inv").hidden=true});
   q("inv-subir").addEventListener("click",function(){var f=q("inv-file");f.value="";f.click()});
   q("inv-file").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(f)subirExcel(f)});
+  /* Reiniciar: El Conteo Vuelve A Cero Y La Hoja Subida Se Queda */
+  function cntCero(iso){CNT={t:iso,c:{},d:{},u:{}};guardarCnt();icReset();aviso("");escIr("u");pintar()}
+  q("inv-reiniciar").addEventListener("click",function(){
+    if(!Object.keys(CNT.c).length&&!Object.keys(CNT.u||{}).length){aviso("El Contador Ya Está En Cero.","ok");return}
+    if(!confirm("¿Reiniciar El Contador? Se Borra Todo Lo Contado; El Inventario Subido Se Queda."))return;
+    cntCero(new Date().toISOString());aviso("Contador Reiniciado.","ok");
+  });
+  /* Borrar: Quita La Hoja Subida Y Su Conteo. Queda Una Marca Con Fecha Para Que La Copia Publicada No Regrese */
   q("inv-borrar").addEventListener("click",function(){
-    if(!confirm("¿Borrar Todo El Conteo?"))return;
-    CNT={t:new Date().toISOString(),c:{},d:{},u:{}};guardarCnt();icReset();pintar();
+    if(!CAT){aviso("No Hay Inventario Subido.","err");return}
+    if(!confirm("¿Borrar El Inventario Subido («"+CAT.archivo+"») Y Su Conteo? No Se Puede Deshacer."))return;
+    var iso=new Date().toISOString(),marca={borrado:true,fecha:iso};
+    CAT=null;guardar(K_CAT,marca);cntCero(iso);
+    if(!fbAuth.currentUser){aviso("Inventario Borrado Solo En Este Dispositivo. Entra Con Google Para Borrarlo Para Todos.","ok");return}
+    aviso("Borrando Para Todos…","ok");
+    fbSet(ID_CAT,marca).then(function(){aviso("Inventario Borrado Para Todos.","ok")})
+      .catch(function(e){aviso("Borrado En Este Dispositivo. No Se Borró Para Todos ("+(e&&e.message||"error")+").","err")});
   });
   q("inv-q").addEventListener("input",pintar);
   q("inv-filas").addEventListener("input",function(e){
