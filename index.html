@@ -10382,7 +10382,7 @@ async function subirPrec(file){
     var hv={};if(PC&&PC.h&&PC.f&&PC.f===r.fecha){r.items.forEach(function(x){if(PC.h[x.s])hv[x.s]=1})}
     PC={f:r.fecha,a:file.name,t:new Date().toISOString(),i:r.items,h:hv};
     try{localStorage.setItem(CKEY,JSON.stringify(PC))}catch(e){}
-    var ap=aplicarReporte(r.items);
+    var ap=aplicarReporte(r.items);try{localStorage.setItem(CKEY,JSON.stringify(PC))}catch(e){}
     CQ="";CENT=false;CPCT=null;$id("c-q").value="";pintarPrec();
     var np=r.items.filter(function(x){return x.n!=null||x.a!=null||x.p!=null}).length;
     var fu=fueraTot(r.items.map(function(x){return x.s}));
@@ -10413,8 +10413,8 @@ function aplicarOcultos(){D.length=0;var solo=!!(TT&&TT.m&&TOT);
 /* Precio Y UPC Del Informe: Se Aplican A Cada SKU Que Venga Con Dato (Lo Demás Se Queda Como Está) */
 function ponerPrecUPC(o){if(!o||!(o.p||o.u))return;var ks=String(o.s).split(","),ps=o.p?String(o.p).split(","):[],us=o.u?String(o.u).split(","):[],n=0;
   for(var i=0;i<ks.length;i++){var r=filaDeSku(ks[i]);if(!r)continue;
-    if(ps[i]){var v=parseFloat(ps[i]);
-      if(v>0){var pr=PRM[ks[i]];if(pr&&pr.f>=hoyMX()){if(pr.a!==v){pr.a=v;n++}}else{if(r[6]!==v){r[6]=v;n++}delete PERM[ks[i]]}}}
+    if(ps[i]&&PERM[ks[i]]==null){var v=parseFloat(ps[i]);
+      if(v>0){var pr=PRM[ks[i]];if(pr&&pr.f>=hoyMX()){if(!(pr.a>=v)){pr.a=v;n++}}else{if(!(r[6]>=v)){r[6]=v;n++}}}}
     if(us[i]&&r[7]!==us[i]){r[7]=us[i];n++}}
   if(n){UVER++;DVER++;try{aplicarPrecios()}catch(e){}}}
 /* ===== Precios Automáticos: Permanentes Se Quedan; Promocionales Valen Hasta Su Fecha Final (Vuelven A Precio Lleno A Las 00:00 Del Día Siguiente) ===== */
@@ -10443,7 +10443,13 @@ function aplicarReporte(items){var hoy=hoyMX(),np=0,nm=0,nv=0;
     var tp=x.tp||(x.ff?"promocional":"permanente"),r=filaDeSku(x.s);
     if(/perman/.test(tp)){PERM[x.s]=x.n;delete PRM[x.s];np++;if(r&&r[8]!=null)r[8]=null}
     else{var f=x.ff||hoy;if(f<hoy&&!x.sg){nv++;return}
-      PRM[x.s]={n:x.n,a:x.a!=null?x.a:(r&&r[8]!=null?r[8]:(r?r[6]:null)),f:f,i:hoy,d:x.d||(r?r[1]:"")};if(x.sg)PRM[x.s].sg=x.sg;nm++}});
+      var pv=PRM[x.s],vig=pv&&(pv.f>=hoy||pv.sg),reg=vig?pv.a:(r?(r[8]!=null?r[8]:r[6]):null);
+      var v={n:x.n,ff:f,a:Math.max(x.a||0,reg||0)||null},c;if(x.sg)v.sg=x.sg;
+      /* Regla Fija: Entre Descuentos Vigentes Se Queda El Precio Más Alto */
+      if(vig)for(c=pv;c;c=c.sg)if(c.f>=hoy)juntaDup(v,{n:c.n,ff:c.f});
+      PRM[x.s]={n:v.n,a:v.a,f:v.ff,i:hoy,d:x.d||(r?r[1]:"")};if(v.sg)PRM[x.s].sg=v.sg;nm++;
+      /* La Lista Y Sus Etiquetas Muestran El Precio Que Quedó */
+      if(v.n!==x.n){x.n=v.n;x.ff=v.ff;if(x.a>0)x.p=Math.round((x.a-x.n)/x.a*10000)/100}}});
   guardaPrecios();aplicarPrecios();armarPD();
   return {perm:np,promo:nm,vencidas:nv}}
 cargaPrecios();
@@ -10539,6 +10545,8 @@ async function subirTot(file){
     if(r.n<50){tmsg("No Parece El Informe De Muebles Tienda (Solo Encontré "+r.n+" SKU). Revisa El Archivo.","err");return}
     var ks=Object.keys(r.s).sort(),o={f:r.fecha||new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"America/Mexico_City"}),a:file.name,t:new Date().toISOString(),s:ks.join(","),q:ks.map(function(k){return r.q[k]==null?"":r.q[k]}).join(","),m:r.de?1:0};
     var nN=0;if(r.de){o.n=[];ks.forEach(function(k){if(!filaDeSku(k)){var ds=titulo(r.de[k]||"Sin Descripción"),c=catDe(null,ds);o.n.push([k,ds,c<0?37:c,r.st[k]==="D"?1:0,r.p&&r.p[k]>0?r.p[k]:0]);nN++}})}
+    /* Regla Fija: Se Guarda El Más Alto Entre El Reporte Y Lo Que Ya Tiene La Página (Los Permanentes No Se Tocan) */
+    if(r.p)ks.forEach(function(k){var f=filaDeSku(k),pr=PRM[k];if(!f||PERM[k]!=null)return;var c=pr&&pr.f>=hoyMX()?pr.a:(f[8]!=null?f[8]:f[6]);if(c>0&&!(r.p[k]>=c))r.p[k]=c});
     var nP=r.p?Object.keys(r.p).length:0,nU=r.u?Object.keys(r.u).length:0;
     if(nP)o.p=ks.map(function(k){return r.p[k]==null?"":r.p[k]}).join(",");
     if(nU)o.u=ks.map(function(k){return r.u[k]||""}).join(",");
